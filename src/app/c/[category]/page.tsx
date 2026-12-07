@@ -37,12 +37,14 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
           </div>
         </div>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400"><T en={c.description} ar={c.arabicDescription} /></p>
-        <Link
-          href={`/quiz/?c=${c.id}`}
-          className="mt-3 inline-block text-sm font-medium text-brand hover:underline"
-        >
-          <T en={`Quiz me on ${c.title} →`} ar={`اختبرني في ${c.arabicTitle} ←`} />
-        </Link>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-brand">
+          <Link href={`/summary/#${c.id}`} className="hover:underline">
+            <T en="Visual summary →" ar="الملخص بالرسم ←" />
+          </Link>
+          <Link href={`/quiz/?c=${c.id}`} className="hover:underline">
+            <T en={`Quiz me on ${c.title} →`} ar={`اختبرني في ${c.arabicTitle} ←`} />
+          </Link>
+        </div>
       </div>
       <QuestionExplorer questions={questions} />
     </div>

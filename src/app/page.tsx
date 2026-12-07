@@ -27,6 +27,9 @@ export default function Home() {
           <Link href="/mock/" className="rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-white hover:opacity-90">
             <T en="Mock interview" ar="إنترفيو تجريبي" />
           </Link>
+          <Link href="/summary/" className="rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
+            <T en="Visual cheat sheet" ar="ملخص بالرسم" />
+          </Link>
           <Link href="/quiz/" className="rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
             <T en="Quick quiz" ar="اختبار سريع" />
           </Link>
