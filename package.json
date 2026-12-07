@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/export-questions.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "export:json": "node scripts/export-questions.mjs"
   },
   "dependencies": {
     "fuse.js": "^7.5.0",
