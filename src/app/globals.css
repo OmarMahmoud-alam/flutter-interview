@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-arabic: var(--font-plex-arabic);
+  --color-brand: #0b6bcb;
+  --color-brand-soft: #e6f0fb;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+}
+
+/* Shiki dual theme */
+.code-block pre.shiki {
+  @apply overflow-x-auto rounded-xl p-4 text-[13px] leading-relaxed;
+  background-color: var(--shiki-light-bg);
+}
+.code-block .shiki span {
+  color: var(--shiki-light);
+}
+.dark .code-block pre.shiki {
+  background-color: #0d1117;
+}
+.dark .code-block .shiki span {
+  color: var(--shiki-dark);
+}
+.code-block pre.shiki {
+  border: 1px solid rgb(228 228 231);
+}
+.dark .code-block pre.shiki {
+  border-color: rgb(39 39 42);
+}
+
+/* Markdown answer */
+.answer > * + * {
+  margin-top: 0.75rem;
+}
+.answer ul,
+.answer ol {
+  @apply space-y-1.5 pl-5;
+}
+.answer ul {
+  list-style: disc;
+}
+.answer ol {
+  list-style: decimal;
+}
+.answer li::marker {
+  @apply text-zinc-400;
+}
+.answer strong {
+  @apply font-semibold text-zinc-950 dark:text-white;
+}
+.answer code {
+  @apply rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.85em] text-pink-700 dark:bg-zinc-800 dark:text-pink-300;
+}
+.answer table {
+  @apply w-full border-collapse text-sm;
+}
+.answer th,
+.answer td {
+  @apply border border-zinc-200 px-3 py-1.5 text-left dark:border-zinc-800;
+}
+.answer th {
+  @apply bg-zinc-100 font-semibold dark:bg-zinc-900;
+}
+.answer a {
+  @apply text-brand underline underline-offset-2;
+}
