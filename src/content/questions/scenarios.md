@@ -1,18 +1,3 @@
-@@@ sc-01 | senior | offline-first
-@@Q
-How would you design an offline-first app (e.g. a notes or field-sales app)?
-@@QAR
-إزاي تصمّم تطبيق offline-first (زي تطبيق notes أو تطبيق مبيعات ميدانية)؟
-@@A
-- **Local DB is the source of truth** (Drift/Isar). The UI always reads from local storage via streams, so it works offline and updates reactively.
-- **Writes** go to the local DB immediately (optimistic UI) and are recorded in an **outbox/sync queue** with operation type, payload, timestamp, retry count.
-- A **sync engine** pushes the queue when connectivity returns (connectivity events, app resume, WorkManager/BackgroundFetch), then pulls server changes since the last sync token/timestamp.
-- **Conflict resolution**: last-write-wins, server-wins, field-level merge, or asking the user — decide per entity. Use version numbers/`updatedAt`.
-- Idempotent APIs (client-generated UUIDs) so retries don't duplicate data.
-- Show sync status to the user.
-@@AR
-خلي الداتابيز المحلية هي مصدر الحقيقة والـ UI يقرا منها بـ streams. أي كتابة تتحفظ محلياً على طول وتتسجل في طابور sync. لما النت يرجع الطابور يتبعت وبعدين تسحب التغييرات من السيرفر. لازم تقرر هتحل التعارض إزاي (آخر كتابة تكسب أو السيرفر يكسب أو دمج)، واستخدم UUID من الموبايل عشان الـ retry مايكررش الداتا، ووضّح حالة الـ sync للمستخدم.
-
 @@@ sc-02 | mid | pagination
 @@Q
 How do you implement infinite scroll pagination?
@@ -56,22 +41,6 @@ class FeedCubit extends Cubit<FeedState> {
 //   ...
 // }
 ```
-
-@@@ sc-03 | senior | chat
-@@Q
-How would you architect a real-time chat feature?
-@@QAR
-إزاي تصمّم الـ architecture لـ feature شات real-time؟
-@@A
-- **Transport**: WebSocket (or Firestore/Supabase realtime) for live messages; REST for history pagination.
-- **Data**: local DB cache of conversations/messages for instant open and offline reading; messages stream from the DB.
-- **Sending**: insert locally with status `sending` + client UUID → send → update to `sent`/`delivered`/`read` from server acks; retry on failure.
-- **UI**: reversed `ListView.builder` for performance, paginate older messages upward, typing indicators, read receipts.
-- **Push notifications** (FCM/APNs) when the app is backgrounded; deep link to the conversation.
-- Media upload with progress, compressed images, and E2E encryption if required.
-- State: one bloc per conversation + a global connection manager.
-@@AR
-استخدم WebSocket للرسايل اللحظية وREST للتاريخ. خزّن الرسايل محلياً عشان الفتح يبقى فوري. لما تبعت رسالة احفظها بحالة sending مع UUID وحدّث الحالة لما السيرفر يأكد. استخدم ListView معكوسة، وpush notifications لما التطبيق مقفول، ورفع ميديا مع progress.
 
 @@@ sc-04 | mid | debugging
 @@Q
@@ -386,25 +355,6 @@ await notifications.zonedSchedule(
   payload: '/reminders/${reminder.id}',
 );
 ```
-@@SOURCE
-- dev.to — Flutter Interview Questions Part 13 | https://dev.to/anurag_dev/flutter-interview-questions-part-13-real-world-scenarios-system-design-4ofn
-
-@@@ sc-20 | senior | system-design, delivery
-@@Q
-Design the architecture of a food delivery app (customer side).
-@@QAR
-صمّم الـ architecture لتطبيق توصيل أكل (ناحية العميل).
-@@A
-**Clarify scope first** (customer app only? cities? scale?). Then:
-- **Features → modules**: auth, restaurant discovery/search, menu & cart, checkout/payments, order tracking, profile/addresses, notifications, reviews.
-- **Architecture**: feature-first packages, clean layers, Bloc/Riverpod, a design-system package, go_router with deep links (`/order/123`).
-- **Data**: REST/GraphQL for catalogue with **pagination and caching** (stale-while-revalidate); images via CDN with sized URLs; the **cart persisted locally** and validated by the server at checkout (prices/availability change).
-- **Real-time tracking**: order status + courier location via WebSocket/Firestore, FCM for status changes when backgrounded, map with smooth marker animation.
-- **Payments**: server-created payments, webhooks as truth, idempotency.
-- **Reliability**: offline banners, retries, feature flags, force update, Crashlytics, analytics funnel (menu → cart → checkout).
-- **Performance**: lazy lists, image sizing, startup budget.
-@@AR
-اسأل الأول عن النطاق. بعدين قسّم الفيتشرز لـ modules: الدخول، البحث عن المطاعم، المنيو والسلة، الدفع، تتبع الطلب، البروفايل، الإشعارات. استخدم feature-first وclean architecture وdesign system وgo_router. الكتالوج بـ pagination وكاش، والسلة محفوظة محلياً والسيرفر يتأكد منها وقت الدفع. التتبع بـ WebSocket أو Firestore وFCM. والدفع من السيرفر مع webhooks. وزوّد feature flags وCrashlytics وanalytics.
 @@SOURCE
 - dev.to — Flutter Interview Questions Part 13 | https://dev.to/anurag_dev/flutter-interview-questions-part-13-real-world-scenarios-system-design-4ofn
 

@@ -68,35 +68,6 @@ How do you implement deep links in Flutter?
 @@AR
 اظبط المنصات: App Links في أندرويد بـ assetlinks.json وUniversal Links في iOS بـ apple-app-site-association. استخدم go_router عشان الرابط يروح للـ route على طول، واعمل redirect للـ login لو مش مسجل وبعدين رجّعه للرابط الأصلي، واختبر بـ adb وsimctl.
 
-@@@ nav-04 | mid | platform-channels
-@@Q
-What are platform channels? Explain MethodChannel, EventChannel and Pigeon.
-@@QAR
-يعني ايه platform channels؟ اشرح MethodChannel وEventChannel وPigeon.
-@@A
-Platform channels let Dart talk to native Kotlin/Swift code via asynchronous message passing:
-- **MethodChannel** — request/response calls (`invokeMethod('getBatteryLevel')`).
-- **EventChannel** — a stream of events from native to Dart (sensor data, native callbacks).
-- **BasicMessageChannel** — raw messages with a codec.
-- **Pigeon** — code generator that creates **type-safe** channel code for both sides from a Dart interface, avoiding stringly-typed method names.
-
-For calling C APIs directly, use **FFI** (`dart:ffi`) instead.
-@@AR
-الـ platform channels بتخلي Dart يكلم كود Kotlin أو Swift برسايل async. الـ MethodChannel طلب ورد، الـ EventChannel stream من الـ native، والـ Pigeon بيولد كود type-safe للناحيتين بدل أسماء الميثودز كـ strings. ولو عايز تكلم C مباشرة استخدم FFI.
-@@CODE
-```dart
-const _channel = MethodChannel('com.example/battery');
-
-Future<int?> getBatteryLevel() async {
-  try {
-    return await _channel.invokeMethod<int>('getBatteryLevel');
-  } on PlatformException catch (e) {
-    debugPrint('Failed: ${e.message}');
-    return null;
-  }
-}
-```
-
 @@@ test-01 | junior | test-types
 @@Q
 What are the types of tests in Flutter?
@@ -229,78 +200,6 @@ How do you handle runtime permissions (camera, location) properly?
 - Re-check on resume because the user may change it in Settings. Package: `permission_handler`.
 @@AR
 عرّف الصلاحيات في AndroidManifest وInfo.plist (لو ناسي الوصف في iOS التطبيق هيقفل). اطلبها وقت ما المستخدم هيستخدم الميزة مع شرح الأول، واتعامل مع كل الحالات زي المرفوض نهائياً ووديه للإعدادات، واتشيك تاني لما يرجع للتطبيق.
-
-@@@ nav-06 | senior | platform-channels, native
-@@Q
-How do you call Dart from native code, how are messages encoded, and how do errors cross a platform channel?
-@@QAR
-إزاي تنادي Dart من الـ native code، والرسايل بتتعمل encode إزاي، والأخطاء بتعدّي من الـ platform channel إزاي؟
-@@A
-**Both directions** use the same channel name: Dart calls native with `invokeMethod`, native calls Dart with `channel.invokeMethod(...)` on its side, while Dart registers `setMethodCallHandler`.
-
-**Encoding:** `MethodChannel` uses `StandardMethodCodec` / `StandardMessageCodec`, a binary format supporting `null`, `bool`, `int`, `double`, `String`, `Uint8List`/typed lists, `List` and `Map`. Custom objects must be converted to maps (or use **Pigeon**, which generates type-safe classes for both sides).
-
-**Errors:** native returns `result.error(code, message, details)` → Dart gets a **`PlatformException`**; `result.notImplemented()` → **`MissingPluginException`**. Calls run on the platform's **main thread** by default — move heavy native work to a background thread and reply on the main thread.
-@@AR
-الاتجاهين بنفس اسم الـ channel: Dart بتنادي بـ invokeMethod، والـ native بينادي Dart بـ invokeMethod من ناحيته وDart بتسجل setMethodCallHandler. الرسايل بتتعمل encode بـ StandardMessageCodec اللي بيدعم الأنواع الأساسية والـ List والـ Map بس، فالـ objects تتحول لـ map أو تستخدم Pigeon. الأخطاء من الـ native بتوصل PlatformException، ولو الميثود مش موجودة MissingPluginException. والنداءات بتشتغل على الـ main thread فالشغل التقيل ودّيه thread تاني.
-@@CODE
-```kotlin
-// Android (Kotlin)
-val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.example/battery")
-channel.setMethodCallHandler { call, result ->
-    when (call.method) {
-        "getBatteryLevel" -> {
-            val level = getBatteryLevel()
-            if (level >= 0) result.success(level)
-            else result.error("UNAVAILABLE", "Battery level not available.", null)
-        }
-        else -> result.notImplemented()
-    }
-}
-// native -> Dart
-channel.invokeMethod("onLowBattery", mapOf("level" to 5))
-```
-@@SOURCE
-- dev.to — Flutter Interview Questions Part 6 | https://dev.to/anurag_dev/flutter-interview-questions-part-6-advanced-flutter-platform-channels-internals-keys--432l
-
-@@@ nav-07 | mid | platform-channels, testing
-@@Q
-How do you unit test code that uses a platform channel?
-@@QAR
-إزاي تعمل unit test لكود بيستخدم platform channel؟
-@@A
-Two levels:
-1. **Best**: hide the channel behind your own interface (`BatteryService`) and use a **fake** in cubit/widget tests — no channel involved.
-2. **Test the channel wrapper itself**: in `flutter_test`, mock the native side with `TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, handler)`, return values or throw `PlatformException`, and assert your Dart code handles both. Reset the handler in `tearDown`.
-
-Native code is tested separately (JUnit / XCTest) or in integration tests on a device.
-@@AR
-الأحسن تخبي الـ channel ورا interface وتستخدم fake في تستات الـ cubit. ولو عايز تختبر الـ wrapper نفسه استخدم setMockMethodCallHandler تعمل mock للناحية الـ native وترجع قيمة أو ترمي PlatformException، وامسحه في tearDown. والكود الـ native بيتختبر لوحده أو في integration tests.
-@@CODE
-```dart
-void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.example/battery');
-  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-
-  tearDown(() => messenger.setMockMethodCallHandler(channel, null));
-
-  test('returns battery level', () async {
-    messenger.setMockMethodCallHandler(channel, (call) async => 87);
-    expect(await getBatteryLevel(), 87);
-  });
-
-  test('returns null on PlatformException', () async {
-    messenger.setMockMethodCallHandler(
-      channel,
-      (call) async => throw PlatformException(code: 'UNAVAILABLE'),
-    );
-    expect(await getBatteryLevel(), isNull);
-  });
-}
-```
-@@SOURCE
-- dev.to — Flutter Interview Questions Part 6 | https://dev.to/anurag_dev/flutter-interview-questions-part-6-advanced-flutter-platform-channels-internals-keys--432l
 
 @@@ nav-08 | mid | popscope, back
 @@Q

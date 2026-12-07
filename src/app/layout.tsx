@@ -47,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="sm:hidden"><T en="All" ar="الكل" /></span>
               <span className="hidden sm:inline"><T en="All questions" ar="كل الأسئلة" /></span>
             </NavLink>
+            <NavLink href="/mock/"><T en="Mock" ar="إنترفيو" /></NavLink>
             <NavLink href="/quiz/"><T en="Quiz" ar="اختبار" /></NavLink>
             <NavLink href="/progress/"><T en="Progress" ar="تقدّمك" /></NavLink>
             <LangToggle />

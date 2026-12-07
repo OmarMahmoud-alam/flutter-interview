@@ -9,6 +9,8 @@ export type CategoryId =
   | "performance"
   | "async-networking"
   | "navigation-testing"
+  | "native"
+  | "system-design"
   | "scenarios"
   | "debugging"
   | "release"
