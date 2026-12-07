@@ -11,7 +11,7 @@ export function ScenariosSummary() {
             { title: tr("States", "الحالات"), sub: "loading · empty · data · error" },
             { title: tr("Layers", "الطبقات"), sub: "UI · Cubit · Repo · API/DB" },
             { title: tr("Edge cases", "الحالات الطرفية"), sub: tr("retry, permissions, rotation", "retry، permissions، rotation") },
-            { title: tr("Test & measure", "اختبر وقيس"), tone: "green" },
+            { title: tr("Test & measure", "اختبر وقيس"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -21,9 +21,9 @@ export function ScenariosSummary() {
           cols={4}
           items={[
             { badge: "S", title: "Situation", body: tr("Context in one or two lines.", "السياق في سطر أو اتنين."), tone: "blue" },
-            { badge: "T", title: "Task", body: tr("What you owned.", "إنت كنت مسؤول عن إيه."), tone: "violet" },
-            { badge: "A", title: "Action", body: tr("What YOU did — most of the time here.", "إنت عملت إيه — أغلب الوقت هنا."), tone: "amber" },
-            { badge: "R", title: "Result", body: tr("Numbers + what you learned.", "أرقام + اتعلمت إيه."), tone: "green" },
+            { badge: "T", title: "Task", body: tr("What you owned.", "إنت كنت مسؤول عن إيه."), tone: "blue" },
+            { badge: "A", title: "Action", body: tr("What YOU did — most of the time here.", "إنت عملت إيه — أغلب الوقت هنا."), tone: "blue" },
+            { badge: "R", title: "Result", body: tr("Numbers + what you learned.", "أرقام + اتعلمت إيه."), tone: "blue" },
           ]}
         />
         <KeyPoints
@@ -76,12 +76,12 @@ export function ReleaseSummary() {
 
       <Diagram title={tr("CI/CD pipeline", "الـ CI/CD pipeline")}>
         <Steps
-          tone="green"
+          tone="blue"
           steps={[
             { title: "format + analyze", tone: "zinc" },
             { title: "test", sub: "unit · widget · golden", tone: "blue" },
-            { title: "build", sub: "appbundle / ipa, --obfuscate --split-debug-info", tone: "violet" },
-            { title: tr("sign", "sign"), sub: tr("keystore / certs from secrets", "keystore وcerts من الـ secrets"), tone: "amber" },
+            { title: "build", sub: "appbundle / ipa, --obfuscate --split-debug-info", tone: "blue" },
+            { title: tr("sign", "sign"), sub: tr("keystore / certs from secrets", "keystore وcerts من الـ secrets"), tone: "blue" },
             { title: tr("upload", "رفع"), sub: "Fastlane / Codemagic → Play / TestFlight" },
             { title: tr("staged rollout", "نشر تدريجي"), sub: "1% → 10% → 100%" },
           ]}
@@ -93,11 +93,11 @@ export function ReleaseSummary() {
           cols={3}
           items={[
             { title: "APK vs AAB", body: tr("AAB → Play builds per-device APKs (smaller downloads). Required for Play.", "AAB ← Play بيعمل APK لكل جهاز (تحميل أصغر). إجباري على Play."), tone: "blue" },
-            { title: tr("Hotfix", "Hotfix"), body: tr("New store build, or Shorebird code push for Dart-only changes; force-update screen for breaking APIs.", "build جديد، أو Shorebird لتغييرات Dart بس؛ شاشة force-update للـ APIs اللي اتكسرت."), tone: "rose" },
-            { title: tr("App size", "حجم التطبيق"), body: tr("--analyze-size, compress/remote assets, drop unused packages & fonts, deferred components.", "‎--analyze-size، ضغط الـ assets، شيل الـ packages والخطوط الزيادة."), tone: "amber" },
-            { title: "pubspec", body: tr("^1.2.0 = >=1.2.0 <2.0.0; commit pubspec.lock for apps; version: 1.4.0+27 (name+build).", "‎^1.2.0 = ‎>=1.2.0 <2.0.0؛ اعمل commit للـ pubspec.lock؛ version: 1.4.0+27."), tone: "violet" },
-            { title: tr("Feature flags", "Feature flags"), body: tr("Remote Config: kill switch, gradual rollout, A/B tests.", "Remote Config: kill switch ونشر تدريجي وA/B tests."), tone: "green" },
-            { title: tr("Package vs plugin", "Package مقابل plugin"), body: tr("Package = Dart only. Plugin = Dart + native code per platform.", "Package = Dart بس. Plugin = Dart + كود native لكل منصة."), tone: "cyan" },
+            { title: tr("Hotfix", "Hotfix"), body: tr("New store build, or Shorebird code push for Dart-only changes; force-update screen for breaking APIs.", "build جديد، أو Shorebird لتغييرات Dart بس؛ شاشة force-update للـ APIs اللي اتكسرت."), tone: "blue" },
+            { title: tr("App size", "حجم التطبيق"), body: tr("--analyze-size, compress/remote assets, drop unused packages & fonts, deferred components.", "‎--analyze-size، ضغط الـ assets، شيل الـ packages والخطوط الزيادة."), tone: "blue" },
+            { title: "pubspec", body: tr("^1.2.0 = >=1.2.0 <2.0.0; commit pubspec.lock for apps; version: 1.4.0+27 (name+build).", "‎^1.2.0 = ‎>=1.2.0 <2.0.0؛ اعمل commit للـ pubspec.lock؛ version: 1.4.0+27."), tone: "blue" },
+            { title: tr("Feature flags", "Feature flags"), body: tr("Remote Config: kill switch, gradual rollout, A/B tests.", "Remote Config: kill switch ونشر تدريجي وA/B tests."), tone: "blue" },
+            { title: tr("Package vs plugin", "Package مقابل plugin"), body: tr("Package = Dart only. Plugin = Dart + native code per platform.", "Package = Dart بس. Plugin = Dart + كود native لكل منصة."), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -112,8 +112,8 @@ export function AiSummary() {
         <Flow
           steps={[
             { title: tr("Flutter app", "تطبيق Flutter"), sub: tr("UI, streaming text", "الـ UI والنص بيتكتب stream"), tone: "blue" },
-            { title: tr("Your backend / proxy", "الباك إند بتاعك / proxy"), sub: tr("API key, auth, rate limit, prompt, logs", "الـ API key والـ auth والـ rate limit والـ prompt"), tone: "violet" },
-            { title: "LLM API", sub: "Gemini / Claude / OpenAI", tone: "green" },
+            { title: tr("Your backend / proxy", "الباك إند بتاعك / proxy"), sub: tr("API key, auth, rate limit, prompt, logs", "الـ API key والـ auth والـ rate limit والـ prompt"), tone: "blue" },
+            { title: "LLM API", sub: "Gemini / Claude / OpenAI", tone: "blue" },
           ]}
           labels={[tr("SSE / stream", "SSE / stream"), undefined]}
         />
@@ -124,16 +124,16 @@ export function AiSummary() {
         <Flow
           steps={[
             { title: tr("User asks", "المستخدم بيسأل"), tone: "zinc" },
-            { title: tr("Model picks a tool", "الموديل بيختار tool"), sub: "searchProducts({q})", tone: "violet" },
-            { title: tr("App/backend runs it", "التطبيق أو الباك إند ينفّذها"), sub: tr("validate & authorise!", "اتحقق واعمل authorise!"), tone: "amber" },
-            { title: tr("Result → model → answer", "النتيجة ← الموديل ← الإجابة"), tone: "green" },
+            { title: tr("Model picks a tool", "الموديل بيختار tool"), sub: "searchProducts({q})", tone: "blue" },
+            { title: tr("App/backend runs it", "التطبيق أو الباك إند ينفّذها"), sub: tr("validate & authorise!", "اتحقق واعمل authorise!"), tone: "blue" },
+            { title: tr("Result → model → answer", "النتيجة ← الموديل ← الإجابة"), tone: "blue" },
           ]}
         />
         <Flow
           steps={[
             { title: tr("Question → embedding", "السؤال ← embedding"), tone: "blue" },
-            { title: tr("Vector search", "بحث في الـ vectors"), sub: tr("top-k chunks of your docs", "أقرب أجزاء من الداتا بتاعتك"), tone: "cyan" },
-            { title: tr("Prompt + chunks → LLM", "Prompt + الأجزاء ← LLM"), sub: tr("grounded, citable answer", "إجابة مبنية على مصادر"), tone: "green" },
+            { title: tr("Vector search", "بحث في الـ vectors"), sub: tr("top-k chunks of your docs", "أقرب أجزاء من الداتا بتاعتك"), tone: "blue" },
+            { title: tr("Prompt + chunks → LLM", "Prompt + الأجزاء ← LLM"), sub: tr("grounded, citable answer", "إجابة مبنية على مصادر"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -143,11 +143,11 @@ export function AiSummary() {
           cols={3}
           items={[
             { title: tr("Structured output", "Output منظم"), body: tr("JSON schema / response schema, then validate & fall back.", "JSON schema وبعدين validate وبديل لو فشل."), tone: "blue" },
-            { title: tr("Prompt injection", "Prompt injection"), body: tr("Treat model output & retrieved text as untrusted; least-privilege tools; confirm actions.", "اعتبر الـ output والنصوص المسترجعة مش موثوقة؛ صلاحيات أقل؛ أكّد قبل التنفيذ."), tone: "rose" },
-            { title: tr("Cost & latency", "التكلفة والسرعة"), body: tr("Small model first, cache, stream, cap tokens, rate-limit per user.", "موديل صغير الأول، cache، stream، حد للـ tokens."), tone: "amber" },
-            { title: tr("On-device vs cloud", "على الجهاز مقابل السحابة"), body: tr("On-device (ML Kit, Gemini Nano): private, offline, small. Cloud: powerful, costs, needs network.", "على الجهاز: خصوصية وأوفلاين وصغير. السحابة: أقوى، بفلوس، محتاجة نت."), tone: "cyan" },
-            { title: tr("Testing", "الـ Testing"), body: tr("Mock the client in unit tests; eval sets with assertions on structure, not exact text.", "mock للـ client؛ eval sets بتتأكد من الشكل مش النص بالظبط."), tone: "violet" },
-            { title: tr("AI-assisted dev", "التطوير بالـ AI"), body: tr("Rules file (CLAUDE.md), small tasks, read every diff, tests + analyzer as guardrails, MCP for tools.", "ملف rules، مهام صغيرة، اقرا كل diff، tests وanalyzer كحماية، وMCP للأدوات."), tone: "green" },
+            { title: tr("Prompt injection", "Prompt injection"), body: tr("Treat model output & retrieved text as untrusted; least-privilege tools; confirm actions.", "اعتبر الـ output والنصوص المسترجعة مش موثوقة؛ صلاحيات أقل؛ أكّد قبل التنفيذ."), tone: "blue" },
+            { title: tr("Cost & latency", "التكلفة والسرعة"), body: tr("Small model first, cache, stream, cap tokens, rate-limit per user.", "موديل صغير الأول، cache، stream، حد للـ tokens."), tone: "blue" },
+            { title: tr("On-device vs cloud", "على الجهاز مقابل السحابة"), body: tr("On-device (ML Kit, Gemini Nano): private, offline, small. Cloud: powerful, costs, needs network.", "على الجهاز: خصوصية وأوفلاين وصغير. السحابة: أقوى، بفلوس، محتاجة نت."), tone: "blue" },
+            { title: tr("Testing", "الـ Testing"), body: tr("Mock the client in unit tests; eval sets with assertions on structure, not exact text.", "mock للـ client؛ eval sets بتتأكد من الشكل مش النص بالظبط."), tone: "blue" },
+            { title: tr("AI-assisted dev", "التطوير بالـ AI"), body: tr("Rules file (CLAUDE.md), small tasks, read every diff, tests + analyzer as guardrails, MCP for tools.", "ملف rules، مهام صغيرة، اقرا كل diff، tests وanalyzer كحماية، وMCP للأدوات."), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -170,7 +170,7 @@ export function FirebaseSummary() {
               ],
             },
             {
-              head: { title: tr("Writing", "الكتابة"), tone: "green" },
+              head: { title: tr("Writing", "الكتابة"), tone: "blue" },
               items: [
                 tr("Transaction — read then write atomically (counters, stock)", "Transaction — قراءة ثم كتابة مع بعض (عدادات، مخزون)"),
                 tr("Batch — up to 500 writes, no reads, all-or-nothing", "Batch — لحد 500 كتابة، من غير قراءة، كله أو مفيش"),
@@ -178,7 +178,7 @@ export function FirebaseSummary() {
               ],
             },
             {
-              head: { title: tr("Modeling", "تصميم الداتا"), tone: "violet" },
+              head: { title: tr("Modeling", "تصميم الداتا"), tone: "blue" },
               items: [
                 tr("Denormalise for your screens (reads are billed)", "denormalize على حسب الشاشات (القراءات بفلوس)"),
                 tr("Subcollection for big/growing lists", "subcollection للستات الكبيرة"),
@@ -193,10 +193,10 @@ export function FirebaseSummary() {
         <Flow
           steps={[
             { title: tr("App", "التطبيق"), tone: "zinc" },
-            { title: "App Check", sub: tr("is it MY genuine app?", "ده تطبيقي الأصلي؟"), tone: "amber" },
+            { title: "App Check", sub: tr("is it MY genuine app?", "ده تطبيقي الأصلي؟"), tone: "blue" },
             { title: "Auth", sub: tr("who is the user? (custom claims for roles)", "مين المستخدم؟ (custom claims للأدوار)"), tone: "blue" },
-            { title: "Security Rules", sub: tr("may they do THIS? Rules are not filters", "مسموح له بده؟ الـ rules مش filters"), tone: "violet" },
-            { title: "Firestore", tone: "green" },
+            { title: "Security Rules", sub: tr("may they do THIS? Rules are not filters", "مسموح له بده؟ الـ rules مش filters"), tone: "blue" },
+            { title: "Firestore", tone: "blue" },
           ]}
         />
         <KeyPoints
@@ -216,10 +216,10 @@ export function SecuritySummary() {
       <Diagram title={tr("Defence in layers", "الحماية على طبقات")}>
         <Layers
           items={[
-            { title: tr("Device", "الجهاز"), sub: tr("assume it's hostile", "اعتبره عدو"), chips: ["Play Integrity / App Attest", "root/jailbreak signals", "FLAG_SECURE / blur in app switcher"], tone: "rose" },
-            { title: tr("App", "التطبيق"), sub: tr("nothing secret in the binary", "مفيش أسرار في الـ binary"), chips: ["--obfuscate", "flutter_secure_storage", "no PII in logs", "validate deep links"], tone: "amber" },
+            { title: tr("Device", "الجهاز"), sub: tr("assume it's hostile", "اعتبره عدو"), chips: ["Play Integrity / App Attest", "root/jailbreak signals", "FLAG_SECURE / blur in app switcher"], tone: "blue" },
+            { title: tr("App", "التطبيق"), sub: tr("nothing secret in the binary", "مفيش أسرار في الـ binary"), chips: ["--obfuscate", "flutter_secure_storage", "no PII in logs", "validate deep links"], tone: "blue" },
             { title: tr("Network", "الشبكة"), sub: tr("trust only your server", "ثق في السيرفر بتاعك بس"), chips: ["HTTPS only", "certificate pinning", "short-lived JWT + refresh"], tone: "blue" },
-            { title: tr("Backend (the real boundary)", "الباك إند (الحماية الحقيقية)"), sub: tr("re-check everything", "اتحقق من كل حاجة تاني"), chips: ["authz per request", "rate limiting", "secrets & 3rd-party keys live here"], tone: "green" },
+            { title: tr("Backend (the real boundary)", "الباك إند (الحماية الحقيقية)"), sub: tr("re-check everything", "اتحقق من كل حاجة تاني"), chips: ["authz per request", "rate limiting", "secrets & 3rd-party keys live here"], tone: "blue" },
           ]}
         />
       </Diagram>
@@ -240,7 +240,7 @@ export function SecuritySummary() {
         <Columns
           cols={[
             {
-              head: { title: "M1–M5", tone: "rose" },
+              head: { title: "M1–M5", tone: "blue" },
               items: [
                 "M1 Improper Credential Usage",
                 "M2 Inadequate Supply Chain Security",
@@ -250,7 +250,7 @@ export function SecuritySummary() {
               ],
             },
             {
-              head: { title: "M6–M10", tone: "amber" },
+              head: { title: "M6–M10", tone: "blue" },
               items: [
                 "M6 Inadequate Privacy Controls",
                 "M7 Insufficient Binary Protections",

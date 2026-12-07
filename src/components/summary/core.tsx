@@ -7,8 +7,8 @@ export function FlutterCoreSummary() {
         <Flow
           steps={[
             { title: "Widget", sub: tr("Immutable config. Cheap, rebuilt often.", "إعدادات immutable. رخيصة وبتتبني كتير."), tone: "blue" },
-            { title: "Element", sub: tr("Lives on, holds State. It IS the BuildContext.", "بيعيش، شايل الـ State. هو نفسه الـ BuildContext."), tone: "violet" },
-            { title: "RenderObject", sub: tr("Layout, paint, hit-testing. Expensive, reused.", "layout وpaint وhit test. غالي وبيتعاد استخدامه."), tone: "green" },
+            { title: "Element", sub: tr("Lives on, holds State. It IS the BuildContext.", "بيعيش، شايل الـ State. هو نفسه الـ BuildContext."), tone: "blue" },
+            { title: "RenderObject", sub: tr("Layout, paint, hit-testing. Expensive, reused.", "layout وpaint وhit test. غالي وبيتعاد استخدامه."), tone: "blue" },
           ]}
           labels={[tr("createElement", "createElement"), tr("createRenderObject", "createRenderObject")]}
         />
@@ -26,11 +26,11 @@ export function FlutterCoreSummary() {
             { title: "createState" },
             { title: "initState", sub: tr("controllers, subscriptions (once)", "controllers وsubscriptions (مرة واحدة)") },
             { title: "didChangeDependencies", sub: tr("safe to use .of(context)", "تقدر تستخدم ‎.of(context)") },
-            { title: "build", tone: "green" },
-            { title: "didUpdateWidget", sub: tr("parent sent new config", "الأب بعت config جديدة"), tone: "amber" },
-            { title: "setState", sub: tr("→ build again", "← build تاني"), tone: "amber" },
-            { title: "deactivate", tone: "rose" },
-            { title: "dispose", sub: tr("cancel/dispose everything", "اقفل وdispose كل حاجة"), tone: "rose" },
+            { title: "build", tone: "blue" },
+            { title: "didUpdateWidget", sub: tr("parent sent new config", "الأب بعت config جديدة"), tone: "blue" },
+            { title: "setState", sub: tr("→ build again", "← build تاني"), tone: "blue" },
+            { title: "deactivate", tone: "blue" },
+            { title: "dispose", sub: tr("cancel/dispose everything", "اقفل وdispose كل حاجة"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -39,8 +39,8 @@ export function FlutterCoreSummary() {
         <Flow
           steps={[
             { title: tr("Constraints go down ↓", "الـ constraints بتنزل ↓"), sub: tr("parent: min/max width & height", "الأب بيدي min/max"), tone: "blue" },
-            { title: tr("Sizes go up ↑", "الـ sizes بتطلع ↑"), sub: tr("child picks a size inside them", "الابن بيختار مقاسه جواها"), tone: "violet" },
-            { title: tr("Parent sets position", "الأب بيحدد المكان"), sub: tr("child doesn't know where it is", "الابن مش عارف هو فين"), tone: "green" },
+            { title: tr("Sizes go up ↑", "الـ sizes بتطلع ↑"), sub: tr("child picks a size inside them", "الابن بيختار مقاسه جواها"), tone: "blue" },
+            { title: tr("Parent sets position", "الأب بيحدد المكان"), sub: tr("child doesn't know where it is", "الابن مش عارف هو فين"), tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Unbounded errors = a child asked for infinity (ListView in Column) → wrap with Expanded / give a height.", "أخطاء unbounded = ابن طلب infinity (ListView جوه Column) ← Expanded أو ارتفاع ثابت.")]} />
@@ -51,9 +51,9 @@ export function FlutterCoreSummary() {
           cols={4}
           items={[
             { badge: "V", title: "ValueKey", body: tr("Identity by a value (id). Reorderable lists.", "هوية بقيمة (id). للستات بتتعاد ترتيبها."), tone: "blue" },
-            { badge: "O", title: "ObjectKey", body: tr("Identity by object identity.", "هوية بالـ object نفسه."), tone: "cyan" },
-            { badge: "U", title: "UniqueKey", body: tr("New every build → forces a fresh State.", "جديدة كل build ← State جديدة غصب."), tone: "amber" },
-            { badge: "G", title: "GlobalKey", body: tr("Unique app-wide; reach State/context, move subtree. Costly.", "فريدة في التطبيق كله؛ توصل للـ State. غالية."), tone: "rose" },
+            { badge: "O", title: "ObjectKey", body: tr("Identity by object identity.", "هوية بالـ object نفسه."), tone: "blue" },
+            { badge: "U", title: "UniqueKey", body: tr("New every build → forces a fresh State.", "جديدة كل build ← State جديدة غصب."), tone: "blue" },
+            { badge: "G", title: "GlobalKey", body: tr("Unique app-wide; reach State/context, move subtree. Costly.", "فريدة في التطبيق كله؛ توصل للـ State. غالية."), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -74,8 +74,8 @@ export function FlutterCoreSummary() {
         <Layers
           items={[
             { title: tr("Framework (Dart)", "Framework (Dart)"), sub: tr("what you write against", "اللي إنت بتكتب عليه"), chips: ["Material/Cupertino", "Widgets", "Rendering", "Animation/Gestures", "Foundation"], tone: "blue" },
-            { title: tr("Engine (C++)", "Engine (C++)"), sub: tr("draws every pixel itself", "بيرسم كل pixel بنفسه"), chips: ["Impeller", "Dart runtime", "Text layout", "Platform channels"], tone: "violet" },
-            { title: tr("Embedder (platform)", "Embedder (المنصة)"), sub: tr("surface, input, threads, lifecycle", "الـ surface والـ input والـ threads"), chips: ["Android", "iOS", "Web", "Desktop"], tone: "green" },
+            { title: tr("Engine (C++)", "Engine (C++)"), sub: tr("draws every pixel itself", "بيرسم كل pixel بنفسه"), chips: ["Impeller", "Dart runtime", "Text layout", "Platform channels"], tone: "blue" },
+            { title: tr("Embedder (platform)", "Embedder (المنصة)"), sub: tr("surface, input, threads, lifecycle", "الـ surface والـ input والـ threads"), chips: ["Android", "iOS", "Web", "Desktop"], tone: "blue" },
           ]}
         />
       </Diagram>
@@ -90,7 +90,7 @@ export function DartSummary() {
         <Flow
           steps={[
             { title: tr("Run main() sync code", "الكود الـ sync في main()"), tone: "zinc" },
-            { title: tr("Microtask queue", "الـ microtask queue"), sub: tr("drained completely: scheduleMicrotask, then()", "بتتفضى كلها: scheduleMicrotask وthen()"), tone: "rose" },
+            { title: tr("Microtask queue", "الـ microtask queue"), sub: tr("drained completely: scheduleMicrotask, then()", "بتتفضى كلها: scheduleMicrotask وthen()"), tone: "blue" },
             { title: tr("Event queue", "الـ event queue"), sub: tr("ONE item: Timer, I/O, taps, Future()", "عنصر واحد: Timer وI/O وtaps وFuture()"), tone: "blue" },
           ]}
           loop={tr("repeat: microtasks first, then the next event", "تتكرر: الـ microtasks الأول، وبعدين الـ event اللي بعده")}
@@ -117,10 +117,10 @@ export function DartSummary() {
           cols={5}
           items={[
             { badge: "?", title: tr("Nullable type", "نوع nullable"), body: "String? name", tone: "blue" },
-            { badge: "?.", title: tr("Safe call", "نداء آمن"), body: "user?.name", tone: "cyan" },
-            { badge: "??", title: tr("Default", "قيمة افتراضية"), body: "name ?? 'Guest'", tone: "green" },
-            { badge: "!", title: tr("I promise not null", "متأكد إنها مش null"), body: tr("throws if null — use rarely", "بيرمي exception لو null — قلل منها"), tone: "rose" },
-            { badge: "late", title: tr("Assigned later", "هتتحط بعدين"), body: tr("LateInitializationError if read early", "LateInitializationError لو قريتها بدري"), tone: "amber" },
+            { badge: "?.", title: tr("Safe call", "نداء آمن"), body: "user?.name", tone: "blue" },
+            { badge: "??", title: tr("Default", "قيمة افتراضية"), body: "name ?? 'Guest'", tone: "blue" },
+            { badge: "!", title: tr("I promise not null", "متأكد إنها مش null"), body: tr("throws if null — use rarely", "بيرمي exception لو null — قلل منها"), tone: "blue" },
+            { badge: "late", title: tr("Assigned later", "هتتحط بعدين"), body: tr("LateInitializationError if read early", "LateInitializationError لو قريتها بدري"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -130,9 +130,9 @@ export function DartSummary() {
           cols={4}
           items={[
             { title: "Future", body: tr("One value later (or error).", "قيمة واحدة بعدين (أو error)."), tone: "blue" },
-            { title: "Stream", body: tr("Many values over time. Single vs broadcast.", "قيم كتير على مدار الوقت. single أو broadcast."), tone: "violet" },
-            { title: "async / await", body: tr("Waits without blocking — still ONE thread.", "بيستنى من غير ما يوقف — لسه thread واحد."), tone: "green" },
-            { title: "Isolate / Isolate.run", body: tr("Real parallelism, own memory. Heavy CPU (big JSON, images).", "تنفيذ متوازي بذاكرة منفصلة. للشغل التقيل على الـ CPU."), tone: "amber" },
+            { title: "Stream", body: tr("Many values over time. Single vs broadcast.", "قيم كتير على مدار الوقت. single أو broadcast."), tone: "blue" },
+            { title: "async / await", body: tr("Waits without blocking — still ONE thread.", "بيستنى من غير ما يوقف — لسه thread واحد."), tone: "blue" },
+            { title: "Isolate / Isolate.run", body: tr("Real parallelism, own memory. Heavy CPU (big JSON, images).", "تنفيذ متوازي بذاكرة منفصلة. للشغل التقيل على الـ CPU."), tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("JIT in debug (hot reload) · AOT native code in release (fast start).", "JIT في الـ debug (hot reload) · AOT native code في الـ release (تشغيل سريع).")]} />
@@ -147,12 +147,12 @@ export function StateSummary() {
       <Diagram title={tr("From local to app state", "من state محلية لـ state التطبيق")}>
         <Steps
           steps={[
-            { title: "setState", sub: tr("one widget", "widget واحدة"), tone: "green" },
-            { title: "ValueNotifier", sub: tr("one value, tiny", "قيمة واحدة"), tone: "green" },
-            { title: "InheritedWidget", sub: tr("share down the tree", "تشارك لتحت في الشجرة"), tone: "cyan" },
+            { title: "setState", sub: tr("one widget", "widget واحدة"), tone: "blue" },
+            { title: "ValueNotifier", sub: tr("one value, tiny", "قيمة واحدة"), tone: "blue" },
+            { title: "InheritedWidget", sub: tr("share down the tree", "تشارك لتحت في الشجرة"), tone: "blue" },
             { title: "Provider", sub: tr("InheritedWidget made easy", "InheritedWidget بسهولة"), tone: "blue" },
-            { title: "Riverpod", sub: tr("compile-safe, no context", "آمن ومن غير context"), tone: "violet" },
-            { title: "BLoC / Cubit", sub: tr("strict, testable streams", "منظم وسهل في الـ testing"), tone: "violet" },
+            { title: "Riverpod", sub: tr("compile-safe, no context", "آمن ومن غير context"), tone: "blue" },
+            { title: "BLoC / Cubit", sub: tr("strict, testable streams", "منظم وسهل في الـ testing"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -161,9 +161,9 @@ export function StateSummary() {
         <Flow
           steps={[
             { title: "UI", tone: "zinc" },
-            { title: "Event", sub: "LoginPressed()", tone: "amber" },
-            { title: "Bloc", sub: tr("on<Event> → logic", "on<Event> ← المنطق"), tone: "violet" },
-            { title: "State", sub: "Loading / Success / Failure", tone: "green" },
+            { title: "Event", sub: "LoginPressed()", tone: "blue" },
+            { title: "Bloc", sub: tr("on<Event> → logic", "on<Event> ← المنطق"), tone: "blue" },
+            { title: "State", sub: "Loading / Success / Failure", tone: "blue" },
           ]}
           loop={tr("BlocBuilder rebuilds the UI with the new state", "الـ BlocBuilder بيعيد بناء الـ UI بالـ state الجديدة")}
         />
@@ -171,7 +171,7 @@ export function StateSummary() {
           steps={[
             { title: "UI", tone: "zinc" },
             { title: tr("cubit.login()", "cubit.login()"), sub: tr("plain method call", "نداء method عادي"), tone: "blue" },
-            { title: "emit(State)", tone: "green" },
+            { title: "emit(State)", tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Cubit = less code. Bloc = events you can debounce/trace (bloc_concurrency: droppable, restartable, sequential).", "Cubit = كود أقل. Bloc = events تقدر تعملها debounce وتتبعها (bloc_concurrency).")]} />
@@ -201,8 +201,8 @@ export function ArchitectureSummary() {
           arrow={tr("depends on", "بتعتمد على")}
           items={[
             { title: "Presentation", sub: tr("shows state, no business rules", "بتعرض الـ state، مفيهاش business rules"), chips: ["Pages/Widgets", "Cubit / ViewModel", "UI State"], tone: "blue" },
-            { title: tr("Domain (pure Dart — the center)", "Domain (Dart صافي — المركز)"), sub: tr("no Flutter, no packages", "من غير Flutter ولا packages"), chips: ["Entities", "UseCases", "Repository interfaces", "Failures"], tone: "violet" },
-            { title: "Data", sub: tr("implements domain interfaces", "بتنفّذ الـ interfaces بتاعة الـ domain"), chips: ["RepositoryImpl", "RemoteDataSource", "LocalDataSource", "Models/DTOs + fromJson"], tone: "green" },
+            { title: tr("Domain (pure Dart — the center)", "Domain (Dart صافي — المركز)"), sub: tr("no Flutter, no packages", "من غير Flutter ولا packages"), chips: ["Entities", "UseCases", "Repository interfaces", "Failures"], tone: "blue" },
+            { title: "Data", sub: tr("implements domain interfaces", "بتنفّذ الـ interfaces بتاعة الـ domain"), chips: ["RepositoryImpl", "RemoteDataSource", "LocalDataSource", "Models/DTOs + fromJson"], tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Dependency rule: arrows point inward. Data depends on Domain (implements it), not the other way.", "قاعدة الـ dependency: الأسهم للداخل. الـ Data بتعتمد على الـ Domain (بتنفّذه)، مش العكس.")]} />
@@ -213,9 +213,9 @@ export function ArchitectureSummary() {
           steps={[
             { title: "Widget", tone: "blue" },
             { title: "Cubit", tone: "blue" },
-            { title: "UseCase", tone: "violet" },
-            { title: "Repository", sub: tr("cache vs network", "cache ولا network"), tone: "green" },
-            { title: "DataSource", sub: "Dio / Hive", tone: "green" },
+            { title: "UseCase", tone: "blue" },
+            { title: "Repository", sub: tr("cache vs network", "cache ولا network"), tone: "blue" },
+            { title: "DataSource", sub: "Dio / Hive", tone: "blue" },
           ]}
           loop={tr("back: Model → Entity → Either<Failure, T> → State", "راجع: Model ← Entity ← Either<Failure, T> ← State")}
         />
@@ -259,9 +259,9 @@ export function OopSummary() {
           cols={4}
           items={[
             { badge: "🔒", title: "Encapsulation", body: tr("Hide data (_private), expose behaviour via getters/methods.", "خبّي الداتا (_private) واكشف سلوك بس."), tone: "blue" },
-            { badge: "🧬", title: "Inheritance", body: tr("extends: reuse + specialise. Keep shallow.", "extends: إعادة استخدام. خليها قليلة العمق."), tone: "violet" },
-            { badge: "🎭", title: "Polymorphism", body: tr("Same call, different behaviour (override).", "نفس النداء، سلوك مختلف (override)."), tone: "green" },
-            { badge: "🧩", title: "Abstraction", body: tr("Depend on what, not how (abstract class).", "اعتمد على \"إيه\" مش \"إزاي\"."), tone: "amber" },
+            { badge: "🧬", title: "Inheritance", body: tr("extends: reuse + specialise. Keep shallow.", "extends: إعادة استخدام. خليها قليلة العمق."), tone: "blue" },
+            { badge: "🎭", title: "Polymorphism", body: tr("Same call, different behaviour (override).", "نفس النداء، سلوك مختلف (override)."), tone: "blue" },
+            { badge: "🧩", title: "Abstraction", body: tr("Depend on what, not how (abstract class).", "اعتمد على \"إيه\" مش \"إزاي\"."), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -316,7 +316,7 @@ export function SolidSummary() {
               body: tr("Add behaviour by adding code, not editing it.", "زوّد سلوك بإضافة كود، مش بتعديله."),
               bad: tr("switch(type) grows for every payment", "switch بيكبر مع كل طريقة دفع"),
               good: tr("abstract PaymentMethod + new class per method", "abstract PaymentMethod وكلاس لكل طريقة"),
-              tone: "green",
+              tone: "blue",
             },
             {
               badge: "L",
@@ -324,7 +324,7 @@ export function SolidSummary() {
               body: tr("A subtype must work wherever the parent works.", "الابن يشتغل في أي مكان الأب بيشتغل فيه."),
               bad: tr("ReadOnlyCache.save() throws", "ReadOnlyCache.save() بترمي exception"),
               good: tr("Split ReadableCache / WritableCache", "قسّمها ReadableCache وWritableCache"),
-              tone: "amber",
+              tone: "blue",
             },
             {
               badge: "I",
@@ -332,7 +332,7 @@ export function SolidSummary() {
               body: tr("Small, focused interfaces.", "interfaces صغيرة ومتخصصة."),
               bad: tr("One fat Repository with 20 methods", "Repository واحد فيه 20 method"),
               good: tr("AuthReader, AuthWriter …", "AuthReader وAuthWriter …"),
-              tone: "violet",
+              tone: "blue",
             },
             {
               badge: "D",
@@ -340,7 +340,7 @@ export function SolidSummary() {
               body: tr("Depend on abstractions, inject the details.", "اعتمد على abstractions واحقن التفاصيل."),
               bad: tr("Cubit does `DioClient()` inside", "الـ Cubit بيعمل DioClient() جواه"),
               good: tr("Cubit(this.repo) with an interface", "Cubit(this.repo) بـ interface"),
-              tone: "rose",
+              tone: "blue",
             },
           ]}
         />
@@ -350,8 +350,8 @@ export function SolidSummary() {
         <Flow
           steps={[
             { title: tr("High level: ProfileCubit", "مستوى عالي: ProfileCubit"), tone: "blue" },
-            { title: tr("Abstraction: ProfileRepository", "abstraction: ProfileRepository"), sub: tr("owned by domain", "ملك الـ domain"), tone: "violet" },
-            { title: tr("Low level: ApiProfileRepository", "مستوى واطي: ApiProfileRepository"), sub: tr("implements ↑", "بتنفّذ ↑"), tone: "green" },
+            { title: tr("Abstraction: ProfileRepository", "abstraction: ProfileRepository"), sub: tr("owned by domain", "ملك الـ domain"), tone: "blue" },
+            { title: tr("Low level: ApiProfileRepository", "مستوى واطي: ApiProfileRepository"), sub: tr("implements ↑", "بتنفّذ ↑"), tone: "blue" },
           ]}
           labels={[tr("uses", "بيستخدم"), tr("implemented by", "متنفّذ بـ")]}
         />

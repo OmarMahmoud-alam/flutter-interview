@@ -15,7 +15,7 @@ export function PatternsSummary() {
               ],
             },
             {
-              head: { title: tr("Structural", "Structural — تركيب"), sub: tr("how objects fit together", "إزاي الـ objects بتتركب"), tone: "green" },
+              head: { title: tr("Structural", "Structural — تركيب"), sub: tr("how objects fit together", "إزاي الـ objects بتتركب"), tone: "blue" },
               items: [
                 tr("Adapter — wrap an SDK behind your interface", "Adapter — تغلّف SDK ورا interface بتاعك"),
                 tr("Decorator — add behaviour by wrapping (Padding(child))", "Decorator — سلوك زيادة بالتغليف (Padding(child))"),
@@ -24,7 +24,7 @@ export function PatternsSummary() {
               ],
             },
             {
-              head: { title: tr("Behavioral", "Behavioral — سلوك"), sub: tr("how objects talk", "إزاي الـ objects بتتكلم"), tone: "violet" },
+              head: { title: tr("Behavioral", "Behavioral — سلوك"), sub: tr("how objects talk", "إزاي الـ objects بتتكلم"), tone: "blue" },
               items: [
                 tr("Observer — ChangeNotifier, Stream, Bloc", "Observer — ChangeNotifier وStream وBloc"),
                 tr("Strategy — swap algorithms (payment, sorting)", "Strategy — تبديل خوارزميات (الدفع، الترتيب)"),
@@ -51,8 +51,8 @@ export function PerformanceSummary() {
             { title: "Build", sub: tr("dirty elements", "الـ elements المتعلّمة") },
             { title: "Layout", sub: "markNeedsLayout" },
             { title: "Paint", sub: tr("layer tree", "شجرة الـ layers") },
-            { title: "Composite", tone: "violet" },
-            { title: tr("Raster (GPU thread)", "Raster (GPU thread)"), sub: "Impeller", tone: "violet" },
+            { title: "Composite", tone: "blue" },
+            { title: tr("Raster (GPU thread)", "Raster (GPU thread)"), sub: "Impeller", tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Budget: 16.6 ms at 60 Hz, 8.3 ms at 120 Hz — split between UI and raster threads. Over budget = jank.", "الميزانية: 16.6ms على 60Hz و8.3ms على 120Hz بين الـ UI والـ raster threads. أكتر من كده = jank.")]} />
@@ -63,11 +63,11 @@ export function PerformanceSummary() {
           cols={3}
           items={[
             { title: tr("Fewer rebuilds", "rebuilds أقل"), body: tr("const, widget classes not helper methods, push state down, select / BlocSelector.", "const، و widget classes مش helper methods، ونزّل الـ state لتحت، و select."), tone: "blue" },
-            { title: tr("Lazy lists", "لستات lazy"), body: tr("ListView.builder / slivers, itemExtent, no shrinkWrap on long lists.", "ListView.builder والـ slivers وitemExtent ومن غير shrinkWrap."), tone: "green" },
-            { title: tr("Cheaper painting", "رسم أرخص"), body: tr("Avoid Opacity/clip/saveLayer in animations; RepaintBoundary for busy parts.", "قلل Opacity والـ clip والـ saveLayer؛ RepaintBoundary للأجزاء اللي بتتحرك."), tone: "violet" },
-            { title: tr("Images", "الصور"), body: tr("cacheWidth/cacheHeight, right size from server, WebP, cached_network_image.", "cacheWidth/cacheHeight ومقاس مناسب من السيرفر وWebP."), tone: "amber" },
-            { title: tr("Heavy CPU", "شغل تقيل"), body: tr("Isolate.run / compute for JSON parsing, crypto, image processing.", "Isolate.run أو compute للـ JSON الكبير والتشفير والصور."), tone: "rose" },
-            { title: tr("Memory leaks", "تسريب الذاكرة"), body: tr("dispose controllers, cancel subscriptions & timers; check DevTools Memory diff.", "dispose للـ controllers والغي الـ subscriptions والـ timers؛ قارن في DevTools Memory."), tone: "cyan" },
+            { title: tr("Lazy lists", "لستات lazy"), body: tr("ListView.builder / slivers, itemExtent, no shrinkWrap on long lists.", "ListView.builder والـ slivers وitemExtent ومن غير shrinkWrap."), tone: "blue" },
+            { title: tr("Cheaper painting", "رسم أرخص"), body: tr("Avoid Opacity/clip/saveLayer in animations; RepaintBoundary for busy parts.", "قلل Opacity والـ clip والـ saveLayer؛ RepaintBoundary للأجزاء اللي بتتحرك."), tone: "blue" },
+            { title: tr("Images", "الصور"), body: tr("cacheWidth/cacheHeight, right size from server, WebP, cached_network_image.", "cacheWidth/cacheHeight ومقاس مناسب من السيرفر وWebP."), tone: "blue" },
+            { title: tr("Heavy CPU", "شغل تقيل"), body: tr("Isolate.run / compute for JSON parsing, crypto, image processing.", "Isolate.run أو compute للـ JSON الكبير والتشفير والصور."), tone: "blue" },
+            { title: tr("Memory leaks", "تسريب الذاكرة"), body: tr("dispose controllers, cancel subscriptions & timers; check DevTools Memory diff.", "dispose للـ controllers والغي الـ subscriptions والـ timers؛ قارن في DevTools Memory."), tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Always measure in profile mode on a real (low-end) device: DevTools Performance, rebuild counts, raster vs UI time.", "قيس دايماً في profile mode على جهاز حقيقي (ضعيف): DevTools Performance وعدد الـ rebuilds.")]} />
@@ -93,9 +93,9 @@ export function AsyncSummary() {
       <Diagram title={tr("Networking stack", "طبقات الشبكة")}>
         <Flow
           steps={[
-            { title: "Repository", tone: "green" },
+            { title: "Repository", tone: "blue" },
             { title: "Dio", sub: tr("timeouts, baseUrl", "timeouts وbaseUrl"), tone: "blue" },
-            { title: tr("Interceptors", "الـ Interceptors"), sub: tr("auth header · refresh on 401 · retry · log", "auth header · refresh عند 401 · retry · log"), tone: "violet" },
+            { title: tr("Interceptors", "الـ Interceptors"), sub: tr("auth header · refresh on 401 · retry · log", "auth header · refresh عند 401 · retry · log"), tone: "blue" },
             { title: "API", tone: "zinc" },
           ]}
           loop={tr("response → fromJson (json_serializable / freezed) → Entity or Failure", "الـ response ← fromJson ← Entity أو Failure")}
@@ -104,14 +104,14 @@ export function AsyncSummary() {
 
       <Diagram title={tr("Token refresh", "تجديد الـ token")}>
         <Steps
-          tone="amber"
+          tone="blue"
           steps={[
             { title: tr("Request → 401", "Request ← 401") },
             { title: tr("Lock: one refresh only", "قفل: refresh واحد بس"), sub: tr("queue other 401s", "باقي الـ 401 تستنى") },
             { title: tr("POST /refresh", "POST /refresh") },
-            { title: tr("Save new tokens", "احفظ الـ tokens"), sub: "secure storage", tone: "green" },
-            { title: tr("Replay queued requests", "عيد الـ requests اللي مستنية"), tone: "green" },
-            { title: tr("Refresh failed → logout", "الـ refresh فشل ← logout"), tone: "rose" },
+            { title: tr("Save new tokens", "احفظ الـ tokens"), sub: "secure storage", tone: "blue" },
+            { title: tr("Replay queued requests", "عيد الـ requests اللي مستنية"), tone: "blue" },
+            { title: tr("Refresh failed → logout", "الـ refresh فشل ← logout"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -121,11 +121,11 @@ export function AsyncSummary() {
           cols={3}
           items={[
             { title: "FutureBuilder", bad: tr("future: api.load() inside build → refetch every rebuild", "future: api.load() جوه الـ build ← بيجيب تاني مع كل rebuild"), good: tr("create the Future in initState / state manager", "اعمل الـ Future في initState"), tone: "blue" },
-            { title: tr("Parallel calls", "نداءات متوازية"), body: tr("Future.wait([a, b]) — one failure fails all (eagerError); or records (a, b).wait.", "Future.wait([a, b]) — فشل واحد يفشّل الكل؛ أو records (a, b).wait."), tone: "green" },
-            { title: tr("Search as you type", "بحث وإنت بتكتب"), body: tr("debounce 300 ms + cancel previous request (switchMap / CancelToken).", "debounce 300ms + إلغاء الـ request اللي قبله."), tone: "violet" },
-            { title: tr("Retry", "إعادة المحاولة"), body: tr("Exponential backoff + jitter, only for idempotent / network errors.", "exponential backoff + jitter، للأخطاء المؤقتة بس."), tone: "amber" },
-            { title: tr("Offline", "أوفلاين"), body: tr("connectivity_plus = network type only; real check = the request itself.", "connectivity_plus بيقول نوع الشبكة بس؛ الحقيقة = الـ request نفسه."), tone: "rose" },
-            { title: "WebSocket", body: tr("Reconnect with backoff, heartbeat, resubscribe, close on dispose.", "reconnect بـ backoff وheartbeat وresubscribe واقفل في dispose."), tone: "cyan" },
+            { title: tr("Parallel calls", "نداءات متوازية"), body: tr("Future.wait([a, b]) — one failure fails all (eagerError); or records (a, b).wait.", "Future.wait([a, b]) — فشل واحد يفشّل الكل؛ أو records (a, b).wait."), tone: "blue" },
+            { title: tr("Search as you type", "بحث وإنت بتكتب"), body: tr("debounce 300 ms + cancel previous request (switchMap / CancelToken).", "debounce 300ms + إلغاء الـ request اللي قبله."), tone: "blue" },
+            { title: tr("Retry", "إعادة المحاولة"), body: tr("Exponential backoff + jitter, only for idempotent / network errors.", "exponential backoff + jitter، للأخطاء المؤقتة بس."), tone: "blue" },
+            { title: tr("Offline", "أوفلاين"), body: tr("connectivity_plus = network type only; real check = the request itself.", "connectivity_plus بيقول نوع الشبكة بس؛ الحقيقة = الـ request نفسه."), tone: "blue" },
+            { title: "WebSocket", body: tr("Reconnect with backoff, heartbeat, resubscribe, close on dispose.", "reconnect بـ backoff وheartbeat وresubscribe واقفل في dispose."), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -161,7 +161,7 @@ export function NavigationTestingSummary() {
               ],
             },
             {
-              head: { title: "go_router (Router API)", sub: tr("URL-based, declarative", "مبني على الـ URL"), tone: "violet" },
+              head: { title: "go_router (Router API)", sub: tr("URL-based, declarative", "مبني على الـ URL"), tone: "blue" },
               items: [
                 tr("routes = URLs → deep links & web for free", "الـ routes = URLs ← deep links والويب ببلاش"),
                 tr("redirect for auth guards", "redirect للـ auth guards"),
@@ -173,9 +173,9 @@ export function NavigationTestingSummary() {
         <Flow
           steps={[
             { title: tr("Link tapped", "لينك اتضغط"), sub: "https://app.com/p/42", tone: "zinc" },
-            { title: tr("OS verifies", "النظام بيتأكد"), sub: "assetlinks.json / AASA", tone: "amber" },
+            { title: tr("OS verifies", "النظام بيتأكد"), sub: "assetlinks.json / AASA", tone: "blue" },
             { title: tr("App opens", "التطبيق بيفتح"), tone: "blue" },
-            { title: "go_router", sub: tr("validate + route", "تحقق + route"), tone: "violet" },
+            { title: "go_router", sub: tr("validate + route", "تحقق + route"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -183,9 +183,9 @@ export function NavigationTestingSummary() {
       <Diagram title={tr("Testing pyramid", "هرم الـ testing")}>
         <Pyramid
           levels={[
-            { title: tr("Integration", "Integration"), sub: tr("few · slow · real device · full flows", "قليلة · بطيئة · جهاز حقيقي · flows كاملة"), tone: "rose" },
-            { title: tr("Widget", "Widget"), sub: tr("UI + interaction, fake deps, pump / pumpAndSettle", "UI وتفاعل، deps وهمية، pump / pumpAndSettle"), tone: "amber" },
-            { title: tr("Unit", "Unit"), sub: tr("many · fast · cubits, repositories, pure logic (mocktail, bloc_test)", "كتير · سريعة · cubits وrepositories ومنطق (mocktail وbloc_test)"), tone: "green" },
+            { title: tr("Integration", "Integration"), sub: tr("few · slow · real device · full flows", "قليلة · بطيئة · جهاز حقيقي · flows كاملة"), tone: "blue" },
+            { title: tr("Widget", "Widget"), sub: tr("UI + interaction, fake deps, pump / pumpAndSettle", "UI وتفاعل، deps وهمية، pump / pumpAndSettle"), tone: "blue" },
+            { title: tr("Unit", "Unit"), sub: tr("many · fast · cubits, repositories, pure logic (mocktail, bloc_test)", "كتير · سريعة · cubits وrepositories ومنطق (mocktail وbloc_test)"), tone: "blue" },
           ]}
         />
         <KeyPoints
@@ -206,8 +206,8 @@ export function NativeSummary() {
         <Flow
           steps={[
             { title: "Dart", sub: "MethodChannel.invokeMethod", tone: "blue" },
-            { title: tr("Codec", "Codec"), sub: tr("StandardMessageCodec → bytes, async", "StandardMessageCodec ← bytes، async"), tone: "amber" },
-            { title: tr("Native (Kotlin / Swift)", "Native (Kotlin / Swift)"), sub: tr("handler on the platform main thread", "handler على الـ main thread بتاع المنصة"), tone: "green" },
+            { title: tr("Codec", "Codec"), sub: tr("StandardMessageCodec → bytes, async", "StandardMessageCodec ← bytes، async"), tone: "blue" },
+            { title: tr("Native (Kotlin / Swift)", "Native (Kotlin / Swift)"), sub: tr("handler on the platform main thread", "handler على الـ main thread بتاع المنصة"), tone: "blue" },
           ]}
           loop={tr("result / PlatformException back to Dart; EventChannel = a Stream from native", "النتيجة أو PlatformException راجعة لـ Dart؛ EventChannel = Stream من الـ native")}
         />
@@ -230,8 +230,8 @@ export function NativeSummary() {
         <Layers
           items={[
             { title: "my_plugin", sub: tr("app-facing Dart API", "الـ API اللي التطبيق بيستخدمه"), tone: "blue" },
-            { title: "my_plugin_platform_interface", sub: tr("abstract contract", "عقد abstract"), tone: "violet" },
-            { title: tr("Implementations", "التنفيذات"), chips: ["my_plugin_android", "my_plugin_ios", "my_plugin_web"], tone: "green" },
+            { title: "my_plugin_platform_interface", sub: tr("abstract contract", "عقد abstract"), tone: "blue" },
+            { title: tr("Implementations", "التنفيذات"), chips: ["my_plugin_android", "my_plugin_ios", "my_plugin_web"], tone: "blue" },
           ]}
         />
         <KeyPoints items={[tr("Background work: WorkManager (Android) / BGTaskScheduler (iOS) — the OS decides when; never guaranteed exact.", "الشغل في الخلفية: WorkManager / BGTaskScheduler — النظام بيقرر إمتى، ومفيش ميعاد مضمون.")]} />
@@ -245,14 +245,14 @@ export function SystemDesignSummary() {
     <>
       <Diagram title={tr("How to run the interview", "إزاي تمشي في الإنترفيو")}>
         <Steps
-          tone="violet"
+          tone="blue"
           steps={[
             { title: tr("Requirements", "المتطلبات"), sub: tr("functional + scale, offline?", "الوظائف + الحجم، أوفلاين؟") },
             { title: tr("API contract", "شكل الـ API"), sub: tr("endpoints, pagination", "endpoints وpagination") },
             { title: tr("Data model", "شكل الداتا"), sub: tr("entities, local DB", "entities وقاعدة محلية") },
             { title: tr("Architecture", "المعمارية"), sub: tr("layers, state, cache", "طبقات وstate وcache") },
             { title: tr("Deep dive", "تعمّق"), sub: tr("the hard part", "الجزء الصعب") },
-            { title: tr("Trade-offs", "الموازنات"), sub: tr("errors, metrics, security", "أخطاء وقياس وأمان"), tone: "green" },
+            { title: tr("Trade-offs", "الموازنات"), sub: tr("errors, metrics, security", "أخطاء وقياس وأمان"), tone: "blue" },
           ]}
         />
       </Diagram>
@@ -261,9 +261,9 @@ export function SystemDesignSummary() {
         <Flow
           steps={[
             { title: "UI", sub: tr("watches local DB only", "بتسمع القاعدة المحلية بس"), tone: "blue" },
-            { title: tr("Local DB", "القاعدة المحلية"), sub: tr("single source of truth", "مصدر الحقيقة الوحيد"), tone: "violet" },
-            { title: tr("Outbox / sync queue", "Outbox / طابور sync"), sub: tr("pending writes + ids", "كتابات مستنية + ids"), tone: "amber" },
-            { title: "Server", sub: tr("conflicts: LWW / version / CRDT", "التعارض: LWW / version / CRDT"), tone: "green" },
+            { title: tr("Local DB", "القاعدة المحلية"), sub: tr("single source of truth", "مصدر الحقيقة الوحيد"), tone: "blue" },
+            { title: tr("Outbox / sync queue", "Outbox / طابور sync"), sub: tr("pending writes + ids", "كتابات مستنية + ids"), tone: "blue" },
+            { title: "Server", sub: tr("conflicts: LWW / version / CRDT", "التعارض: LWW / version / CRDT"), tone: "blue" },
           ]}
           loop={tr("server changes (delta since lastSync) are written to the local DB → UI updates by itself", "تغييرات السيرفر (delta من آخر sync) تتكتب في القاعدة المحلية ← الـ UI تتحدث لوحدها")}
         />
@@ -286,9 +286,9 @@ export function SystemDesignSummary() {
         <Cards
           cols={3}
           items={[
-            { title: "Offset", body: "?page=3&limit=20", bad: tr("duplicates/skips when items are inserted", "تكرار أو نط لما عناصر تتضاف"), tone: "amber" },
-            { title: "Keyset", body: "?after_id=981", good: tr("stable, fast with an index", "ثابت وسريع مع index"), tone: "green" },
-            { title: "Cursor", body: "?cursor=eyJ0…", good: tr("opaque, best for feeds", "مخفي، الأحسن للـ feeds"), tone: "violet" },
+            { title: "Offset", body: "?page=3&limit=20", bad: tr("duplicates/skips when items are inserted", "تكرار أو نط لما عناصر تتضاف"), tone: "blue" },
+            { title: "Keyset", body: "?after_id=981", good: tr("stable, fast with an index", "ثابت وسريع مع index"), tone: "blue" },
+            { title: "Cursor", body: "?cursor=eyJ0…", good: tr("opaque, best for feeds", "مخفي، الأحسن للـ feeds"), tone: "blue" },
           ]}
         />
       </Diagram>

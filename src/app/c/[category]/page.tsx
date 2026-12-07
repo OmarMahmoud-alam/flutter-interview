@@ -38,7 +38,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
         </div>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400"><T en={c.description} ar={c.arabicDescription} /></p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-brand">
-          <Link href={`/summary/#${c.id}`} className="hover:underline">
+          <Link href={`/summary/${c.id}/`} className="hover:underline">
             <T en="Visual summary →" ar="الملخص بالرسم ←" />
           </Link>
           <Link href={`/quiz/?c=${c.id}`} className="hover:underline">

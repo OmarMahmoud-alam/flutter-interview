@@ -1,44 +1,68 @@
 import type { ReactNode } from "react";
 import { T } from "@/lib/lang";
+import { details } from "./details";
+import type { Detail } from "./details/types";
 
 /** Text in both languages, or one string when it reads the same (technical terms). */
 export type Txt = string | { en: ReactNode; ar: ReactNode };
 export const tr = (en: ReactNode, ar: ReactNode): Txt => ({ en, ar });
 
 export function X({ t }: { t: Txt }) {
-  return typeof t === "string" ? <>{t}</> : <T en={t.en} ar={t.ar} />;
+  if (typeof t === "string") return <>{t}</>;
+  return <T en={t.en} ar={typeof t.ar === "string" ? <Isolated text={t.ar} /> : t.ar} />;
 }
+
+/**
+ * Arabic sentences mix in English terms, code, brackets and arrows. Left alone, the browser's
+ * bidi algorithm reorders them (brackets flip, "A ← B" chains read backwards). Wrapping each
+ * English run in <bdi> keeps every run intact and lets the Arabic sentence flow right-to-left.
+ */
+function Isolated({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  // A run starts with a Latin letter/digit/code char and continues until Arabic text or an arrow.
+  const run = /[A-Za-z0-9_$`'.<\[{][^\u0600-\u06FF←→]*/g;
+  let last = 0;
+  for (const m of text.matchAll(run)) {
+    let body = m[0];
+    let tail = "";
+    // Leave trailing spaces/punctuation and unmatched closing brackets to the Arabic flow.
+    for (;;) {
+      const ch = body.at(-1);
+      if (!ch) break;
+      const unmatched =
+        (ch === ")" && count(body, "(") < count(body, ")")) ||
+        (ch === "]" && count(body, "[") < count(body, "]"));
+      if (/[\s،؛:,;.·—"(\[-]/.test(ch) || unmatched) {
+        tail = ch + tail;
+        body = body.slice(0, -1);
+      } else break;
+    }
+    parts.push(text.slice(last, m.index));
+    if (body) parts.push(<bdi key={m.index} dir="ltr">{body}</bdi>);
+    parts.push(tail);
+    last = m.index + m[0].length;
+  }
+  parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+const count = (s: string, ch: string) => s.split(ch).length - 1;
 
 export type Tone = "blue" | "green" | "amber" | "rose" | "violet" | "cyan" | "zinc";
 
+// One quiet surface for every box; colour is kept for meaning only (❌ / ✅ lines).
+const surface = "border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900";
+const accentInk = "text-brand dark:text-blue-300";
 const box: Record<Tone, string> = {
-  blue: "border-blue-300 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/40",
-  green: "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40",
-  amber: "border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40",
-  rose: "border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40",
-  violet: "border-violet-300 bg-violet-50 dark:border-violet-800 dark:bg-violet-950/40",
-  cyan: "border-cyan-300 bg-cyan-50 dark:border-cyan-800 dark:bg-cyan-950/40",
-  zinc: "border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900",
+  blue: surface, green: surface, amber: surface, rose: surface, violet: surface, cyan: surface, zinc: surface,
 };
-
 const ink: Record<Tone, string> = {
-  blue: "text-blue-700 dark:text-blue-300",
-  green: "text-emerald-700 dark:text-emerald-300",
-  amber: "text-amber-700 dark:text-amber-300",
-  rose: "text-rose-700 dark:text-rose-300",
-  violet: "text-violet-700 dark:text-violet-300",
-  cyan: "text-cyan-700 dark:text-cyan-300",
-  zinc: "text-zinc-700 dark:text-zinc-300",
+  blue: accentInk, green: accentInk, amber: accentInk, rose: accentInk, violet: accentInk, cyan: accentInk,
+  zinc: "text-zinc-800 dark:text-zinc-200",
 };
-
 const solid: Record<Tone, string> = {
-  blue: "bg-blue-600",
-  green: "bg-emerald-600",
-  amber: "bg-amber-500",
-  rose: "bg-rose-600",
-  violet: "bg-violet-600",
-  cyan: "bg-cyan-600",
-  zinc: "bg-zinc-600",
+  blue: "bg-brand", green: "bg-brand", amber: "bg-brand", rose: "bg-brand", violet: "bg-brand", cyan: "bg-brand",
+  zinc: "bg-zinc-500",
 };
 
 export type Node = { title: Txt; sub?: Txt; tone?: Tone };
@@ -288,12 +312,33 @@ export function KeyPoints({ items }: { items: Txt[] }) {
   );
 }
 
-/** One titled diagram. */
+/** One titled diagram, followed by its detailed explanation (looked up by the English title). */
 export function Diagram({ title, children }: { title: Txt; children: ReactNode }) {
+  const key = typeof title === "string" ? title : String(title.en);
+  const points = details[key];
   return (
-    <figure className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+    <figure className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
       <figcaption className="text-sm font-semibold text-zinc-800 dark:text-zinc-200"><X t={title} /></figcaption>
       {children}
+      {points && <Details points={points} />}
     </figure>
+  );
+}
+
+function Details({ points }: { points: Detail[] }) {
+  return (
+    <details open className="group border-t border-zinc-200 pt-3 dark:border-zinc-800">
+      <summary className="cursor-pointer select-none text-sm font-medium text-brand marker:text-brand">
+        <T en="In detail" ar="الشرح بالتفصيل" />
+      </summary>
+      <dl className="mt-3 space-y-3">
+        {points.map((pt, i) => (
+          <div key={i}>
+            <dt className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"><X t={pt.h} /></dt>
+            <dd className="mt-0.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"><X t={pt.p} /></dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }
