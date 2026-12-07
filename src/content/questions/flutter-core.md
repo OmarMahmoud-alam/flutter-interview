@@ -1,6 +1,8 @@
 @@@ fc-01 | junior | widgets, basics
 @@Q
 What is a widget in Flutter? "Everything is a widget" — what does that mean?
+@@QAR
+يعني ايه widget في Flutter؟ وجملة "Everything is a widget" معناها ايه؟
 @@A
 A widget is an **immutable description** of part of the UI — a configuration, not the thing on screen. Layout (`Padding`, `Row`), styling (`Theme`), gestures (`GestureDetector`), even app-level setup (`MaterialApp`) are all widgets that you compose into a tree.
 
@@ -11,6 +13,8 @@ Because widgets are cheap, immutable objects, Flutter can recreate them on every
 @@@ fc-02 | junior | stateless, stateful
 @@Q
 What is the difference between StatelessWidget and StatefulWidget?
+@@QAR
+ايه الفرق بين StatelessWidget وStatefulWidget؟
 @@A
 - **StatelessWidget** has no mutable state; its output depends only on its constructor arguments and inherited data (e.g. `Theme.of`). It rebuilds when its parent rebuilds it with new config or an inherited dependency changes.
 - **StatefulWidget** is still immutable itself, but it creates a long-lived **`State` object** that holds mutable data across rebuilds. Calling `setState` marks it dirty so `build` runs again.
@@ -39,6 +43,8 @@ class _CounterState extends State<Counter> {
 @@@ fc-03 | mid | lifecycle
 @@Q
 Walk through the lifecycle of a StatefulWidget's State.
+@@QAR
+اشرح الـ lifecycle بتاع الـ State في الـ StatefulWidget.
 @@A
 1. **`createState()`** — framework creates the `State`.
 2. **`initState()`** — called once. Initialise controllers, subscriptions. Don't use `context` for inherited widgets here.
@@ -94,6 +100,8 @@ class _SearchState extends State<Search> {
 @@@ fc-04 | mid | trees, internals
 @@Q
 Explain the Widget tree, Element tree and RenderObject tree.
+@@QAR
+اشرح الـ Widget tree والـ Element tree والـ RenderObject tree.
 @@A
 - **Widget tree** — immutable configuration, rebuilt often and cheaply.
 - **Element tree** — the instantiation of widgets at a location in the tree. Elements are long-lived, hold a reference to the current widget and to the `State` (for stateful widgets), and manage the parent/child relationships. On rebuild, an element compares the new widget with the old one (`runtimeType` and `key`): if they match it **updates** in place, otherwise it unmounts and creates a new subtree.
@@ -109,6 +117,8 @@ This split is why rebuilding widgets is cheap: the expensive objects (elements, 
 @@@ fc-05 | junior | buildcontext
 @@Q
 What is BuildContext?
+@@QAR
+يعني ايه BuildContext؟
 @@A
 `BuildContext` is a handle to the widget's location in the tree — it **is** the `Element`. You use it to look up ancestors: `Theme.of(context)`, `MediaQuery.of(context)`, `Navigator.of(context)`, `context.read<T>()`.
 
@@ -132,6 +142,8 @@ Scaffold(
 @@@ fc-07 | junior | const
 @@Q
 Why should you use `const` constructors for widgets?
+@@QAR
+ليه المفروض تستخدم `const` constructors للـ widgets؟
 @@A
 A `const` widget is created once at compile time and **canonicalised** — every use refers to the same instance. When the parent rebuilds, Flutter sees the child is the *identical* object and skips rebuilding that subtree entirely. It also reduces allocations and GC pressure.
 
@@ -153,6 +165,8 @@ class Header extends StatelessWidget {
 @@@ fc-08 | mid | inherited
 @@Q
 What is InheritedWidget and how does `of(context)` work?
+@@QAR
+يعني ايه InheritedWidget، و`of(context)` بتشتغل إزاي؟
 @@A
 `InheritedWidget` efficiently propagates data **down** the tree. A descendant calls `context.dependOnInheritedWidgetOfExactType<T>()` (wrapped as `T.of(context)`), which is an O(1) lookup and **registers a dependency**. When the inherited widget is replaced and `updateShouldNotify` returns true, only the dependents rebuild.
 
@@ -176,6 +190,8 @@ class UserScope extends InheritedWidget {
 @@@ fc-09 | junior | hot-reload
 @@Q
 What is the difference between hot reload, hot restart and full restart?
+@@QAR
+ايه الفرق بين hot reload وhot restart والـ full restart؟
 @@A
 - **Hot reload** — injects updated source into the running Dart VM and rebuilds the widget tree. **State is preserved**. Doesn't re-run `main()` or `initState`, and won't pick up changes to static/global initialisers.
 - **Hot restart** — reloads the code and restarts the Dart app from `main()`; **state is lost**, but native code isn't rebuilt. Faster than a full restart.
@@ -188,6 +204,8 @@ Hot reload works because debug builds use the JIT compiler; release builds are A
 @@@ fc-10 | junior | layout
 @@Q
 Explain Flutter's layout rule: "Constraints go down, sizes go up, parent sets position."
+@@QAR
+اشرح قاعدة الـ layout في Flutter: "Constraints go down, sizes go up, parent sets position".
 @@A
 - A parent passes **constraints** (min/max width and height) to each child.
 - The child picks a **size** within those constraints and reports it up.
@@ -214,6 +232,8 @@ Column(
 @@@ fc-11 | mid | expanded, flexible
 @@Q
 What is the difference between Expanded, Flexible and Spacer?
+@@QAR
+ايه الفرق بين Expanded وFlexible وSpacer؟
 @@A
 All three work inside `Row`/`Column`/`Flex`:
 - **`Flexible`** (`fit: FlexFit.loose`) — child *may* take up to its share of the free space but can be smaller.
@@ -227,6 +247,8 @@ All three work inside `Row`/`Column`/`Flex`:
 @@@ fc-12 | mid | app-lifecycle
 @@Q
 How do you listen to app lifecycle changes (background/foreground)?
+@@QAR
+إزاي تسمع لتغييرات الـ app lifecycle (لما التطبيق يروح للخلفية أو يرجع)؟
 @@A
 Use `AppLifecycleListener` (Flutter 3.13+) or implement `WidgetsBindingObserver` and override `didChangeAppLifecycleState`. States: `resumed`, `inactive`, `hidden`, `paused`, `detached`.
 
@@ -259,6 +281,8 @@ class _HomeState extends State<Home> {
 @@@ fc-13 | senior | engine, architecture
 @@Q
 Describe Flutter's architecture layers. How does Flutter render without native UI components?
+@@QAR
+اشرح طبقات الـ architecture بتاعة Flutter. إزاي Flutter بيرسم من غير native UI components؟
 @@A
 - **Framework (Dart)** — Material/Cupertino → Widgets → Rendering → Animation/Painting/Gestures → Foundation.
 - **Engine (C++)** — the **Impeller** renderer (Skia on older/some platforms), Dart runtime, text layout, platform channels.
@@ -273,6 +297,8 @@ Flutter doesn't wrap native widgets: it **paints every pixel itself** onto a sur
 @@@ fc-15 | mid | slivers, scrolling
 @@Q
 What are Slivers and when do you use CustomScrollView?
+@@QAR
+يعني ايه Slivers، وامتى تستخدم CustomScrollView؟
 @@A
 A **sliver** is a portion of a scrollable area that lays itself out lazily using **sliver constraints** (scroll offset, remaining space) instead of box constraints. `CustomScrollView` combines several slivers into **one** scroll view.
 
@@ -302,6 +328,8 @@ CustomScrollView(
 @@@ fc-16 | mid | animations
 @@Q
 Implicit vs explicit animations — what's the difference?
+@@QAR
+ايه الفرق بين الـ implicit والـ explicit animations؟
 @@A
 - **Implicit** — `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `TweenAnimationBuilder`: you change a property and the widget animates to it automatically. No controller. Great for simple state-driven transitions.
 - **Explicit** — you own an `AnimationController` (needs a `TickerProvider`), control start/stop/reverse/repeat, chain `Tween`s and `CurvedAnimation`s, and render with `AnimatedBuilder` or `*Transition` widgets. Needed for looping, staggered, gesture-driven or coordinated animations.
@@ -339,6 +367,8 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 @@@ fc-17 | mid | ticker, vsync
 @@Q
 What are a Ticker, `vsync` and `TickerProviderStateMixin`?
+@@QAR
+يعني ايه Ticker و`vsync` و`TickerProviderStateMixin`؟
 @@A
 A **Ticker** calls a callback **once per frame** (synced with the screen refresh). An `AnimationController` uses one to advance its value.
 
@@ -352,6 +382,8 @@ A **Ticker** calls a callback **once per frame** (synced with the screen refresh
 @@@ fc-18 | junior | visibility
 @@Q
 What is the difference between Visibility, Offstage, Opacity and simply not adding the widget?
+@@QAR
+ايه الفرق بين Visibility وOffstage وOpacity، وإنك ببساطة ما تحطش الـ widget أصلاً؟
 @@A
 - **`if (show) widget`** — the widget is removed from the tree; its state is lost. Cheapest when hidden.
 - **`Opacity(opacity: 0)`** — still laid out, painted (transparent) and **still receives taps**; keeps state.
@@ -366,6 +398,8 @@ What is the difference between Visibility, Offstage, Opacity and simply not addi
 @@@ fc-19 | junior | container, sizedbox
 @@Q
 Container vs SizedBox — which should you use?
+@@QAR
+Container ولا SizedBox، تستخدم أنهي واحد؟
 @@A
 `Container` is a convenience widget that combines padding, margin, decoration, constraints, alignment and transform — it builds several widgets internally. `SizedBox` only gives a fixed size and has a `const` constructor.
 
@@ -379,6 +413,8 @@ For spacing or a fixed size use `const SizedBox(height: 16)`; use `Container` (o
 @@@ fc-20 | junior | main, runapp
 @@Q
 What is the difference between `main()` and `runApp()`? What does `WidgetsFlutterBinding.ensureInitialized()` do?
+@@QAR
+ايه الفرق بين `main()` و`runApp()`؟ و`WidgetsFlutterBinding.ensureInitialized()` بتعمل ايه؟
 @@A
 - `main()` is the Dart program's entry point.
 - `runApp(widget)` attaches the given widget as the **root** of the widget tree and starts rendering it full-screen.
@@ -391,6 +427,8 @@ What is the difference between `main()` and `runApp()`? What does `WidgetsFlutte
 @@@ fc-21 | mid | responsive, screenutil
 @@Q
 How do you build responsive and adaptive layouts? Why do many apps use ScreenUtil, and what are its downsides?
+@@QAR
+إزاي تعمل layouts تبقى responsive وadaptive؟ وليه تطبيقات كتير بتستخدم ScreenUtil، وايه عيوبه؟
 @@A
 - **`LayoutBuilder`** — gives the **parent's constraints**; best for components that adapt to the space they get.
 - **`MediaQuery.sizeOf(context)`** — the whole window size; use specific getters (`sizeOf`, `paddingOf`) to avoid rebuilding on every MediaQuery change.
@@ -428,6 +466,8 @@ LayoutBuilder(
 @@@ fc-22 | mid | custompainter
 @@Q
 When and how do you use CustomPainter?
+@@QAR
+امتى وإزاي تستخدم CustomPainter؟
 @@A
 When built-in widgets can't express the drawing: charts, gauges, signatures, custom shapes, game-like graphics. You extend `CustomPainter`, draw on the `Canvas` in `paint`, and return whether to repaint from `shouldRepaint`. Pass a `Listenable` (e.g. an `AnimationController`) to `super(repaint:)` to repaint on every tick without rebuilding widgets. Wrap heavy painters in a `RepaintBoundary`.
 @@AR
@@ -460,6 +500,8 @@ class ProgressRingPainter extends CustomPainter {
 @@@ fc-23 | junior | material3, theming
 @@Q
 How do theming and Material 3 work? What is `ColorScheme.fromSeed`?
+@@QAR
+الـ theming والـ Material 3 بيشتغلوا إزاي؟ ويعني ايه `ColorScheme.fromSeed`؟
 @@A
 `ThemeData` defines colours, typography and component styles for the app; widgets read it with `Theme.of(context)`. Material 3 is the default since Flutter 3.16.
 
@@ -485,6 +527,8 @@ MaterialApp(
 @@@ fc-24 | mid | impeller
 @@Q
 What is Impeller and why did it replace Skia as the default renderer?
+@@QAR
+يعني ايه Impeller، وليه بقى الـ renderer الأساسي بدل Skia؟
 @@A
 Skia compiled **shaders at runtime** the first time an effect was drawn, causing **first-run jank** (stutter on the first animation). Workarounds like shader warm-up were fragile.
 
@@ -498,6 +542,8 @@ Skia compiled **shaders at runtime** the first time an effect was drawn, causing
 @@@ fc-25 | mid | accessibility
 @@Q
 How do you make a Flutter app accessible?
+@@QAR
+إزاي تخلي تطبيق Flutter accessible؟
 @@A
 - Provide **semantic labels**: `Semantics(label: ...)`, `Image(semanticLabel: ...)`, `tooltip` on icon buttons; `ExcludeSemantics` for decorative content.
 - Respect **text scaling** — don't use fixed heights that clip text; test with large fonts.
@@ -528,6 +574,8 @@ testWidgets('meets tap target guideline', (tester) async {
 @@@ fc-26 | mid | puzzle, lifecycle
 @@Q
 Rapid fire: Can you call `setState` in `initState`? Can the same widget instance appear twice in the tree? What happens if `build` returns null?
+@@QAR
+أسئلة سريعة: ينفع تنادي `setState` جوه `initState`؟ ينفع نفس الـ widget instance تظهر مرتين في الشجرة؟ ايه اللي يحصل لو `build` رجّعت null؟
 @@A
 - **`setState` in `initState`** — pointless (the first `build` hasn't happened yet; just assign the field) and it asserts in debug if called synchronously during build. For work that needs the first frame, use `WidgetsBinding.instance.addPostFrameCallback`.
 - **Same widget instance twice** — yes for normal widgets: widgets are just configuration, so one `const Text('x')` can be used in many places; each spot gets its own element. A widget with a **`GlobalKey`** can only appear once.
@@ -540,6 +588,8 @@ Rapid fire: Can you call `setState` in `initState`? Can the same widget instance
 @@@ fc-27 | senior | internals, rendering
 @@Q
 What is the difference between `markNeedsBuild`, `markNeedsLayout` and `markNeedsPaint`?
+@@QAR
+ايه الفرق بين `markNeedsBuild` و`markNeedsLayout` و`markNeedsPaint`؟
 @@A
 They schedule work for different phases of the next frame, from most to least expensive:
 - **`markNeedsBuild()`** (Element) — the widget must **rebuild**. This is what `setState` calls. Rebuilding may then trigger layout/paint if the render objects change.
@@ -582,6 +632,8 @@ class RenderDot extends RenderBox {
 @@@ fc-28 | senior | internals, reconciliation, element
 @@Q
 What is widget reconciliation? How does Flutter decide whether to update or recreate an element, and what is the Element lifecycle?
+@@QAR
+يعني ايه widget reconciliation؟ إزاي Flutter بيقرر يحدّث الـ element ولا يعمل واحد جديد، وايه هو الـ Element lifecycle؟
 @@A
 When a parent rebuilds, each child element compares the **new widget** with its **old widget** using `Widget.canUpdate(old, new)`, which is true when `old.runtimeType == new.runtimeType && old.key == new.key`:
 - **true** → the element is **kept** and updated (`element.update(newWidget)`); a `StatefulWidget` keeps its `State` and gets `didUpdateWidget`.
@@ -617,6 +669,8 @@ Widget build(BuildContext context) => Padding(
 @@@ fc-30 | mid | animations, hero
 @@Q
 How does the Hero animation work?
+@@QAR
+الـ Hero animation بتشتغل إزاي؟
 @@A
 Wrap a widget on **both** routes in `Hero` with the **same `tag`**. When navigating, the `Navigator`'s `HeroController`:
 1. finds matching tags on the old and new routes,
@@ -641,6 +695,8 @@ Hero(tag: 'product-${p.id}', child: Image.network(p.imageUrl, width: double.infi
 @@@ fc-31 | mid | animations, tween, staggered
 @@Q
 What are Tweens and Curves? How do you build a staggered animation?
+@@QAR
+يعني ايه Tweens وCurves؟ وإزاي تعمل staggered animation؟
 @@A
 An `AnimationController` produces values from **0.0 to 1.0** over a duration. A **`Tween<T>`** maps that range to what you need (`Tween(begin: 0.0, end: 300.0)`, `ColorTween`, `AlignmentTween`). A **`Curve`** (via `CurvedAnimation` or `.chain(CurveTween(...))`) changes the speed over time (`easeOut`, `elasticIn`).
 
@@ -674,6 +730,8 @@ Widget build(BuildContext context) => FadeTransition(
 @@@ fc-32 | senior | animations, physics
 @@Q
 What are physics-based animations in Flutter?
+@@QAR
+يعني ايه physics-based animations في Flutter؟
 @@A
 Instead of a fixed duration and curve, the motion is driven by a **physics simulation** — springs, friction, gravity — so it feels natural and can continue from the user's gesture velocity.
 
@@ -703,6 +761,8 @@ void _onPanEnd(DragEndDetails details) {
 @@@ fc-33 | mid | keys, globalkey
 @@Q
 What are Keys in Flutter and when do you need them? LocalKey vs GlobalKey: what happens if two widgets share a GlobalKey, when should you NOT use keys, and what is PageStorageKey?
+@@QAR
+يعني ايه Keys في Flutter وامتى تحتاجها؟ LocalKey ولا GlobalKey: ايه اللي يحصل لو اتنين widgets ليهم نفس الـ GlobalKey، وامتى ما تستخدمش keys، ويعني ايه PageStorageKey؟
 @@A
 Keys help Flutter match widgets to existing elements when the **order or number of same-type siblings changes**. Without keys, Flutter matches by position and type, so state (a checkbox's, a text field's) can stick to the wrong item after reordering or removing.
 
@@ -747,6 +807,8 @@ class _HomeState extends State<Home> {
 @@@ fc-34 | mid | lifecycle, inheritedwidget
 @@Q
 `initState` vs `didChangeDependencies`: why does `Theme.of(context)` (or listening with `Provider.of`) inside `initState` cause an error?
+@@QAR
+`initState` ولا `didChangeDependencies`: ليه `Theme.of(context)` (أو إنك تسمع بـ `Provider.of`) جوه `initState` بيعمل error؟
 @@A
 `Theme.of`, `MediaQuery.of`, `Provider.of(context)` (with the default `listen: true`) all call `dependOnInheritedWidgetOfExactType`, which **registers a dependency** so the widget rebuilds when the inherited value changes. That registration isn't allowed while `initState` is still running, so in debug you get *"dependOnInheritedWidgetOfExactType ... was called before initState() completed"*.
 
@@ -787,6 +849,8 @@ class _ProfileState extends State<Profile> {
 @@@ fc-35 | mid | lifecycle, scheduler
 @@Q
 What is `addPostFrameCallback`, and when do you need it?
+@@QAR
+يعني ايه `addPostFrameCallback`، وامتى تحتاجها؟
 @@A
 `WidgetsBinding.instance.addPostFrameCallback((_) {...})` runs a callback **once, after the current frame has been built, laid out and painted**.
 
@@ -820,6 +884,8 @@ void initState() {
 @@@ fc-36 | mid | tabs, keepalive
 @@Q
 How do you keep each tab's state in a `TabBarView` or `PageView`? (`AutomaticKeepAliveClientMixin`)
+@@QAR
+إزاي تحافظ على الـ state بتاع كل tab في `TabBarView` أو `PageView`؟ (`AutomaticKeepAliveClientMixin`)
 @@A
 `TabBarView`, `PageView` and `ListView` build children lazily and **dispose** the ones that go off-screen. So when you swipe back to a tab, its `State` is new: the scroll position is lost, the form is cleared and the data is fetched again.
 
@@ -855,6 +921,8 @@ class _FeedTabState extends State<FeedTab>
 @@@ fc-37 | senior | inheritedwidget, inheritedmodel
 @@Q
 What are `InheritedModel` and `updateShouldNotify`? What is the difference between `dependOnInheritedWidgetOfExactType` and `getInheritedWidgetOfExactType`?
+@@QAR
+يعني ايه `InheritedModel` و`updateShouldNotify`؟ وايه الفرق بين `dependOnInheritedWidgetOfExactType` و`getInheritedWidgetOfExactType`؟
 @@A
 - **`updateShouldNotify(old)`** — when an `InheritedWidget` is rebuilt with new data, Flutter calls this. Returning `true` rebuilds **all** dependents; returning `false` rebuilds none. Comparing only the fields that matter avoids useless rebuilds.
 - **`InheritedModel<T>`** — an `InheritedWidget` with **aspects**. A dependent subscribes to one aspect (`InheritedModel.inheritFrom(context, aspect: 'size')`) and `updateShouldNotifyDependent` decides per dependent, so a widget that only cares about `size` isn't rebuilt when `padding` changes. `MediaQuery` is an `InheritedModel`; that's what `MediaQuery.sizeOf` uses.
@@ -890,6 +958,8 @@ class AppSettings extends InheritedModel<String> {
 @@@ fc-38 | mid | web, renderers, seo
 @@Q
 Flutter Web: what is the difference between the CanvasKit and skwasm (WebAssembly) renderers, and why is SEO weak?
+@@QAR
+في Flutter Web: ايه الفرق بين الـ CanvasKit renderer والـ skwasm (WebAssembly)، وليه الـ SEO ضعيف؟
 @@A
 Flutter web draws the UI itself, much like on mobile:
 - **Default build** (`flutter build web`): Dart compiled to JavaScript, rendered with **CanvasKit** (Skia compiled to WebAssembly). Pixel-perfect and consistent with mobile, but downloads a few MB of extra code.
@@ -907,6 +977,8 @@ Flutter Web بيرسم الـ UI بنفسه على canvas. الـ build العا
 @@@ fc-39 | senior | add-to-app, native
 @@Q
 Add-to-app: how do you add a Flutter module to an existing Android or iOS app?
+@@QAR
+Add-to-app: إزاي تضيف Flutter module لتطبيق Android أو iOS موجود؟
 @@A
 "Add-to-app" lets a native app use Flutter for some screens, which is common when a company migrates gradually.
 
@@ -946,6 +1018,8 @@ startActivity(
 @@@ fc-40 | mid | layout, intrinsic
 @@Q
 What are the intrinsic widgets (`IntrinsicHeight`, `IntrinsicWidth`), and why are they expensive?
+@@QAR
+يعني ايه الـ intrinsic widgets (`IntrinsicHeight` و`IntrinsicWidth`)، وليه تقيلة؟
 @@A
 Normally Flutter lays out in **one pass**: constraints go down, sizes come up, each render object is laid out once per frame, so layout is linear in the number of widgets.
 
@@ -981,6 +1055,8 @@ IntrinsicHeight(
 @@@ fc-42 | mid | stateful, state
 @@Q
 Why is `build()` on the `State` and not on the `StatefulWidget`? How does the `State` read the widget's properties?
+@@QAR
+ليه `build()` موجودة في الـ `State` مش في الـ `StatefulWidget`؟ وإزاي الـ `State` بتقرا الـ properties بتاعة الـ widget؟
 @@A
 A `StatefulWidget` is **immutable and short-lived**: every time the parent rebuilds, a **new** widget instance is created with the new configuration. The `State` object is **long-lived**: it stays attached to the same element and survives those rebuilds.
 
@@ -1026,6 +1102,8 @@ class _UserCardState extends State<UserCard> {
 @@@ fc-43 | junior | container, decoration
 @@Q
 Can you use `color` and `decoration` together in a `Container`?
+@@QAR
+ينفع تستخدم `color` و`decoration` مع بعض في `Container`؟
 @@A
 No. It throws an assertion error: *"Cannot provide both a color and a decoration"*. `color` is just a **shortcut** for `decoration: BoxDecoration(color: ...)`, so giving both is ambiguous.
 
@@ -1051,6 +1129,8 @@ Container(
 @@@ fc-44 | senior | platform-views, native
 @@Q
 What are platform views (`AndroidView`/`UiKitView`, hybrid composition), and what do they cost?
+@@QAR
+يعني ايه platform views (`AndroidView` و`UiKitView` والـ hybrid composition)، وتكلفتها ايه؟
 @@A
 Platform views let you **embed a native view inside the Flutter widget tree** when there is no good Flutter equivalent: Google Maps, WebView, native ad views, a vendor's camera or payment SDK view.
 

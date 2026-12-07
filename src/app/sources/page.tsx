@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllQuestions } from "@/lib/questions";
+import { T } from "@/lib/lang";
 
 export const metadata: Metadata = { title: "Sources" };
 
@@ -32,34 +33,35 @@ export default function SourcesPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Sources</h1>
+        <h1 className="text-2xl font-semibold tracking-tight"><T en="Sources" ar="المصادر" /></h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          Questions were collected from public posts, articles, repositories and threads where developers share what
-          they were asked. Answers on this site are written independently — follow the links for the original
-          discussions.
+          <T
+            en="Questions were collected from public posts, articles, repositories and threads where developers share what they were asked. Answers on this site are written independently — follow the links for the original discussions."
+            ar="الأسئلة متجمعة من بوستات ومقالات وrepos ونقاشات عامة المطورين بيحكوا فيها اتسألوا في ايه. الإجابات اللي هنا مكتوبة بشكل مستقل، وتقدر تفتح اللينكات تشوف النقاش الأصلي."
+          />
         </p>
       </div>
 
       <section>
-        <h2 className="mb-3 font-semibold">Linked from questions</h2>
+        <h2 className="mb-3 font-semibold"><T en="Linked from questions" ar="مربوطة بأسئلة" /></h2>
         <ul className="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
           {linked.map(([url, { title, count }]) => (
             <li key={url} className="flex items-center justify-between gap-4 p-3 text-sm">
-              <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">
+              <a href={url} dir="ltr" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">
                 {title} ↗
               </a>
-              <span className="shrink-0 text-xs text-zinc-500">{count} question{count === 1 ? "" : "s"}</span>
+              <span className="shrink-0 text-xs text-zinc-500"><T en={`${count} question${count === 1 ? "" : "s"}`} ar={`${count} سؤال`} /></span>
             </li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2 className="mb-3 font-semibold">Also used for research</h2>
+        <h2 className="mb-3 font-semibold"><T en="Also used for research" ar="مصادر تانية للبحث" /></h2>
         <ul className="space-y-1.5 text-sm">
           {research.map((r) => (
             <li key={r.url}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-zinc-600 hover:text-brand hover:underline dark:text-zinc-400">
+              <a href={r.url} dir="ltr" target="_blank" rel="noopener noreferrer" className="text-zinc-600 hover:text-brand hover:underline dark:text-zinc-400">
                 {r.title} ↗
               </a>
             </li>
@@ -67,7 +69,7 @@ export default function SourcesPage() {
         </ul>
       </section>
 
-      <Link href="/" className="inline-block text-sm text-brand hover:underline">← Back to categories</Link>
+      <Link href="/" className="inline-block text-sm text-brand hover:underline"><T en="← Back to categories" ar="→ ارجع للأقسام" /></Link>
     </div>
   );
 }

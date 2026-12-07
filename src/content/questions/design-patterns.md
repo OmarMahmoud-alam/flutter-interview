@@ -1,6 +1,8 @@
 @@@ dp-02 | junior | singleton, creational
 @@Q
 Implement a Singleton in Dart. What are its downsides?
+@@QAR
+اكتب Singleton في Dart. وايه عيوبه؟
 @@A
 A Singleton guarantees one instance with a global access point. In Dart the idiomatic way is a private named constructor plus a `factory` (or a `static final` instance). Dart's top-level and static fields are lazily initialised, so this is also lazy.
 
@@ -23,6 +25,8 @@ class AppLogger {
 @@@ dp-03 | mid | factory, creational
 @@Q
 What is the Factory pattern? Where do you see it in Flutter/Dart?
+@@QAR
+يعني ايه الـ Factory pattern؟ وبتشوفه فين في Flutter أو Dart؟
 @@A
 A factory centralises object creation so callers ask for "a thing" without knowing the concrete class. Dart supports this at the language level with `factory` constructors, which can return a cached instance or a subtype.
 
@@ -45,6 +49,8 @@ abstract class AppButton extends StatelessWidget {
 @@@ dp-04 | mid | builder, creational
 @@Q
 What is the Builder pattern? How is it related to Flutter's `builder` callbacks?
+@@QAR
+يعني ايه الـ Builder pattern؟ وليه علاقة بالـ `builder` callbacks في Flutter؟
 @@A
 The GoF **Builder** constructs a complex object step by step, separating construction from representation (useful when an object has many optional parts). In Dart, named optional parameters and cascades (`..`) often remove the need for a classic builder, but it's still used for things like `Uri`, request builders or `StringBuffer`.
 
@@ -69,6 +75,8 @@ final uri = Uri(
 @@@ dp-05 | mid | observer, behavioral
 @@Q
 Explain the Observer pattern and where Flutter uses it.
+@@QAR
+اشرح الـ Observer pattern، وFlutter بيستخدمه فين.
 @@A
 A **subject** keeps a list of **observers** and notifies them when its state changes, so they stay decoupled from it.
 
@@ -93,6 +101,8 @@ class CartModel extends ChangeNotifier {
 @@@ dp-06 | mid | strategy, behavioral
 @@Q
 What is the Strategy pattern? Give a practical Flutter example.
+@@QAR
+يعني ايه الـ Strategy pattern؟ اديني مثال عملي في Flutter.
 @@A
 Strategy defines a family of interchangeable algorithms behind one interface so you can swap them at runtime without changing the client.
 
@@ -118,6 +128,8 @@ class Product {
 @@@ dp-07 | mid | adapter, structural
 @@Q
 What is the Adapter pattern? When would you use it in a Flutter app?
+@@QAR
+يعني ايه الـ Adapter pattern؟ وامتى تستخدمه في تطبيق Flutter؟
 @@A
 An Adapter converts one interface into another that the client expects, so incompatible classes can work together.
 
@@ -143,6 +155,8 @@ class FirebaseAnalyticsAdapter implements Analytics {
 @@@ dp-08 | mid | decorator, structural
 @@Q
 What is the Decorator pattern? How is it different from inheritance?
+@@QAR
+يعني ايه الـ Decorator pattern؟ ويفرق ايه عن الـ inheritance؟
 @@A
 A Decorator wraps an object that has the same interface and adds behaviour before/after delegating to it. Decorators can be stacked at runtime, unlike inheritance which is fixed at compile time.
 
@@ -169,6 +183,8 @@ class CachedProductRepository implements ProductRepository {
 @@@ dp-09 | mid | facade, structural
 @@Q
 What is the Facade pattern?
+@@QAR
+يعني ايه الـ Facade pattern؟
 @@A
 A Facade provides one simple interface over a complex subsystem. Example: an `AuthService.signIn()` that internally calls the auth SDK, saves tokens to secure storage, registers the push token and logs analytics — the UI calls one method.
 
@@ -179,6 +195,8 @@ It reduces coupling between the UI and many low-level services. Be careful it do
 @@@ dp-10 | junior | repository
 @@Q
 What is the Repository pattern and why use it?
+@@QAR
+يعني ايه الـ Repository pattern وليه تستخدمه؟
 @@A
 A Repository is an abstraction over data access that exposes domain-friendly methods (`getUser(id)`) and hides where the data comes from — REST API, local DB, cache, Firebase.
 
@@ -208,6 +226,8 @@ class UserRepositoryImpl implements UserRepository {
 @@@ dp-11 | mid | state-pattern, behavioral
 @@Q
 What is the State pattern, and how does it relate to UI states in Flutter?
+@@QAR
+يعني ايه الـ State pattern، وليه علاقة بحالات الـ UI في Flutter؟
 @@A
 The State pattern lets an object change its behaviour when its internal state changes, by representing each state as its own object instead of many `if` flags.
 
@@ -231,6 +251,8 @@ Widget buildBody(ProductsState state) => switch (state) {
 @@@ dp-12 | mid | command, behavioral
 @@Q
 What is the Command pattern? Where could you use it in an app?
+@@QAR
+يعني ايه الـ Command pattern؟ وممكن تستخدمه فين في تطبيق؟
 @@A
 Command wraps a request as an object (an action plus its data). This lets you queue, log, retry or undo requests.
 
@@ -262,6 +284,8 @@ class OfflineQueue {
 @@@ dp-13 | senior | composite, flutter
 @@Q
 Which design patterns does the Flutter framework itself use internally?
+@@QAR
+ايه الـ design patterns اللي Flutter نفسه بيستخدمها من جوه؟
 @@A
 - **Composite** — the widget tree: a widget can contain other widgets, and parents and leaves are treated uniformly.
 - **Observer** — `Listenable`, `ChangeNotifier`, streams, `InheritedWidget` dependents.

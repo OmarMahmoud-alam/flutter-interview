@@ -1,6 +1,8 @@
 @@@ sc-06 | senior | security, overview
 @@Q
 How do you secure a Flutter app? Walk me through your checklist.
+@@QAR
+إزاي تأمّن تطبيق Flutter؟ اشرحلي الـ checklist بتاعتك.
 @@A
 Start from one rule: **the device and the app binary are in the attacker's hands.** Anything shipped in the app can be read, and any check done only on the client can be bypassed. So real protection lives on the server; the app's job is to protect the user's data on the device and make attacks expensive.
 
@@ -27,6 +29,8 @@ For a senior answer, tie it to a standard: the **OWASP Mobile Top 10** and the *
 @@@ sec-01 | mid | secrets, api-keys
 @@Q
 Where do you keep API keys and other secrets in a Flutter app? Are `--dart-define` or a `.env` file safe?
+@@QAR
+بتحط الـ API keys والأسرار التانية فين في تطبيق Flutter؟ وهل `--dart-define` أو ملف `.env` آمنين؟
 @@A
 **No.** Anything that ships inside the app can be extracted:
 - `--dart-define` / `--dart-define-from-file` values are compiled into the binary as constants; running `strings` on `libapp.so` often finds them.
@@ -67,6 +71,8 @@ final res2 = await dio.post(
 @@@ sec-02 | mid | secure-storage, keychain, keystore
 @@Q
 How does `flutter_secure_storage` work, what are its limits, and what happens to its data when the user uninstalls and reinstalls the app?
+@@QAR
+الـ `flutter_secure_storage` بيشتغل إزاي، وايه حدوده، وايه اللي بيحصل للبيانات لما المستخدم يمسح التطبيق وينزّله تاني؟
 @@A
 `flutter_secure_storage` stores small key-value secrets (tokens, a refresh token, an encryption key) using the platform's protected storage:
 - **iOS**: the **Keychain**, encrypted by the OS and tied to the device's secure hardware. You can choose when items are readable (`KeychainAccessibility`, e.g. `first_unlock_this_device` so they are readable in background after the first unlock and never migrate to another device).
@@ -103,6 +109,8 @@ Future<void> clearKeychainAfterReinstall() async {
 @@@ sec-03 | senior | attestation, root-detection, play-integrity
 @@Q
 What are root/jailbreak detection and app attestation (Play Integrity, App Attest)? Can they be bypassed?
+@@QAR
+يعني ايه root/jailbreak detection والـ app attestation (Play Integrity وApp Attest)؟ وهل ممكن يتعدّوا؟
 @@A
 **Root/jailbreak detection** (packages like `freerasp` or `flutter_jailbreak_detection`) looks for signs on the device: `su` binaries, Cydia/Sileo, test-keys builds, emulators, debuggers, hooking frameworks like Frida. Because the check **runs on the attacker's device**, it can be patched or hooked to always return "safe". Treat it as a **signal** (log it, warn the user, disable risky features), not a security boundary.
 
@@ -139,6 +147,8 @@ await dio.post(
 @@@ sec-04 | mid | screenshots, privacy, app-switcher
 @@Q
 How do you protect sensitive screens from screenshots, screen recording and the app-switcher preview?
+@@QAR
+إزاي تحمي الشاشات الحساسة من الـ screenshots وتسجيل الشاشة والـ preview في الـ app switcher؟
 @@A
 **Android**: set `WindowManager.LayoutParams.FLAG_SECURE` on the activity window (through a small platform channel or a package such as `screen_protector` / `no_screenshot`). It blocks screenshots and screen recording, and shows a blank thumbnail in Recents. You can turn it on only for specific screens (OTP, card details) and off again when leaving them.
 
@@ -193,6 +203,8 @@ class _SecureScreenState extends State<SecureScreen> with WidgetsBindingObserver
 @@@ net-13 | senior | certificate-pinning, jwt
 @@Q
 How do you handle JWT authentication securely, and what is certificate pinning?
+@@QAR
+إزاي تتعامل مع الـ JWT authentication بأمان، ويعني ايه certificate pinning؟
 @@A
 **JWT flow:** login returns a short-lived **access token** and a long-lived **refresh token**. Store both in `flutter_secure_storage`, attach the access token in an interceptor, refresh on 401 (single-flight), and clear everything on logout or refresh failure. Don't put secrets in the JWT payload — it's only base64, not encrypted. You can decode `exp` to refresh proactively.
 
@@ -205,6 +217,8 @@ How do you handle JWT authentication securely, and what is certificate pinning?
 @@@ sec-05 | mid | deep-links, app-links, validation
 @@Q
 What are the security risks of deep links, and how do you handle them safely?
+@@QAR
+ايه مخاطر الأمان في الـ deep links، وإزاي تتعامل معاها بأمان؟
 @@A
 **Risks**
 - **Link hijacking**: a custom scheme (`myapp://`) can be registered by **any** app. A malicious app can catch links meant for you, including OAuth redirects carrying an authorization code.
@@ -253,6 +267,8 @@ final router = GoRouter(
 @@@ sec-06 | mid | webview, oauth
 @@Q
 What are the security risks of using a WebView in a Flutter app? Should you do OAuth login inside a WebView?
+@@QAR
+ايه مخاطر الأمان في استخدام WebView في تطبيق Flutter؟ وهل تعمل الـ OAuth login جوه WebView؟
 @@A
 **Risks with `webview_flutter`**
 - **JavaScript channels** (`addJavaScriptChannel`) expose Dart code to **every page** the WebView loads. If the user navigates to another site, that site can call your channel.
@@ -288,6 +304,8 @@ final controller = WebViewController()
 @@@ sec-07 | mid | logging, privacy, pii
 @@Q
 What must never appear in your app's logs, analytics or crash reports, and how do you prevent it?
+@@QAR
+ايه الحاجات اللي عمرها ما تظهر في الـ logs أو الـ analytics أو الـ crash reports بتاعة تطبيقك، وإزاي تمنع ده؟
 @@A
 **Never log**: access/refresh tokens, passwords, OTPs, full card or ID numbers, `Authorization` headers, full request/response bodies with personal data, precise location, and in most cases emails and phone numbers.
 
@@ -323,6 +341,8 @@ FirebaseCrashlytics.instance.setUserIdentifier(user.id);
 @@@ sec-08 | senior | reverse-engineering, obfuscation
 @@Q
 How hard is it to reverse engineer a Flutter release app? What can an attacker extract, and how much does obfuscation help?
+@@QAR
+الـ reverse engineering لتطبيق Flutter في الـ release صعب قد ايه؟ المهاجم يقدر يطلّع ايه، والـ obfuscation بيفيد قد ايه؟
 @@A
 In release mode, Dart is **AOT-compiled to machine code** (`libapp.so` on Android, `App.framework` on iOS). There's no Dart source in the app, which makes it harder to read than a JavaScript or plain Java/Kotlin app — but far from impossible.
 
@@ -352,6 +372,8 @@ flutter symbolize -i crash_stack.txt -d build/symbols/app.android-arm64.symbols
 @@@ sec-09 | senior | owasp, overview
 @@Q
 What is the OWASP Mobile Top 10? Give a Flutter example for a few of the risks.
+@@QAR
+يعني ايه OWASP Mobile Top 10؟ اديني مثال من Flutter على كذا خطر منهم.
 @@A
 The **OWASP Mobile Top 10** is a list of the most common security risks in mobile apps; the **MASVS** (verification standard) and **MASTG** (testing guide) turn it into a checklist that security reviewers and pentesters use. The 2024 list:
 

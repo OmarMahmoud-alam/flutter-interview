@@ -1,6 +1,8 @@
 @@@ arch-01 | mid | clean-architecture
 @@Q
 Explain Clean Architecture in a Flutter app. What are its layers?
+@@QAR
+اشرح الـ Clean Architecture في تطبيق Flutter. ايه هي الـ layers بتاعتها؟
 @@A
 Clean Architecture separates code by responsibility, with dependencies pointing **inwards** toward business rules:
 
@@ -35,6 +37,8 @@ lib/
 @@@ arch-02 | mid | entity, model
 @@Q
 What is the difference between an Entity and a Model (DTO)?
+@@QAR
+ايه الفرق بين الـ Entity والـ Model (DTO)؟
 @@A
 - **Entity** (domain) — the business object your app reasons about. Pure Dart, no serialisation, shaped for business needs (`User(id, name, isPremium)`).
 - **Model / DTO** (data) — mirrors the API/DB shape and knows how to (de)serialise: `fromJson`, `toJson`, field names like `full_name`.
@@ -66,6 +70,8 @@ class UserModel {
 @@@ arch-03 | mid | usecase
 @@Q
 What is a use case (interactor)? Isn't it just extra boilerplate?
+@@QAR
+يعني ايه use case (interactor)؟ مش ده مجرد boilerplate زيادة؟
 @@A
 A use case encapsulates **one business action** (`LoginUser`, `PlaceOrder`, `GetFeed`) and orchestrates repositories and rules. It keeps cubits thin and makes business logic reusable across screens and testable in pure Dart.
 
@@ -94,6 +100,8 @@ class PlaceOrder {
 @@@ arch-04 | mid | mvvm, mvc
 @@Q
 What are MVC and MVVM, how do they compare, and how does MVVM map to Flutter? What does the official Flutter architecture guide recommend?
+@@QAR
+يعني ايه MVC وMVVM، والفرق بينهم ايه، وإزاي الـ MVVM بيتطبق في Flutter؟ والـ architecture guide الرسمي بتاع Flutter بينصح بإيه؟
 @@A
 **MVC (Model–View–Controller)**: the **Model** holds data and business rules, the **View** shows it, the **Controller** receives input, updates the model and decides what the view shows. Simple and well known, but the controller usually knows the view directly, so they're tightly coupled and logic piles up there ("Massive View Controller" on iOS) — and it's hard to unit test.
 
@@ -127,6 +135,8 @@ ListenableBuilder(
 @@@ arch-05 | junior | folder-structure
 @@Q
 Feature-first vs layer-first folder structure — which do you prefer?
+@@QAR
+تقسيم الفولدرات feature-first ولا layer-first، تفضّل أنهي؟
 @@A
 - **Layer-first**: `lib/data`, `lib/domain`, `lib/presentation`, each containing every feature. Simple for small apps, but a single feature is scattered across folders.
 - **Feature-first**: `lib/features/auth/{data,domain,presentation}`. Everything for a feature lives together, easier to navigate, scale, assign to teams and delete. Shared code goes into `core/` or `shared/`.
@@ -138,6 +148,8 @@ Most medium/large apps use feature-first.
 @@@ arch-06 | mid | errors, either
 @@Q
 How do you handle errors across layers in Clean Architecture?
+@@QAR
+إزاي تتعامل مع الأخطاء بين الـ layers في الـ Clean Architecture؟
 @@A
 - **Data layer** catches low-level exceptions (`DioException`, `SocketException`, `FormatException`) and converts them to app-specific **failures** or exceptions.
 - **Domain/repository** returns a result type — `Either<Failure, T>` (fpdart/dartz) or a Dart 3 `sealed class Result<T>` — so errors are explicit in the type.
@@ -177,6 +189,8 @@ class ProductRepositoryImpl implements ProductRepository {
 @@@ arch-07 | mid | di, service-locator
 @@Q
 How do you set up dependency injection in a Flutter app? What is a Service Locator, and how does it compare to constructor injection?
+@@QAR
+إزاي تعمل dependency injection في تطبيق Flutter؟ يعني ايه Service Locator، ويفرق ايه عن الـ constructor injection؟
 @@A
 Common approaches:
 - **get_it** (service locator) + optional **injectable** for code generation — register singletons/factories at startup.
@@ -210,6 +224,8 @@ Future<void> initDi() async {
 @@@ arch-08 | senior | drawbacks
 @@Q
 What are the drawbacks of Clean Architecture in Flutter?
+@@QAR
+ايه عيوب الـ Clean Architecture في Flutter؟
 @@A
 - **Boilerplate**: entity + model + mapper + repository interface + impl + use case + cubit + state for a simple GET.
 - **Slower start** for small apps/MVPs; over-engineering risk.
@@ -223,6 +239,8 @@ Mitigations: scale the architecture to the feature (skip use cases for trivial C
 @@@ arch-09 | mid | data-sources
 @@Q
 What is the role of remote and local data sources?
+@@QAR
+ايه دور الـ remote والـ local data sources؟
 @@A
 Data sources are the lowest layer and talk to **one** technology each:
 - **Remote** — REST/GraphQL/Firebase calls; returns models, throws exceptions.
@@ -235,6 +253,8 @@ The repository decides the **strategy**: cache-first, network-first, stale-while
 @@@ arch-10 | senior | modularization
 @@Q
 How would you modularise a large Flutter app worked on by several teams?
+@@QAR
+إزاي تقسّم تطبيق Flutter كبير لـ modules وفيه كذا فريق شغالين عليه؟
 @@A
 - Split into **local packages** (melos/pub workspaces): `core_ui` (design system), `core_network`, `core_analytics`, and `feature_*` packages.
 - Features depend on core packages but **not on each other**; cross-feature navigation goes through a router contract or route names.
@@ -260,6 +280,8 @@ workspace:
 @@@ arch-11 | mid | environments, flavors, firebase
 @@Q
 How do you manage environments/flavors (dev, staging, prod), including separate Firebase projects for each?
+@@QAR
+إزاي تدير الـ environments أو الـ flavors (dev وstaging وprod)، ومعاها مشروع Firebase منفصل لكل واحد؟
 @@A
 - **Flavors** (Android product flavors / iOS schemes) for different app IDs, names, icons and native config files.
 - Pass config with `--dart-define` or `--dart-define-from-file=env/dev.json` and read it with `String.fromEnvironment`.
@@ -291,6 +313,8 @@ Future<void> main() async {
 @@@ arch-12 | junior | lints, code-quality
 @@Q
 What is `analysis_options.yaml`? How do you enforce lint rules across a whole team?
+@@QAR
+يعني ايه `analysis_options.yaml`؟ وإزاي تفرض الـ lint rules على الفريق كله؟
 @@A
 `analysis_options.yaml` (in the project root) configures the Dart analyzer that powers IDE warnings and `flutter analyze`:
 - **`include:`** a ready-made rule set: `package:flutter_lints/flutter.yaml` (the default in new projects), or stricter sets like `very_good_analysis` or `lints/recommended.yaml`.
@@ -327,6 +351,8 @@ linter:
 @@@ arch-14 | mid | native, cross-platform, dart
 @@Q
 Why Flutter (and why did Flutter choose Dart)? When do you choose native development and when cross-platform?
+@@QAR
+ليه Flutter (وليه Flutter اختار Dart)؟ امتى تختار native وامتى cross-platform؟
 @@A
 **Why Flutter** (give reasons tied to the product, not just "it's popular"):
 - One codebase for Android, iOS (and web/desktop) → one team, one set of features and bugs.
@@ -354,6 +380,8 @@ A good answer ends with the trade-off: cross-platform saves time and cost for mo
 @@@ arch-15 | mid | cross-platform, react-native, kmp
 @@Q
 Flutter vs React Native vs Kotlin Multiplatform: what are the differences?
+@@QAR
+Flutter ولا React Native ولا Kotlin Multiplatform: ايه الفروق بينهم؟
 @@A
 | | Flutter | React Native | Kotlin Multiplatform (KMP) |
 |---|---|---|---|

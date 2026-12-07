@@ -42,3 +42,4 @@ next-env.d.ts
 
 # practice progress from the MCP review server
 /.practice/
+/.claude/

@@ -1,6 +1,8 @@
 @@@ sc-01 | senior | offline-first
 @@Q
 How would you design an offline-first app (e.g. a notes or field-sales app)?
+@@QAR
+إزاي تصمّم تطبيق offline-first (زي تطبيق notes أو تطبيق مبيعات ميدانية)؟
 @@A
 - **Local DB is the source of truth** (Drift/Isar). The UI always reads from local storage via streams, so it works offline and updates reactively.
 - **Writes** go to the local DB immediately (optimistic UI) and are recorded in an **outbox/sync queue** with operation type, payload, timestamp, retry count.
@@ -14,6 +16,8 @@ How would you design an offline-first app (e.g. a notes or field-sales app)?
 @@@ sc-02 | mid | pagination
 @@Q
 How do you implement infinite scroll pagination?
+@@QAR
+إزاي تعمل infinite scroll pagination؟
 @@A
 - Listen to the scroll position (or use a `ListView.builder` index trigger) and request the next page near the end (e.g. 80% or 3 items before).
 - Keep state: `items`, `page`/`cursor`, `isLoadingMore`, `hasReachedEnd`, `error`.
@@ -56,6 +60,8 @@ class FeedCubit extends Cubit<FeedState> {
 @@@ sc-03 | senior | chat
 @@Q
 How would you architect a real-time chat feature?
+@@QAR
+إزاي تصمّم الـ architecture لـ feature شات real-time؟
 @@A
 - **Transport**: WebSocket (or Firestore/Supabase realtime) for live messages; REST for history pagination.
 - **Data**: local DB cache of conversations/messages for instant open and offline reading; messages stream from the DB.
@@ -70,6 +76,8 @@ How would you architect a real-time chat feature?
 @@@ sc-04 | mid | debugging
 @@Q
 Your app works on Android but fails to build after an Xcode upgrade. How do you approach it?
+@@QAR
+التطبيق شغال على Android بس الـ build بيفشل بعد ما عملت upgrade لـ Xcode. هتتعامل إزاي؟
 @@A
 1. Read the actual build error (`flutter build ios -v` or open `ios/Runner.xcworkspace` in Xcode).
 2. Update tooling: `flutter upgrade`, `flutter clean`, `cd ios && pod repo update && pod install`.
@@ -83,6 +91,8 @@ Your app works on Android but fails to build after an Xcode upgrade. How do you 
 @@@ sc-05 | senior | large-lists, performance
 @@Q
 A screen with a long product list scrolls badly on low-end Android devices. What do you do?
+@@QAR
+شاشة فيها list طويلة من المنتجات والـ scroll فيها وحش على أجهزة Android الضعيفة. هتعمل ايه؟
 @@A
 1. Reproduce in **profile mode** on the low-end device; open DevTools Performance to see if UI or raster thread is slow.
 2. UI thread: check rebuilds (whole list rebuilding on every state change?), heavy `build` work, missing `const`, non-lazy lists, `shrinkWrap`.
@@ -96,6 +106,8 @@ A screen with a long product list scrolls badly on low-end Android devices. What
 @@@ sc-07 | mid | forms
 @@Q
 How would you build a multi-step form (checkout/registration) that keeps data between steps?
+@@QAR
+إزاي تعمل multi-step form (checkout أو تسجيل) بتحتفظ بالـ data بين الخطوات؟
 @@A
 - Hold the whole form data in **one state object** in a cubit/notifier scoped above the steps (or a `StatefulShellRoute`/`PageView`).
 - Validate each step before moving on (`Form` + `GlobalKey<FormState>` or validation in the cubit).
@@ -108,6 +120,8 @@ How would you build a multi-step form (checkout/registration) that keeps data be
 @@@ sc-08 | senior | push-notifications
 @@Q
 How do you implement push notifications end to end?
+@@QAR
+إزاي تعمل الـ push notifications من الأول للآخر؟
 @@A
 - **FCM** (`firebase_messaging`) for Android and iOS (APNs key configured in Firebase).
 - Request permission (iOS / Android 13+), get the **FCM token**, send it to your backend linked to the user; handle `onTokenRefresh`.
@@ -120,6 +134,8 @@ How do you implement push notifications end to end?
 @@@ sc-09 | mid | localization
 @@Q
 How do you add localization and RTL (Arabic) support?
+@@QAR
+إزاي تضيف localization ودعم RTL (عربي)؟
 @@A
 - Use `flutter_localizations` + `intl` with **ARB files** (`app_en.arb`, `app_ar.arb`) and `flutter gen-l10n` to generate a typed `AppLocalizations` class.
 - Set `supportedLocales` and `localizationsDelegates` in `MaterialApp`.
@@ -142,6 +158,8 @@ MaterialApp(
 @@@ sc-10 | senior | behavioral
 @@Q
 Tell me about a hard bug or technical decision you made in a Flutter project.
+@@QAR
+احكيلي عن bug صعب أو قرار تقني خدته في مشروع Flutter.
 @@A
 Use the **STAR** structure:
 - **Situation** — the app/feature and constraints.
@@ -156,6 +174,8 @@ Prepare 2–3 such stories in advance: a performance fix, an architecture decisi
 @@@ sc-11 | senior | api-versioning
 @@Q
 The backend is moving from API v1 to v2, but old app versions are still in users' hands. How do you handle it?
+@@QAR
+الباك إند بينقل من API v1 لـ v2، بس لسه فيه مستخدمين معاهم نسخ قديمة من التطبيق. هتتعامل إزاي؟
 @@A
 - Keep the change behind the **data layer**: new DTOs + mappers to the same domain entities, so UI and business logic don't change.
 - Parse defensively: tolerate unknown fields and missing optional fields; don't crash on new enum values (map to `unknown`).
@@ -170,6 +190,8 @@ The backend is moving from API v1 to v2, but old app versions are still in users
 @@@ sc-12 | senior | team, structure
 @@Q
 How would you structure a Flutter project for a team of 10 developers?
+@@QAR
+إزاي تنظّم مشروع Flutter لفريق من 10 developers؟
 @@A
 - **Feature-first** structure (or feature packages in a pub workspace/melos monorepo) so teams own features and merge conflicts drop.
 - A shared **design system** package (theme, tokens, components) and **core** packages (network, storage, analytics, routing).
@@ -185,6 +207,8 @@ How would you structure a Flutter project for a team of 10 developers?
 @@@ sc-13 | mid | behavioral, disagreement
 @@Q
 How do you handle a technical disagreement with a teammate or tech lead?
+@@QAR
+إزاي تتعامل مع خلاف تقني مع زميل أو مع الـ tech lead؟
 @@A
 Show you focus on the **problem, not the person**:
 1. Understand their reasoning first; ask what constraints they're optimising for.
@@ -201,6 +225,8 @@ Give a short real example using STAR.
 @@@ sc-14 | junior | behavioral, questions
 @@Q
 "Do you have any questions for us?" — what should you ask at the end of the interview?
+@@QAR
+"عندك أي أسئلة لينا؟": المفروض تسأل ايه في آخر الإنترفيو؟
 @@A
 Always ask 2–3 questions; it shows interest and helps you evaluate the job:
 - What does the Flutter architecture/state management look like, and how are decisions made?
@@ -216,6 +242,8 @@ Always ask 2–3 questions; it shows interest and helps you evaluate the job:
 @@@ sc-15 | mid | images, upload
 @@Q
 How would you implement an image picker that crops, compresses and uploads a photo with a progress bar?
+@@QAR
+إزاي تعمل image picker بيعمل crop وcompress وupload للصورة مع progress bar؟
 @@A
 1. **Pick**: `image_picker` (camera/gallery). Handle permission denial and user cancel (`null`).
 2. **Crop**: `image_cropper` with a fixed aspect ratio if needed (e.g. 1:1 avatar).
@@ -252,6 +280,8 @@ Future<String> uploadAvatar(File file, void Function(double) onProgress, CancelT
 @@@ sc-16 | senior | payments
 @@Q
 How would you implement a payment flow (Stripe, Paymob…) with proper error handling?
+@@QAR
+إزاي تعمل payment flow (Stripe أو Paymob…) مع error handling صح؟
 @@A
 - **Never handle raw card data yourself** — use the provider's SDK / payment sheet / hosted page (keeps you out of PCI scope).
 - **Server creates the payment** (payment intent / order) with the amount computed **server-side**; the app never sends the price as truth.
@@ -269,6 +299,8 @@ How would you implement a payment flow (Stripe, Paymob…) with proper error han
 @@@ sc-17 | mid | biometrics, security
 @@Q
 How would you implement biometric login (fingerprint / Face ID)?
+@@QAR
+إزاي تعمل biometric login (بصمة أو Face ID)؟
 @@A
 - Use `local_auth`: check `canCheckBiometrics` / `getAvailableBiometrics()`, then `authenticate(localizedReason: ...)`.
 - Native setup: `NSFaceIDUsageDescription` in `Info.plist`; on Android `USE_BIOMETRIC` permission and `MainActivity` extending `FlutterFragmentActivity`.
@@ -295,6 +327,8 @@ Future<bool> unlockWithBiometrics() async {
 @@@ sc-18 | senior | maps, location
 @@Q
 How would you build a map with custom markers, clustering and live location tracking?
+@@QAR
+إزاي تعمل خريطة فيها custom markers وclustering وتتبع اللوكيشن لايف؟
 @@A
 - **Map**: `google_maps_flutter` (or `flutter_map` with OpenStreetMap tiles to avoid Google costs).
 - **Custom markers**: render an asset or a widget to bytes once and cache the `BitmapDescriptor` — don't regenerate per rebuild.
@@ -327,6 +361,8 @@ _sub = positions.listen((p) {
 @@@ sc-19 | mid | local-notifications
 @@Q
 How do you schedule local notifications (reminders)?
+@@QAR
+إزاي تعمل schedule لـ local notifications (تذكيرات)؟
 @@A
 - `flutter_local_notifications` with `zonedSchedule` and the `timezone` package so reminders fire at the right local time across DST changes.
 - **Permissions**: Android 13+ needs `POST_NOTIFICATIONS` at runtime; exact alarms on Android 12+ need `SCHEDULE_EXACT_ALARM` (or use inexact scheduling); iOS asks on first request.
@@ -356,6 +392,8 @@ await notifications.zonedSchedule(
 @@@ sc-20 | senior | system-design, delivery
 @@Q
 Design the architecture of a food delivery app (customer side).
+@@QAR
+صمّم الـ architecture لتطبيق توصيل أكل (ناحية العميل).
 @@A
 **Clarify scope first** (customer app only? cities? scale?). Then:
 - **Features → modules**: auth, restaurant discovery/search, menu & cart, checkout/payments, order tracking, profile/addresses, notifications, reviews.
@@ -373,6 +411,8 @@ Design the architecture of a food delivery app (customer side).
 @@@ sc-21 | senior | logging, errors, global
 @@Q
 How do you catch all errors globally in a Flutter app, and how would you design the error handling and logging strategy for production?
+@@QAR
+إزاي تمسك كل الأخطاء globally في تطبيق Flutter، وإزاي تصمّم استراتيجية الـ error handling والـ logging للـ production؟
 @@A
 **Global capture** — errors come from two places:
 - **Framework errors** (build/layout/paint): `FlutterError.onError`.
@@ -416,6 +456,8 @@ Future<void> main() async {
 @@@ sc-22 | senior | video
 @@Q
 How would you build a video player with custom controls and picture-in-picture?
+@@QAR
+إزاي تعمل video player بـ custom controls وpicture-in-picture؟
 @@A
 - **Player**: `video_player` (official, basic), or `media_kit` / `chewie`-style wrappers for richer formats and controls; HLS/DASH streams for adaptive quality.
 - **Custom controls**: a `Stack` with the video and an overlay that listens to the controller's value (`position`, `duration`, `isPlaying`, `isBuffering`) — use `ValueListenableBuilder` so only the controls rebuild, auto-hide after a few seconds, seek bar, double-tap to skip, fullscreen with orientation changes.
@@ -450,6 +492,8 @@ ValueListenableBuilder<VideoPlayerValue>(
 @@@ sc-24 | mid | forms, validation
 @@Q
 How do you handle complex form validation with dependent fields?
+@@QAR
+إزاي تتعامل مع form validation معقد فيه fields معتمدة على بعض؟
 @@A
 - Keep form values in **one state object** (Cubit/Notifier); validators are **pure functions** that receive the whole form, so cross-field rules are easy: "confirm password matches", "end date after start date", "VAT number required if business account".
 - Revalidate dependent fields when their dependency changes (changing start date re-checks end date).
@@ -483,6 +527,8 @@ void main() {
 @@@ sc-25 | junior | onboarding
 @@Q
 How would you implement an onboarding flow with next, back and skip, shown only on first launch?
+@@QAR
+إزاي تعمل onboarding فيه next وback وskip، ويظهر أول مرة بس؟
 @@A
 - `PageView` with a `PageController`; buttons call `nextPage`/`previousPage`; show back only after page 0 and "Get started" on the last page; page indicators from `onPageChanged`.
 - **Skip** and **finish** both set a persisted flag (`onboarding_seen = true` in SharedPreferences) and navigate to login/home with `go` (replace, so back doesn't return to onboarding).
@@ -507,6 +553,8 @@ Future<void> _finish(BuildContext context) async {
 @@@ sc-26 | junior | settings, preferences
 @@Q
 How would you build a settings screen (theme, language, notifications) that persists preferences?
+@@QAR
+إزاي تعمل شاشة settings (الـ theme واللغة والإشعارات) بتحفظ الاختيارات؟
 @@A
 - `SettingsRepository` wraps storage (`SharedPreferencesAsync` / `SharedPreferencesWithCache`, or a local DB) and exposes typed getters/setters.
 - `SettingsCubit` loads settings at startup (before `runApp` or with a splash) and emits a `Settings` state.
@@ -533,6 +581,8 @@ BlocBuilder<SettingsCubit, Settings>(
 @@@ sc-27 | junior | take-home, career
 @@Q
 Take-home task: "Build a small e-commerce app from this API in 3 days." How do you approach it, and what do reviewers look at?
+@@QAR
+تاسك take-home: "اعمل تطبيق e-commerce صغير من الـ API ده في 3 أيام". هتبدأ إزاي، واللي بيراجعوا بيبصوا على ايه؟
 @@A
 Common in Egyptian company interviews. Reviewers judge **engineering quality**, not feature count:
 - **Read the brief twice**; list must-haves vs nice-to-haves; ask questions early.
@@ -550,6 +600,8 @@ Common in Egyptian company interviews. Reviewers judge **engineering quality**, 
 @@@ sc-28 | junior | behavioral, portfolio
 @@Q
 "Show us your previous work" / "Tell me about a project you're proud of." How should you answer?
+@@QAR
+"ورّينا شغلك اللي فات" أو "احكيلي عن مشروع فخور بيه". المفروض تجاوب إزاي؟
 @@A
 Pick **one or two** projects and tell a clear story:
 - **What** the app does and **who** uses it (downloads/users if public).
@@ -565,6 +617,8 @@ Pick **one or two** projects and tell a clear story:
 @@@ sc-29 | junior | behavioral
 @@Q
 "What would you do if you got a task outside your area of expertise?"
+@@QAR
+"هتعمل ايه لو جالك تاسك برا مجال خبرتك؟"
 @@A
 Show you're **resourceful and honest**, not that you know everything:
 1. Clarify the goal and deadline.
@@ -582,6 +636,8 @@ A short real example (e.g. "I had to write a native Kotlin plugin for the first 
 @@@ sc-30 | junior | behavioral
 @@Q
 "How do you define success in your role?"
+@@QAR
+"إزاي بتعرّف النجاح في دورك؟"
 @@A
 Connect your work to **users and the team**, not just finishing tickets:
 - Shipping features that users actually use, on time, with good quality (low crash rate, smooth performance, good ratings).
@@ -597,6 +653,8 @@ Mention how you'd **measure** it (crash-free users, release cadence, review feed
 @@@ sc-31 | mid | problem-solving, dsa
 @@Q
 How should a Flutter developer prepare for a problem-solving (DSA) round?
+@@QAR
+إزاي Flutter developer يحضّر لجولة problem-solving (DSA)؟
 @@A
 Many companies (including large ones in Egypt) include a problem-solving round alongside Flutter questions.
 - **Topics that cover most mobile interviews**: arrays & strings, hash maps/sets, two pointers, sliding window, stacks/queues, sorting & binary search, recursion, basic trees/BFS/DFS, Big-O.
@@ -627,6 +685,8 @@ void main() => print(twoSum([2, 7, 11, 15], 9)); // [0, 1]
 @@@ sc-32 | senior | performance, debugging
 @@Q
 A screen shows text, a stock-like chart and more text. When the user taps a card, the app freezes. How do you debug it?
+@@QAR
+شاشة فيها نص وchart زي البورصة ونص تاني. لما المستخدم يدوس على card التطبيق بيهنّج. هتعمل debug إزاي؟
 @@A
 First clarify: is it a **permanent freeze** (hang, or ANR on Android) or a **long stutter** (heavy jank)? Then measure, don't guess:
 
@@ -651,6 +711,8 @@ Finish by re-measuring to prove the fix, and add a performance check (e.g. an in
 @@@ sc-33 | mid | live-coding, state
 @@Q
 Live coding: build a screen that handles loading, success and error states.
+@@QAR
+Live coding: اعمل شاشة بتتعامل مع حالات الـ loading والـ success والـ error.
 @@A
 What interviewers check: a clear state model, **every** state handled (including empty and retry), no logic in `build`, and no `setState` after `dispose`.
 
@@ -716,6 +778,8 @@ class UsersView extends StatelessWidget {
 @@@ sc-34 | mid | dsa, strings, greedy
 @@Q
 DSA: rearrange a string so that no two identical letters are next to each other (`aabbcc` → e.g. `abcabc`; any valid order is fine). Return null if it's impossible.
+@@QAR
+DSA: رتّب string بحيث مفيش حرفين زي بعض جنب بعض (`aabbcc` ← مثلاً `abcabc`، وأي ترتيب صح ينفع). رجّع null لو ده مستحيل.
 @@A
 **Key observation:** it's impossible if the most frequent letter appears more than `(n + 1) / 2` times (e.g. `aaab`): there aren't enough other letters to separate its copies.
 
@@ -766,6 +830,8 @@ void main() {
 @@@ sc-35 | mid | dsa, binary-search
 @@Q
 DSA: `arr2` is the sorted array `arr1` with one element removed. Find the missing element in O(log n).
+@@QAR
+DSA: `arr2` هو الـ sorted array `arr1` وشايلين منه عنصر واحد. لاقي العنصر الناقص في O(log n).
 @@A
 Example: `arr1 = [1, 2, 3, 4, 5]`, `arr2 = [1, 2, 4, 5]` → `3`.
 
@@ -805,6 +871,8 @@ void main() {
 @@@ sc-36 | junior | behavioral
 @@Q
 "Tell me about the biggest mistake you made at work and how you fixed it."
+@@QAR
+"احكيلي عن أكبر غلطة عملتها في الشغل وإزاي صلحتها."
 @@A
 The interviewer is checking **ownership, honesty and learning**, not perfection. Pick a real technical mistake with real impact (not "I work too hard"), and answer with **STAR**:
 
@@ -824,6 +892,8 @@ Avoid blaming others, and don't choose a mistake that shows a lack of basic inte
 @@@ sc-37 | senior | behavioral, leadership
 @@Q
 "How do you handle a junior teammate who isn't contributing to the team?"
+@@QAR
+"هتتعامل إزاي مع زميل junior مش بيساهم مع الفريق؟"
 @@A
 Show that you look for the **cause** before judging, and that you handle it privately and step by step:
 
@@ -842,6 +912,8 @@ Never criticise them in public or quietly do their work for them; both hide the 
 @@@ sc-38 | mid | behavioral, deadlines
 @@Q
 "You might miss the deadline, or the requirements keep changing. What do you do?"
+@@QAR
+"ممكن تتأخر عن الـ deadline، أو الـ requirements بتفضل تتغير. هتعمل ايه؟"
 @@A
 **When a deadline is at risk:**
 1. **Raise it early**, as soon as you see the risk, not on the last day. Bring facts: what's done, what's left, the estimate.
@@ -863,6 +935,8 @@ Never criticise them in public or quietly do their work for them; both hide the 
 @@@ sc-39 | mid | behavioral, collaboration
 @@Q
 "How do you work with the backend and design teams?"
+@@QAR
+"بتشتغل إزاي مع فريق الباك إند وفريق الديزاين؟"
 @@A
 **With backend:**
 - Agree on the **API contract early** (OpenAPI/Swagger, or a shared document) before either side builds: field names, nullability, pagination, error format, date/time formats.
@@ -885,6 +959,8 @@ Give a short real example of a problem that good collaboration prevented or solv
 @@@ sc-40 | junior | behavioral
 @@Q
 "Why should we hire you? What makes you different?"
+@@QAR
+"ليه نختارك؟ ايه اللي يميزك؟"
 @@A
 This is a short pitch, not a list of adjectives. Structure it in three parts:
 
@@ -901,6 +977,8 @@ Keep it under a minute or two, and don't compare yourself to other candidates yo
 @@@ sc-41 | junior | behavioral, learning
 @@Q
 "How do you learn a new technology? Which technology do you want to learn next, and why?"
+@@QAR
+"بتتعلم تكنولوجيا جديدة إزاي؟ وعايز تتعلم أنهي تكنولوجيا الجاية وليه؟"
 @@A
 Describe a **repeatable process** and prove it with a recent example:
 1. **Official docs and samples first** (docs.flutter.dev, dart.dev, the package's README and example app), then reliable articles and talks.
@@ -919,6 +997,8 @@ For "what next", choose something that is **relevant to the role** and give a re
 @@@ sc-42 | junior | behavioral, introduction
 @@Q
 "Tell me about yourself."
+@@QAR
+"عرّفنا بنفسك."
 @@A
 This is almost always the first question, and it sets the tone. It's not your life story; it's a **60–90 second pitch** about you as a developer. Use **Present → Past → Future**:
 
@@ -935,6 +1015,8 @@ Tips: tailor it to the job description, leave out personal details that don't ma
 @@@ sc-43 | junior | behavioral, career
 @@Q
 "Where do you see yourself in a few years?"
+@@QAR
+"شايف نفسك فين بعد كام سنة؟"
 @@A
 The interviewer wants to know: are your goals realistic, will you stay and grow here, and do your goals fit what the company can offer?
 
@@ -951,6 +1033,8 @@ Avoid: "in your seat", "I don't know", goals that clearly mean leaving soon (e.g
 @@@ sc-44 | junior | behavioral, self-assessment
 @@Q
 "How would you rate your Flutter skills out of 10?"
+@@QAR
+"تقيّم مستواك في Flutter كام من 10؟"
 @@A
 It's a trap in both directions: **10** sounds arrogant (and invites very hard follow-ups), and **3–4** sounds like a lack of confidence. The number matters less than how you **justify** it.
 
@@ -967,6 +1051,8 @@ This shows self-awareness, which is what they're really testing. Expect follow-u
 @@@ sc-45 | junior | behavioral, motivation
 @@Q
 "Why do you want to join this company?"
+@@QAR
+"ليه عايز تشتغل في الشركة دي؟"
 @@A
 They want to see that you **researched them** and that your reasons go beyond salary.
 
@@ -986,6 +1072,8 @@ Avoid generic answers that would fit any company, and don't lead with salary, lo
 @@@ sc-46 | junior | behavioral, teamwork
 @@Q
 "When do you work alone, and when do you ask for help?"
+@@QAR
+"امتى بتشتغل لوحدك، وامتى بتطلب مساعدة؟"
 @@A
 The balance they want: you try on your own first, but you don't stay stuck for days.
 
@@ -1004,6 +1092,8 @@ A short real example makes it stronger.
 @@@ sc-47 | mid | behavioral, prioritization
 @@Q
 "How do you handle several priorities at once?"
+@@QAR
+"بتتعامل إزاي مع كذا أولوية في نفس الوقت؟"
 @@A
 Show a **system**, not "I work harder":
 
@@ -1022,6 +1112,8 @@ Then give a short example: *"During a release week, a crash spike came in while 
 @@@ sc-48 | mid | behavioral, values
 @@Q
 "What's one non-negotiable for you at work?"
+@@QAR
+"ايه الحاجة اللي مش بتتنازل عنها في الشغل؟"
 @@A
 They're checking your **values** and whether they fit the team. Pick something that is honest, professional, and that a good team would also value; explain **why** with a short story.
 

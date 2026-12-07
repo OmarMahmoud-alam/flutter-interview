@@ -27,6 +27,8 @@ export type Question = {
   tags: string[];
   /** English question, as asked in the interview. */
   question: string;
+  /** The question in Egyptian Arabic, keeping English technical terms. */
+  questionAr?: string;
   /** English answer, markdown. */
   answer: string;
   /** Short explanation in Egyptian Arabic. */
@@ -43,4 +45,5 @@ export type Category = {
   arabicTitle: string;
   icon: string;
   description: string;
+  arabicDescription: string;
 };

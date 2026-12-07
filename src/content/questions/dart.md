@@ -1,6 +1,8 @@
 @@@ dart-01 | junior | final, const
 @@Q
 What is the difference between `final` and `const`?
+@@QAR
+ايه الفرق بين `final` و`const`؟
 @@A
 - **`final`** — assigned once, value determined at **runtime**. The object itself can still be mutable (`final list = []; list.add(1);` is fine).
 - **`const`** — a **compile-time constant**, deeply immutable and canonicalised (identical `const` expressions share one instance). Everything inside must also be constant.
@@ -25,6 +27,8 @@ print(identical(const [1], const [1])); // true (canonicalised)
 @@@ dart-02 | junior | null-safety, late
 @@Q
 Explain sound null safety in Dart and the operators `?`, `!`, `??`, `?.` and `late`. Why can a `late final` field compile but crash at runtime?
+@@QAR
+اشرح الـ sound null safety في Dart والـ operators `?` و`!` و`??` و`?.` و`late`. وليه field نوعه `late final` ممكن يعدّي في الـ compile ويضرب وقت التشغيل؟
 @@A
 With sound null safety, types are non-nullable by default: a `String` can never be `null`; only `String?` can. The compiler enforces it, and because it's **sound** the runtime can rely on it too.
 
@@ -63,6 +67,8 @@ void main() {
 @@@ dart-03 | junior | future, stream
 @@Q
 What is the difference between a Future and a Stream? And between single-subscription and broadcast streams?
+@@QAR
+ايه الفرق بين Future وStream؟ وبين الـ single-subscription والـ broadcast streams؟
 @@A
 - A **Future<T>** represents a **single** value (or error) that will be available later — an HTTP request, reading a file.
 - A **Stream<T>** is a **sequence** of async values over time — WebSocket messages, location updates, Firestore snapshots, BLoC states.
@@ -102,6 +108,8 @@ Future<void> main() async {
 @@@ dart-04 | mid | event-loop
 @@Q
 Explain the Dart event loop: microtask queue vs event queue.
+@@QAR
+اشرح الـ event loop في Dart: الـ microtask queue والـ event queue.
 @@A
 Dart runs each isolate on a **single thread** with an event loop and two queues:
 - **Microtask queue** — high-priority, short tasks: `scheduleMicrotask`, completions of already-completed futures, `then` callbacks of `Future.value`.
@@ -128,6 +136,8 @@ void main() {
 @@@ dart-05 | mid | isolates, concurrency
 @@Q
 What are isolates? When do you need one instead of async/await, and when do you use `Isolate.run`, `Isolate.spawn` or `compute`?
+@@QAR
+يعني ايه isolates؟ امتى تحتاج واحد بدل async/await، وامتى تستخدم `Isolate.run` أو `Isolate.spawn` أو `compute`؟
 @@A
 An isolate is an independent Dart worker with its **own memory and event loop**; isolates don't share mutable memory and communicate by **message passing** (`SendPort`/`ReceivePort`).
 
@@ -170,6 +180,8 @@ class Repo {
 @@@ dart-06 | mid | async, errors
 @@Q
 How do you handle errors in async Dart code?
+@@QAR
+إزاي تتعامل مع الأخطاء في كود Dart الـ async؟
 @@A
 - With `async/await`, use `try/catch/finally` — exceptions from awaited futures are rethrown at the `await`.
 - With `then`, use `.catchError` / `onError`.
@@ -202,6 +214,8 @@ Future<User?> loadUser() async {
 @@@ dart-07 | mid | extensions
 @@Q
 What are extension methods? Give a useful example.
+@@QAR
+يعني ايه extension methods؟ اديني مثال مفيد.
 @@A
 Extensions add methods/getters to existing types (including ones you don't own) without subclassing. They're resolved **statically** by the variable's static type, so they don't work on `dynamic`.
 
@@ -226,6 +240,8 @@ extension EmailX on String {
 @@@ dart-08 | mid | records, patterns
 @@Q
 What are records and pattern matching in Dart 3?
+@@QAR
+يعني ايه records والـ pattern matching في Dart 3؟
 @@A
 **Records** are anonymous, immutable, fixed-size aggregates with value equality: `(int, String)` or with named fields `({double lat, double lng})`. Great for returning multiple values without a class.
 
@@ -257,6 +273,8 @@ void main() {
 @@@ dart-09 | junior | collections
 @@Q
 What are collection-if, collection-for and the spread operator?
+@@QAR
+يعني ايه collection-if وcollection-for والـ spread operator؟
 @@A
 They let you build lists, sets and maps declaratively — heavily used in widget `children`:
 - `if (cond) item` — include conditionally.
@@ -279,6 +297,8 @@ Column(
 @@@ dart-10 | mid | generics
 @@Q
 How do generics work in Dart? Are they reified?
+@@QAR
+الـ generics بتشتغل إزاي في Dart؟ وهل هي reified؟
 @@A
 Generics let classes and functions work with many types while keeping type safety (`List<User>`, `Future<T>`, `Result<T>`). You can bound them: `T extends Comparable<T>`.
 
@@ -304,6 +324,8 @@ void main() {
 @@@ dart-12 | junior | dynamic, var, object
 @@Q
 What is the difference between `var`, `dynamic` and `Object?`?
+@@QAR
+ايه الفرق بين `var` و`dynamic` و`Object?`؟
 @@A
 - **`var`** — type is **inferred** once from the initializer and then fixed (`var x = 1;` is `int`).
 - **`dynamic`** — opts out of static checking; any member access compiles and is checked at runtime (can crash).
@@ -316,6 +338,8 @@ Prefer `var`/`final` with inference, `Object?` when you truly accept anything; a
 @@@ dart-13 | senior | async-generators, zones
 @@Q
 What are `sync*` and `async*` generators? What are Zones?
+@@QAR
+يعني ايه `sync*` و`async*` generators؟ ويعني ايه Zones؟
 @@A
 - `sync*` returns an `Iterable` lazily using `yield` — values are produced on demand.
 - `async*` returns a `Stream` using `yield` / `yield*`.
@@ -341,6 +365,8 @@ Stream<String> countdown(int from) async* {
 @@@ dart-14 | mid | compilation
 @@Q
 How is Dart compiled? What is the difference between JIT and AOT?
+@@QAR
+Dart بتتعمل compile إزاي؟ وايه الفرق بين JIT وAOT؟
 @@A
 - **JIT (Just-In-Time)** — used in debug: code is compiled while running, enabling **hot reload** and fast dev cycles, at the cost of slower startup and lower peak performance.
 - **AOT (Ahead-Of-Time)** — used in profile/release: compiled to native ARM/x64 machine code for fast startup and predictable performance; no hot reload.
@@ -353,6 +379,8 @@ That's why you must measure performance in **profile mode**, never debug.
 @@@ dart-15 | junior | puzzle, references
 @@Q
 Predict the output: `var a = [1, 2, 3]; var b = a; b.add(4); print(a);`
+@@QAR
+توقّع الـ output: `var a = [1, 2, 3]; var b = a; b.add(4); print(a);`
 @@A
 It prints **`[1, 2, 3, 4]`**. Lists are objects; `b = a` copies the **reference**, not the list, so both variables point at the same list. To copy, use `[...a]`, `List.of(a)` or `a.toList()` (shallow copies — nested objects are still shared).
 @@AR
@@ -376,6 +404,8 @@ void main() {
 @@@ dart-16 | junior | equality, identical, hashcode
 @@Q
 What is the difference between `==` and `identical()`? Why is `MyClass() == MyClass()` false, how do you implement value equality, and what happens if you override `==` but not `hashCode`?
+@@QAR
+ايه الفرق بين `==` و`identical()`؟ ليه `MyClass() == MyClass()` بترجع false، وإزاي تعمل value equality، وايه اللي يحصل لو عملت override لـ `==` من غير `hashCode`؟
 @@A
 - `identical(a, b)` — true only if both refer to the **same object** in memory. Can't be overridden.
 - `==` — **equality**, which a class can override. By default `Object.==` is identity.
@@ -417,6 +447,8 @@ void main() {
 @@@ dart-18 | junior | is, as
 @@Q
 What is the difference between `is` and `as` in Dart?
+@@QAR
+ايه الفرق بين `is` و`as` في Dart؟
 @@A
 - `is` — a **type test** that returns a bool. After `if (x is String)`, Dart **promotes** `x` to `String` inside the block (for local variables).
 - `as` — a **cast**; throws a `TypeError` at runtime if the object isn't that type.
@@ -440,6 +472,8 @@ void describe(Object x) {
 @@@ dart-19 | mid | async, puzzle
 @@Q
 What's the difference between these two functions, and when does it matter?
+@@QAR
+ايه الفرق بين الـ two functions دول، وامتى يفرق؟
 @@A
 ```
 Future<int> a() => compute();          // returns the Future directly
@@ -479,6 +513,8 @@ Future<int> unsafe() {
 @@@ dart-21 | junior | parameters
 @@Q
 Positional vs named parameters, optional and required — explain Dart's parameter types.
+@@QAR
+الـ positional ولا الـ named parameters، والـ optional والـ required: اشرح أنواع الـ parameters في Dart.
 @@A
 - **Required positional** — `void f(int a)`; order matters.
 - **Optional positional** — `void f(int a, [int b = 0])`.
@@ -501,6 +537,8 @@ Widget card({required String title, String? subtitle, double elevation = 1}) =>
 @@@ dart-22 | junior | cascade, typedef
 @@Q
 What are cascade notation (`..`), `typedef` and arrow functions?
+@@QAR
+يعني ايه الـ cascade notation (`..`) و`typedef` والـ arrow functions؟
 @@A
 - **Cascade `..`** — performs several operations on the same object and returns the object; `?..` is the null-aware version.
 - **`typedef`** — gives a name to a function type (or any type): `typedef JsonMap = Map<String, dynamic>;`.
@@ -525,6 +563,8 @@ final paint = Paint()
 @@@ dart-23 | senior | memory, gc
 @@Q
 How does memory management work in Dart?
+@@QAR
+الـ memory management بتشتغل إزاي في Dart؟
 @@A
 Dart uses an automatic, **generational garbage collector**:
 - **Young generation (new space)** — short-lived objects (most widgets!) allocated fast and collected with a quick **scavenger** (copying collector). That's why rebuilding thousands of widget objects per frame is cheap.
@@ -540,6 +580,8 @@ Dart فيها garbage collector بيقسم الذاكرة لجيلين: الجي
 @@@ dart-25 | mid | async, future
 @@Q
 What happens if you `await` a Future that never completes? How do you protect against it?
+@@QAR
+ايه اللي يحصل لو عملت `await` لـ Future عمرها ما بتخلص؟ وإزاي تحمي نفسك من ده؟
 @@A
 The app does **not** freeze. `await` only suspends that one async function; the event loop keeps running, so taps, animations and other code still work. But the code after the `await` never runs: the spinner stays forever, `finally` blocks don't execute, and anything the function holds stays in memory.
 
@@ -571,6 +613,8 @@ Future<void> main() async {
 @@@ dart-26 | mid | codegen, freezed, sealed
 @@Q
 Code generation with `build_runner`: when do you use `freezed`, and when are Dart 3 sealed classes enough?
+@@QAR
+الـ code generation بـ `build_runner`: امتى تستخدم `freezed`، وامتى الـ sealed classes بتاعة Dart 3 تكفي؟
 @@A
 `build_runner` runs generators (freezed, json_serializable, injectable, retrofit...) that write `*.g.dart` / `*.freezed.dart` files next to your code: `dart run build_runner build --delete-conflicting-outputs` (or `watch` during development).
 
@@ -608,6 +652,8 @@ abstract class User with _$User {
 @@@ dart-27 | junior | imports, packages
 @@Q
 Relative imports vs `package:` imports: which is better, and why?
+@@QAR
+الـ relative imports ولا `package:` imports: أنهي أحسن وليه؟
 @@A
 - **`package:` import**: `import 'package:my_app/features/auth/login_page.dart';`
 - **Relative import**: `import '../auth/login_page.dart';`
@@ -625,6 +671,8 @@ Trade-offs: `package:` imports are clearer, easy to search and don't break when 
 @@@ dart-28 | mid | collections, complexity
 @@Q
 How does a `Map` work inside Dart (`LinkedHashMap`, hashing), and what is the time complexity of List, Set and Map operations?
+@@QAR
+الـ `Map` بيشتغل إزاي من جوه في Dart (`LinkedHashMap` والـ hashing)، وايه الـ time complexity لعمليات List وSet وMap؟
 @@A
 A map literal `{}` creates a **`LinkedHashMap`**: a **hash table** (each key's `hashCode` picks a bucket, `==` confirms the match) plus a record of **insertion order**, so iterating keys returns them in the order they were added.
 
@@ -659,6 +707,8 @@ final visible = users.where((u) => !blocked.contains(u.id)).toList();
 @@@ dart-29 | junior | assert, debugging
 @@Q
 What is `assert` in Dart, and when does it run?
+@@QAR
+يعني ايه `assert` في Dart، وامتى بتشتغل؟
 @@A
 `assert(condition, [message])` checks something that must **always** be true if the code is correct. If the condition is `false`, it throws an `AssertionError` with your message.
 
@@ -689,6 +739,8 @@ void main() {
 @@@ dart-30 | mid | callable, functions
 @@Q
 What is a callable class (`call()`)?
+@@QAR
+يعني ايه callable class (`call()`)؟
 @@A
 If a class defines a method named **`call`**, its instances can be **called like functions**: `validator('abc')` is the same as `validator.call('abc')`. When an instance is used where a function type is expected, Dart inserts the `.call` tear-off automatically.
 
@@ -727,6 +779,8 @@ void main() {
 @@@ dart-32 | junior | null-safety, mistakes
 @@Q
 What are the common mistakes with null safety (overusing `!`, misusing `late`, and others)?
+@@QAR
+ايه الأخطاء المشهورة في الـ null safety (الإفراط في `!`، واستخدام `late` غلط، وغيرهم)؟
 @@A
 1. **Overusing `!`.** It tells the compiler "trust me", and if you're wrong it throws *"Null check operator used on a null value"*, one of the most common Flutter crashes. Prefer `??`, `?.`, an early `return`, or a pattern.
 2. **`late` as a way to silence the compiler.** If the variable is read before it's assigned, you get a `LateInitializationError` at runtime. Use `late` only when initialisation is guaranteed (e.g. in `initState`) or for lazy values.

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/lib/lang";
 import { useProgress } from "@/lib/progress";
 
 function useCounts(ids: string[]) {
@@ -28,7 +29,7 @@ export function CategoryProgress({ ids }: { ids: string[] }) {
     <div className="mt-4 space-y-1.5">
       <ProgressBar {...c} />
       <p className="text-[11px] text-zinc-500">
-        {c.known} known · {c.review} to review
+        <T en={`${c.known} known · ${c.review} to review`} ar={`${c.known} عارفهم · ${c.review} محتاج تراجعهم`} />
       </p>
     </div>
   );
@@ -41,7 +42,10 @@ export function OverallProgress({ ids }: { ids: string[] }) {
     <div className="max-w-md space-y-1.5 pt-2">
       <ProgressBar {...c} />
       <p className="text-xs text-zinc-500">
-        Your progress: {c.known} of {c.total} known, {c.review} marked for review
+        <T
+          en={`Your progress: ${c.known} of ${c.total} known, ${c.review} marked for review`}
+          ar={`تقدّمك: عارف ${c.known} من ${c.total}، و${c.review} محتاج تراجعهم`}
+        />
       </p>
     </div>
   );

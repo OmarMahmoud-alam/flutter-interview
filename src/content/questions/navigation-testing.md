@@ -1,6 +1,8 @@
 @@@ nav-01 | junior | navigator
 @@Q
 How does Navigator 1.0 work? How do you pass data to and return data from a screen?
+@@QAR
+الـ Navigator 1.0 بيشتغل إزاي؟ وإزاي تبعت data لشاشة وترجّع data منها؟
 @@A
 `Navigator` manages a **stack** of `Route`s. `push` adds a route, `pop` removes the top one. Pass data through the screen's constructor; return data by passing a value to `pop`, which completes the `Future` returned by `push`.
 @@AR
@@ -20,6 +22,8 @@ if (color != null) setState(() => selected = color);
 @@@ nav-02 | mid | go_router, navigator2
 @@Q
 What is Navigator 2.0 / the Router API, and why do most apps use go_router?
+@@QAR
+يعني ايه Navigator 2.0 أو الـ Router API، وليه معظم التطبيقات بتستخدم go_router؟
 @@A
 Navigator 2.0 is **declarative**: the navigation stack is derived from app state (a list of `Page`s), which enables deep links, web URLs, browser back/forward and state restoration. Its raw API (`RouterDelegate`, `RouteInformationParser`) is verbose.
 
@@ -54,6 +58,8 @@ final router = GoRouter(
 @@@ nav-03 | mid | deep-links
 @@Q
 How do you implement deep links in Flutter?
+@@QAR
+إزاي تعمل deep links في Flutter؟
 @@A
 1. Configure the platforms: Android **App Links** (intent filters + `assetlinks.json` on your domain) and iOS **Universal Links** (Associated Domains + `apple-app-site-association`).
 2. Use the Router API / go_router so incoming URLs map directly to routes (Flutter's built-in deep linking handles it).
@@ -65,6 +71,8 @@ How do you implement deep links in Flutter?
 @@@ nav-04 | mid | platform-channels
 @@Q
 What are platform channels? Explain MethodChannel, EventChannel and Pigeon.
+@@QAR
+يعني ايه platform channels؟ اشرح MethodChannel وEventChannel وPigeon.
 @@A
 Platform channels let Dart talk to native Kotlin/Swift code via asynchronous message passing:
 - **MethodChannel** — request/response calls (`invokeMethod('getBatteryLevel')`).
@@ -92,6 +100,8 @@ Future<int?> getBatteryLevel() async {
 @@@ test-01 | junior | test-types
 @@Q
 What are the types of tests in Flutter?
+@@QAR
+ايه أنواع الـ tests في Flutter؟
 @@A
 - **Unit tests** (`package:test` / `flutter_test`) — a single function/class, no UI. Fast; most of your tests.
 - **Widget tests** (`testWidgets`) — build a widget in a test environment, interact (`tap`, `enterText`), assert with finders. No real device needed.
@@ -105,6 +115,8 @@ Follow the testing pyramid: many unit, fewer widget, few integration.
 @@@ test-02 | mid | widget-test
 @@Q
 Write a simple widget test. What are `pump` and `pumpAndSettle`?
+@@QAR
+اكتب widget test بسيط. ويعني ايه `pump` و`pumpAndSettle`؟
 @@A
 `pumpWidget` builds the widget. `pump()` triggers one frame (after state changes). `pump(duration)` advances the fake clock. `pumpAndSettle()` keeps pumping until no frames are scheduled — waits for animations to finish (it times out with infinite animations like a spinning `CircularProgressIndicator`).
 @@AR
@@ -126,6 +138,8 @@ testWidgets('counter increments', (tester) async {
 @@@ test-03 | mid | mocking
 @@Q
 How do you mock dependencies in Flutter tests?
+@@QAR
+إزاي تعمل mock للـ dependencies في tests بتاعة Flutter؟
 @@A
 - **mocktail** — no code generation; `class MockRepo extends Mock implements Repo {}`, then `when(() => repo.get()).thenAnswer((_) async => data)` and `verify(...)`.
 - **mockito** — uses `@GenerateMocks` + build_runner.
@@ -155,6 +169,8 @@ void main() {
 @@@ test-04 | senior | integration, ci
 @@Q
 How do you set up integration tests and run tests in CI?
+@@QAR
+إزاي تجهّز integration tests وتشغّل الـ tests في الـ CI؟
 @@A
 - Add `integration_test` (SDK), write tests in `integration_test/`, call `IntegrationTestWidgetsFlutterBinding.ensureInitialized()`, run with `flutter test integration_test`.
 - Use **Patrol** if you need to interact with native UI (permission dialogs, notifications).
@@ -182,6 +198,8 @@ void main() {
 @@@ test-05 | mid | golden
 @@Q
 What are golden tests and what are their pitfalls?
+@@QAR
+يعني ايه golden tests، وايه مشاكلها؟
 @@A
 A golden test renders a widget and compares it pixel-by-pixel to a stored reference image (`matchesGoldenFile`). Great for catching visual regressions in a design system.
 
@@ -202,6 +220,8 @@ testWidgets('PrimaryButton golden', (tester) async {
 @@@ nav-05 | mid | permissions
 @@Q
 How do you handle runtime permissions (camera, location) properly?
+@@QAR
+إزاي تتعامل صح مع الـ runtime permissions (الكاميرا واللوكيشن)؟
 @@A
 - Declare them natively (`AndroidManifest.xml`, `Info.plist` usage descriptions — missing iOS strings crash the app).
 - Request **in context**, just before the feature is used, with an explanation screen first.
@@ -213,6 +233,8 @@ How do you handle runtime permissions (camera, location) properly?
 @@@ nav-06 | senior | platform-channels, native
 @@Q
 How do you call Dart from native code, how are messages encoded, and how do errors cross a platform channel?
+@@QAR
+إزاي تنادي Dart من الـ native code، والرسايل بتتعمل encode إزاي، والأخطاء بتعدّي من الـ platform channel إزاي؟
 @@A
 **Both directions** use the same channel name: Dart calls native with `invokeMethod`, native calls Dart with `channel.invokeMethod(...)` on its side, while Dart registers `setMethodCallHandler`.
 
@@ -244,6 +266,8 @@ channel.invokeMethod("onLowBattery", mapOf("level" to 5))
 @@@ nav-07 | mid | platform-channels, testing
 @@Q
 How do you unit test code that uses a platform channel?
+@@QAR
+إزاي تعمل unit test لكود بيستخدم platform channel؟
 @@A
 Two levels:
 1. **Best**: hide the channel behind your own interface (`BatteryService`) and use a **fake** in cubit/widget tests — no channel involved.
@@ -281,6 +305,8 @@ void main() {
 @@@ nav-08 | mid | popscope, back
 @@Q
 `PopScope` replaced `WillPopScope`, partly because of Android's predictive back. How do you stop the user leaving a screen with unsaved changes?
+@@QAR
+`PopScope` بقى بديل `WillPopScope`، جزء من السبب هو الـ predictive back في Android. إزاي تمنع المستخدم يخرج من شاشة فيها تعديلات ما اتحفظتش؟
 @@A
 `WillPopScope` asked **at the moment of the back gesture** whether to allow it (an async callback). Android's **predictive back** shows a preview animation *while* the user swipes, so the system must know **in advance** whether back is allowed. That's why Flutter deprecated `WillPopScope` (3.12+) in favour of `PopScope`:
 
@@ -311,6 +337,8 @@ PopScope(
 @@@ nav-09 | junior | navigator
 @@Q
 What is the difference between `pushReplacement` and `pushAndRemoveUntil`? Why can `Navigator.pop` return `null`?
+@@QAR
+ايه الفرق بين `pushReplacement` و`pushAndRemoveUntil`؟ وليه `Navigator.pop` ممكن ترجّع `null`؟
 @@A
 - **`push`** — adds a route on top; returns a `Future<T?>` that completes when that route is popped.
 - **`pushReplacement`** — replaces the **current** route with the new one (e.g. Splash → Home), so back doesn't return to the splash.
@@ -343,6 +371,8 @@ setState(() => _color = color);
 @@@ nav-10 | senior | restoration
 @@Q
 What is state restoration (`RestorationMixin`), and why does it matter when the OS kills the app in the background?
+@@QAR
+يعني ايه state restoration (`RestorationMixin`)، وليه مهم لما الـ OS يقفل التطبيق وهو في الخلفية؟
 @@A
 When an app is in the background, the OS (especially Android on low-memory devices) can **kill the process**. When the user returns, the OS restarts the app and expects it to look as it did. Without restoration, the user lands on the home screen and loses the page, the scroll position and anything typed in a form.
 
@@ -394,6 +424,8 @@ class _CounterPageState extends State<CounterPage> with RestorationMixin {
 @@@ test-06 | mid | tdd, testing
 @@Q
 How do you apply TDD (Test-Driven Development) in practice to a Flutter Cubit or repository?
+@@QAR
+إزاي تطبّق الـ TDD (Test-Driven Development) عملياً على Cubit أو repository في Flutter؟
 @@A
 TDD is a short loop: **Red** (write a failing test for the next small behaviour), **Green** (write the minimum code to pass it), **Refactor** (clean up while tests stay green).
 
@@ -436,6 +468,8 @@ class LoginCubit extends Cubit<LoginState> {
 @@@ nav-11 | mid | modalroute, navigator
 @@Q
 What is `ModalRoute.of(context)` used for?
+@@QAR
+`ModalRoute.of(context)` بتتستخدم في ايه؟
 @@A
 `ModalRoute.of(context)` returns the **route that contains this widget** (the page or dialog it lives in). Common uses:
 - **Route arguments and name** with named routes: `ModalRoute.of(context)!.settings.arguments` and `settings.name`.

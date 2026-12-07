@@ -1,6 +1,8 @@
 @@@ rel-01 | junior | build-modes
 @@Q
 What are Flutter's build modes (debug, profile, release)?
+@@QAR
+ايه الـ build modes في Flutter (debug وprofile وrelease)؟
 @@A
 - **Debug** — JIT, hot reload, asserts enabled, DevTools debugging, slow. For development.
 - **Profile** — AOT like release, but keeps enough tracing for DevTools performance tooling. **Use it to measure performance.** Not on emulators/simulators.
@@ -14,6 +16,8 @@ What are Flutter's build modes (debug, profile, release)?
 @@@ rel-02 | junior | apk, aab
 @@Q
 What is the difference between an APK and an Android App Bundle (AAB)?
+@@QAR
+ايه الفرق بين APK والـ Android App Bundle (AAB)؟
 @@A
 - **APK** — the installable package. A "fat" APK contains code and resources for every ABI and screen density.
 - **AAB** — a publishing format uploaded to Google Play. Play generates **optimised split APKs** per device (only its ABI, density, language), so downloads are much smaller. Required for new apps on Google Play.
@@ -27,6 +31,8 @@ Use `flutter build appbundle` for the store, `flutter build apk --split-per-abi`
 @@@ rel-03 | mid | signing
 @@Q
 How does code signing work for Android and iOS?
+@@QAR
+الـ code signing بيشتغل إزاي في Android وiOS؟
 @@A
 **Android:** create an upload **keystore** (`keytool`), reference it from `android/key.properties` (never commit it), configure `signingConfigs.release` in Gradle. With **Play App Signing**, Google holds the app signing key and you sign uploads with the upload key (recoverable if lost).
 
@@ -47,6 +53,8 @@ storeFile=/path/to/upload-keystore.jks
 @@@ rel-04 | mid | obfuscation, tree-shaking
 @@Q
 What are tree shaking, obfuscation and `--split-debug-info`?
+@@QAR
+يعني ايه tree shaking والـ obfuscation و`--split-debug-info`؟
 @@A
 - **Tree shaking** — the AOT compiler removes code that is never used (also unused icon glyphs with `--tree-shake-icons`), shrinking the binary.
 - **Obfuscation** (`--obfuscate`) — renames Dart symbols so reverse engineering is harder. It's not real security.
@@ -64,6 +72,8 @@ flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols
 @@@ rel-05 | mid | ota, shorebird
 @@Q
 How do you ship a hotfix to an app that's already in the store? What is Shorebird?
+@@QAR
+إزاي تنزّل hotfix لتطبيق موجود على الستور؟ ويعني ايه Shorebird؟
 @@A
 Normally: fix, bump the version, rebuild, submit for review, and wait for users to update — use **staged rollouts** and a **forced/soft update** prompt (`in_app_update` on Android, a min-version check from your backend / Remote Config).
 
@@ -77,6 +87,8 @@ Normally: fix, bump the version, rebuild, submit for review, and wait for users 
 @@@ rel-06 | mid | ci-cd
 @@Q
 How would you set up CI/CD for a Flutter app?
+@@QAR
+إزاي تجهّز CI/CD لتطبيق Flutter؟
 @@A
 **On every PR:** `flutter pub get` → `dart format --set-exit-if-changed` → `flutter analyze` → `flutter test --coverage` (+ goldens on a fixed OS).
 
@@ -111,6 +123,8 @@ jobs:
 @@@ rel-07 | junior | package, plugin
 @@Q
 What is the difference between a Flutter package and a plugin? What is a federated plugin?
+@@QAR
+ايه الفرق بين الـ package والـ plugin في Flutter؟ ويعني ايه federated plugin؟
 @@A
 - **Package** — pure Dart code (e.g. `provider`, `equatable`). Works everywhere Dart runs.
 - **Plugin** — a package that also contains **platform-specific native code** (Kotlin/Swift/C++/JS) and talks to it through platform channels or FFI (e.g. `camera`, `geolocator`).
@@ -124,6 +138,8 @@ What is the difference between a Flutter package and a plugin? What is a federat
 @@@ rel-08 | mid | pubspec, versions
 @@Q
 How does versioning work in `pubspec.yaml` — caret syntax, `pubspec.lock`, and dependency conflicts?
+@@QAR
+الـ versioning في `pubspec.yaml` بيشتغل إزاي: الـ caret syntax و`pubspec.lock` والـ dependency conflicts؟
 @@A
 - `version: 1.4.2+17` — the app's version name `1.4.2` and build number `17` (versionCode / CFBundleVersion).
 - `^2.3.0` (caret) means `>=2.3.0 <3.0.0` — any compatible version under semantic versioning (for `0.x`, `^0.4.1` means `<0.5.0`).
@@ -151,6 +167,8 @@ dependencies:
 @@@ rel-09 | mid | feature-flags
 @@Q
 What are feature flags, and how would you use them for A/B testing or gradual rollouts?
+@@QAR
+يعني ايه feature flags، وإزاي تستخدمها في الـ A/B testing أو النشر التدريجي؟
 @@A
 A feature flag is a remote switch (Firebase Remote Config, LaunchDarkly, your backend) that turns code paths on or off **without a new release**.
 
@@ -171,6 +189,8 @@ final useNewCheckout = rc.getBool('new_checkout_enabled');
 @@@ rel-10 | junior | store-release
 @@Q
 What are the steps to publish a Flutter app to Google Play and the App Store?
+@@QAR
+ايه خطوات نشر تطبيق Flutter على Google Play والـ App Store؟
 @@A
 **Common:** set app name, icons, bundle ID/application ID, version, privacy policy; test a release build.
 
@@ -186,6 +206,8 @@ What are the steps to publish a Flutter app to Google Play and the App Store?
 @@@ rel-11 | senior | app-size, deferred
 @@Q
 How do you reduce the app's download size? Your app is 80 MB and the PM wants it under 30 MB — what do you cut, and where does deferred loading (`deferred as`) help?
+@@QAR
+إزاي تصغّر حجم التطبيق؟ التطبيق 80 MB والـ PM عايزه أقل من 30 MB: هتشيل ايه، وفين الـ deferred loading (`deferred as`) بيفيد؟
 @@A
 1. **Measure**: `flutter build appbundle --analyze-size` (or `apk`/`ipa`) + DevTools App Size; compare what users actually download (Play Console shows per-device size).
 2. Ship **AAB** (per-ABI/density splits) instead of a fat APK — often the biggest win.
@@ -228,6 +250,8 @@ class ReportsLoader extends StatelessWidget {
 @@@ rel-12 | mid | ffi, native
 @@Q
 When would you use Dart FFI instead of a MethodChannel?
+@@QAR
+امتى تستخدم Dart FFI بدل MethodChannel؟
 @@A
 - **FFI** (`dart:ffi`) calls **C/C++ (or Rust via C ABI)** functions directly and **synchronously** in the same process — no message serialisation. Best for performance-critical native libraries: image/audio processing, crypto, SQLite, a shared C++ core. `ffigen` generates bindings.
 - **MethodChannel** talks to **platform APIs** written in Kotlin/Swift (camera, Bluetooth, system settings). It's async and serialises messages, so it's slower for heavy, chatty calls.
@@ -242,6 +266,8 @@ Rule: platform SDK → channel (or Pigeon); portable native library → FFI.
 @@@ rel-13 | mid | background
 @@Q
 How do you run background tasks in Flutter?
+@@QAR
+إزاي تشغّل background tasks في Flutter؟
 @@A
 Dart code stops when the OS suspends the app, so use OS schedulers:
 - **workmanager** — periodic/one-off tasks via Android WorkManager and iOS BGTaskScheduler (iOS decides when, minimum ~15 min, not guaranteed).
@@ -259,6 +285,8 @@ Keep tasks short, idempotent, and respect battery/platform limits.
 @@@ rel-15 | junior | build, gradle, tooling
 @@Q
 Why is the first `flutter run` so slow? (Gradle, Xcode, CocoaPods)
+@@QAR
+ليه أول `flutter run` بيبقى بطيء أوي؟ (Gradle وXcode وCocoaPods)
 @@A
 The first run builds a full native app from scratch:
 - **Android**: the Gradle daemon starts, Gradle (and the Android Gradle Plugin) **downloads all dependencies**, compiles the Kotlin/Java code of your app and every plugin, then packages and installs the APK.
@@ -280,6 +308,8 @@ Ways to keep it fast:
 @@@ rel-16 | senior | plugins, packages, pub
 @@Q
 Have you built a plugin or package? Walk through your approach.
+@@QAR
+عملت plugin أو package قبل كده؟ اشرح طريقتك.
 @@A
 A strong answer goes through the steps in order:
 
@@ -321,6 +351,8 @@ class Battery {
 @@@ rel-17 | senior | dependencies, plugins
 @@Q
 Have you had to patch or fork a third-party plugin? What did you do?
+@@QAR
+اضطريت تعدّل أو تعمل fork لـ plugin مش بتاعك؟ عملت ايه؟
 @@A
 Plugins break: a new Android Gradle Plugin or Xcode version, a crash on a specific device, an abandoned package. A mature process:
 

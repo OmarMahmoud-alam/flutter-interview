@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { categories } from "@/content/categories";
 import { LEVELS, type CategoryId, type Level } from "@/content/types";
 import type { QuestionView } from "@/lib/data";
+import { T, useLang } from "@/lib/lang";
 import { useProgress } from "@/lib/progress";
 import { QuestionCard } from "./QuestionCard";
 
@@ -23,12 +24,14 @@ export function QuestionExplorer({
   const [status, setStatus] = useState<StatusFilter>("all");
   const [tag, setTag] = useState<string | null>(null);
   const progress = useProgress();
+  const lang = useLang();
 
   const fuse = useMemo(
     () =>
       new Fuse(questions, {
         keys: [
           { name: "question", weight: 3 },
+          { name: "questionAr", weight: 3 },
           { name: "tags", weight: 2 },
           { name: "answer", weight: 1 },
           { name: "arabic", weight: 0.5 },
@@ -73,7 +76,7 @@ export function QuestionExplorer({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search questions, answers, tags… (e.g. isolate, keys, DIP)"
+          placeholder={lang === "ar" ? "دوّر في الأسئلة والإجابات والـ tags… (مثلاً isolate أو keys أو DIP)" : "Search questions, answers, tags… (e.g. isolate, keys, DIP)"}
           className="w-full rounded-xl border border-zinc-300 bg-transparent px-4 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-zinc-700"
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -89,7 +92,7 @@ export function QuestionExplorer({
           <span className="mx-1 h-4 w-px bg-zinc-300 dark:bg-zinc-700" />
           {(["all", "new", "review", "known"] as StatusFilter[]).map((s) => (
             <button key={s} className={`${chip(status === s)} capitalize`} onClick={() => setStatus(s)}>
-              {s === "all" ? "Any status" : s === "new" ? "Not reviewed" : s === "review" ? "To review" : "Known"}
+              {s === "all" ? <T en="Any status" ar="أي حالة" /> : s === "new" ? <T en="Not reviewed" ar="ما اتراجعش" /> : s === "review" ? <T en="To review" ar="محتاج مراجعة" /> : <T en="Known" ar="عارفه" />}
             </button>
           ))}
           {showCategoryFilter && (
@@ -98,10 +101,10 @@ export function QuestionExplorer({
               onChange={(e) => setCategory(e.target.value as CategoryId | "all")}
               className="rounded-full border border-zinc-300 bg-transparent px-3 py-1 text-xs dark:border-zinc-700"
             >
-              <option value="all">All categories</option>
+              <option value="all">{lang === "ar" ? "كل الأقسام" : "All categories"}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.title}
+                  {lang === "ar" ? c.arabicTitle : c.title}
                 </option>
               ))}
             </select>
@@ -111,6 +114,7 @@ export function QuestionExplorer({
           {tags.map((t) => (
             <button
               key={t}
+              dir="ltr"
               onClick={() => setTag(tag === t ? null : t)}
               className={`rounded-md px-2 py-0.5 text-xs ${
                 tag === t
@@ -125,7 +129,7 @@ export function QuestionExplorer({
       </div>
 
       <p className="text-sm text-zinc-500">
-        {results.length} of {questions.length} questions
+        <T en={`${results.length} of ${questions.length} questions`} ar={`${results.length} من ${questions.length} سؤال`} />
       </p>
 
       <div className="space-y-3">
@@ -134,7 +138,7 @@ export function QuestionExplorer({
         ))}
         {results.length === 0 && (
           <p className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500 dark:border-zinc-700">
-            No questions match these filters.
+            <T en="No questions match these filters." ar="مفيش أسئلة على الفلاتر دي." />
           </p>
         )}
       </div>

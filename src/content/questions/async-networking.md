@@ -1,6 +1,8 @@
 @@@ net-01 | junior | futurebuilder
 @@Q
 How does FutureBuilder work, and what is the most common mistake with it?
+@@QAR
+الـ FutureBuilder بيشتغل إزاي، وايه أشهر غلطة فيه؟
 @@A
 `FutureBuilder` listens to a `Future` and rebuilds with an `AsyncSnapshot` (`connectionState`, `hasData`, `hasError`, `data`, `error`).
 
@@ -36,6 +38,8 @@ class _ProductsState extends State<Products> {
 @@@ net-02 | junior | streambuilder
 @@Q
 When would you use StreamBuilder?
+@@QAR
+امتى تستخدم StreamBuilder؟
 @@A
 When the UI must reflect a value that changes over time: Firestore snapshots, WebSocket messages, connectivity status, auth state, a BLoC's stream. It subscribes on mount and unsubscribes on dispose automatically. The same rule applies as `FutureBuilder`: don't create the stream inside `build`.
 @@AR
@@ -44,6 +48,8 @@ When the UI must reflect a value that changes over time: Firestore snapshots, We
 @@@ net-03 | mid | http, dio, interceptors
 @@Q
 `http` vs `dio` — which do you use and why? How does Dio work internally (interceptors chain, transformers, `CancelToken`)?
+@@QAR
+`http` ولا `dio`، بتستخدم أنهي وليه؟ وDio بيشتغل إزاي من جوه (الـ interceptors chain والـ transformers و`CancelToken`)؟
 @@A
 - **`http`** — official, minimal, composable. Good for simple needs.
 - **`dio`** — richer: interceptors (auth tokens, logging, retry), global `BaseOptions` (base URL, timeouts, headers), request cancellation (`CancelToken`), `FormData`/multipart uploads with progress, typed `DioException`s. For a production app with auth refresh and logging, `dio` (often with `retrofit`) saves a lot of code.
@@ -93,6 +99,8 @@ Future<Response> search(String q) {
 @@@ net-04 | senior | interceptors, auth
 @@Q
 How would you implement automatic access-token refresh?
+@@QAR
+إزاي تعمل refresh للـ access token أوتوماتيك؟
 @@A
 Use a `dio` interceptor:
 1. `onRequest` — attach the access token.
@@ -141,6 +149,8 @@ class AuthInterceptor extends QueuedInterceptor {
 @@@ net-05 | mid | json
 @@Q
 How do you handle JSON serialization in Flutter?
+@@QAR
+إزاي تتعامل مع الـ JSON serialization في Flutter؟
 @@A
 - **Manual** — `fromJson`/`toJson` by hand with `dart:convert`. Fine for small models.
 - **Code generation** — `json_serializable` (+ `json_annotation`) generates the boilerplate; `freezed` adds immutability, `copyWith`, `==` and union types on top.
@@ -170,6 +180,8 @@ abstract class Product with _$Product {
 @@@ net-06 | junior | local-storage, local-database
 @@Q
 What local storage options exist in Flutter, and when do you use each? How do you choose a local database (sqflite, Drift, Isar, Hive), SQL or NoSQL?
+@@QAR
+ايه طرق التخزين المحلي في Flutter، وامتى تستخدم كل واحدة؟ وإزاي تختار local database (sqflite أو Drift أو Isar أو Hive)، SQL ولا NoSQL؟
 @@A
 - **SharedPreferences** — small key-value settings (theme, onboarding seen). Not for secrets or large data.
 - **flutter_secure_storage** — tokens and secrets (Keychain / Android Keystore-backed encryption).
@@ -188,6 +200,8 @@ What local storage options exist in Flutter, and when do you use each? How do yo
 @@@ net-07 | mid | future-wait
 @@Q
 How do you run several async calls in parallel? What happens if one fails?
+@@QAR
+إزاي تشغّل كذا async call في نفس الوقت؟ وايه اللي يحصل لو واحدة فشلت؟
 @@A
 Start the futures first, then await them together with `Future.wait([...])` (or record syntax `(f1, f2).wait`). Total time ≈ the slowest call instead of the sum.
 
@@ -209,6 +223,8 @@ Future<void> loadHome() async {
 @@@ net-08 | mid | debounce, cancel
 @@Q
 How do you implement a search-as-you-type field efficiently?
+@@QAR
+إزاي تعمل search-as-you-type بكفاءة؟
 @@A
 - **Debounce** input (e.g. 300 ms) so you don't send a request per keystroke.
 - **Cancel / ignore stale responses** so an older slow response doesn't overwrite a newer one (Bloc `restartable()` transformer, `CancelToken` in dio, or compare a request id).
@@ -244,6 +260,8 @@ class SearchCubit extends Cubit<List<String>> {
 @@@ net-09 | senior | websockets, realtime
 @@Q
 How would you handle a WebSocket connection in a Flutter app?
+@@QAR
+إزاي تتعامل مع WebSocket connection في تطبيق Flutter؟
 @@A
 - Wrap it in a service/repository that exposes a `Stream` of typed messages and a `send` method.
 - Handle **reconnection** with exponential backoff, and resubscribe after reconnecting.
@@ -256,6 +274,8 @@ How would you handle a WebSocket connection in a Flutter app?
 @@@ net-10 | mid | connectivity
 @@Q
 How do you detect offline state? Is `connectivity_plus` enough?
+@@QAR
+إزاي تعرف إن المستخدم offline؟ وهل `connectivity_plus` كفاية؟
 @@A
 `connectivity_plus` tells you the **network type** (wifi, mobile, none), not whether the internet is actually reachable (captive portals, no data). For real reachability, ping your backend or use a package like `internet_connection_checker_plus`, and — most importantly — handle request failures gracefully (`SocketException`, timeouts) rather than relying only on a pre-check.
 @@AR
@@ -264,6 +284,8 @@ How do you detect offline state? Is `connectivity_plus` enough?
 @@@ net-11 | mid | retry, backoff
 @@Q
 How would you implement retry logic with exponential backoff?
+@@QAR
+إزاي تعمل retry logic بـ exponential backoff؟
 @@A
 Retry only **transient** failures (timeouts, connection errors, 5xx, 429) — never 4xx validation errors — and only for **idempotent** requests (GET, or POST with an idempotency key). Wait longer after each attempt (e.g. 0.5s, 1s, 2s, 4s) plus random **jitter** so many clients don't retry at the same moment, and cap the number of attempts. Respect a `Retry-After` header. In dio, an interceptor or the `dio_smart_retry` package does this.
 @@AR
@@ -292,6 +314,8 @@ Future<T> retry<T>(Future<T> Function() task, {int maxAttempts = 4}) async {
 @@@ net-12 | senior | caching, images
 @@Q
 How do you cache API responses in a Flutter app? For example, design the caching layer for a news app that shows articles with images.
+@@QAR
+إزاي تعمل cache لردود الـ API في تطبيق Flutter؟ مثلاً صمّم الـ caching layer لتطبيق أخبار بيعرض مقالات بصور.
 @@A
 Pick a strategy per endpoint:
 - **Cache-first** — show cached data, refresh only when stale (catalogues, config).
@@ -314,6 +338,8 @@ Implementation: store responses in a DB (Drift/Isar/Hive) with a timestamp/TTL i
 @@@ net-14 | mid | graphql, api
 @@Q
 How do you use GraphQL in Flutter? What are its pros and cons compared with REST?
+@@QAR
+إزاي تستخدم GraphQL في Flutter؟ وايه مميزاته وعيوبه مقارنة بـ REST؟
 @@A
 Packages: **`graphql_flutter`** (client + widgets like `Query`/`Mutation`, with a normalized cache) and **`ferry`** (strongly typed with code generation from the schema). `graphql_codegen` can also generate typed classes for `graphql_flutter`.
 

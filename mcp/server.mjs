@@ -42,7 +42,7 @@ function parseFile(category, text) {
       const sections = {};
       let current = "";
       for (const line of rest) {
-        const m = line.match(/^@@(Q|A|AR|CODE|FOLLOW|SOURCE)\s*$/);
+        const m = line.match(/^@@(QAR|Q|A|AR|CODE|FOLLOW|SOURCE)\s*$/);
         if (m) {
           current = m[1];
           sections[current] = "";
@@ -61,6 +61,7 @@ function parseFile(category, text) {
         level,
         tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
         question: (sections.Q ?? "").trim(),
+        questionAr: (sections.QAR ?? "").trim(),
         answer: (sections.A ?? "").trim(),
         arabic: (sections.AR ?? "").trim(),
         code: (sections.CODE ?? "").trim(),
@@ -195,6 +196,7 @@ function fullQuestion(q, progress) {
     "",
     "## Question",
     q.question,
+    q.questionAr ? `\n(بالعربي: ${q.questionAr})` : "",
     "",
     "## Reference answer",
     q.answer,

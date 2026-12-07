@@ -6,6 +6,7 @@ import type { CategoryId } from "@/content/types";
 import { toViews } from "@/lib/data";
 import { getQuestionsByCategory } from "@/lib/questions";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
+import { T } from "@/lib/lang";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.id }));
@@ -26,20 +27,21 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/" className="text-sm text-zinc-500 hover:text-brand">← All categories</Link>
+        <Link href="/" className="text-sm text-zinc-500 hover:text-brand"><T en="← All categories" ar="→ كل الأقسام" /></Link>
         <div className="mt-3 flex items-center gap-3">
           <span className="text-3xl">{c.icon}</span>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{c.title}</h1>
-            <p dir="rtl" className="font-arabic text-sm text-zinc-500">{c.arabicTitle}</p>
+            <h1 className="text-2xl font-semibold tracking-tight"><T en={c.title} ar={c.arabicTitle} /></h1>
+            <p dir="rtl" className="lang-en font-arabic text-sm text-zinc-500">{c.arabicTitle}</p>
+            <p dir="ltr" className="lang-ar text-sm text-zinc-500">{c.title}</p>
           </div>
         </div>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">{c.description}</p>
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400"><T en={c.description} ar={c.arabicDescription} /></p>
         <Link
           href={`/quiz/?c=${c.id}`}
           className="mt-3 inline-block text-sm font-medium text-brand hover:underline"
         >
-          Quiz me on {c.title} →
+          <T en={`Quiz me on ${c.title} →`} ar={`اختبرني في ${c.arabicTitle} ←`} />
         </Link>
       </div>
       <QuestionExplorer questions={questions} />

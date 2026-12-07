@@ -1,6 +1,8 @@
 @@@ perf-01 | junior | jank, fps
 @@Q
 What is jank, and what is the frame budget?
+@@QAR
+يعني ايه jank، وايه هو الـ frame budget؟
 @@A
 Jank is visible stutter caused by **dropped frames**. At 60 Hz each frame has ~**16 ms**; at 120 Hz only ~8 ms. Each frame needs work on the **UI thread** (build, layout, paint → layer tree) and the **raster thread** (turning layers into GPU commands). If either exceeds the budget, a frame is dropped.
 @@AR
@@ -9,6 +11,8 @@ Jank is visible stutter caused by **dropped frames**. At 60 Hz each frame has ~*
 @@@ perf-02 | mid | profiling, devtools
 @@Q
 How do you find and diagnose performance problems in Flutter? Which DevTools features do you use most, and for what?
+@@QAR
+إزاي تلاقي مشاكل الأداء في Flutter وتعرف سببها؟ وايه أكتر features في DevTools بتستخدمها وفي ايه؟
 @@A
 1. Run in **profile mode** (`flutter run --profile`) on a **real device** — debug mode is much slower and misleading.
 2. Measure before and after each fix.
@@ -43,6 +47,8 @@ void loadFeed() {
 @@@ perf-03 | mid | rebuilds, state-management
 @@Q
 How do you reduce unnecessary widget rebuilds (including with state management)? And why might a screen rebuild twice for one tap?
+@@QAR
+إزاي تقلل الـ widget rebuilds اللي ملهاش لازمة (ومع الـ state management كمان)؟ وليه شاشة ممكن تعمل rebuild مرتين في ضغطة واحدة؟
 @@A
 **Best practices**
 - Use `const` constructors.
@@ -85,6 +91,8 @@ BlocBuilder<CartCubit, CartState>(
 @@@ perf-04 | junior | lists
 @@Q
 Why use ListView.builder instead of ListView with children?
+@@QAR
+ليه تستخدم ListView.builder بدل ListView بالـ children؟
 @@A
 `ListView(children: [...])` builds **all** children up front — fine for a few items, terrible for hundreds. `ListView.builder` (and `GridView.builder`, `SliverList`) builds items **lazily** as they scroll into view and recycles them, keeping memory and build time constant.
 
@@ -103,6 +111,8 @@ ListView.builder(
 @@@ perf-05 | mid | repaint, opacity
 @@Q
 What are RepaintBoundary and saveLayer, and why are Opacity and clipping expensive?
+@@QAR
+يعني ايه RepaintBoundary وsaveLayer، وليه الـ Opacity والـ clipping تقال؟
 @@A
 - **RepaintBoundary** gives a subtree its own layer, so it repaints independently. Useful around frequently-animating widgets (a spinner, a video) so the rest doesn't repaint — but each layer costs memory, so don't add them everywhere.
 - **saveLayer** allocates an offscreen buffer; `Opacity` (on non-trivial children), `ShaderMask`, `ColorFilter` and some clips can trigger it — expensive on the raster thread.
@@ -125,6 +135,8 @@ FadeTransition(opacity: animation, child: const Card());
 @@@ perf-06 | mid | images
 @@Q
 How do you optimise images in a Flutter app?
+@@QAR
+إزاي تحسّن الصور في تطبيق Flutter؟
 @@A
 - Decode at display size: `cacheWidth`/`cacheHeight` (or `ResizeImage`) — a 4000px photo in a 100px avatar wastes memory.
 - Cache network images (`cached_network_image`).
@@ -147,6 +159,8 @@ Image.network(
 @@@ perf-07 | mid | memory-leaks
 @@Q
 What causes memory leaks in Flutter, and how do you find them?
+@@QAR
+ايه اللي بيعمل memory leaks في Flutter، وإزاي تلاقيها؟
 @@A
 Common causes:
 - Not disposing `AnimationController`, `TextEditingController`, `ScrollController`, `FocusNode`.
@@ -162,6 +176,8 @@ Find them with DevTools **Memory** (heap snapshots, diff, "retaining path") and 
 @@@ perf-08 | senior | startup
 @@Q
 How do you improve app startup time?
+@@QAR
+إزاي تحسّن وقت فتح التطبيق (startup time)؟
 @@A
 - Measure first: `flutter run --trace-startup --profile`.
 - Do minimal work before `runApp`; defer non-critical init (analytics, remote config) until after the first frame.
@@ -188,6 +204,8 @@ Future<void> main() async {
 @@@ perf-09 | senior | rendering-pipeline
 @@Q
 Describe Flutter's rendering pipeline for one frame.
+@@QAR
+اشرح الـ rendering pipeline بتاع Flutter في frame واحد.
 @@A
 On each vsync signal:
 1. **Animate** — tickers advance animations.
@@ -205,6 +223,8 @@ Steps 1–6 run on the UI thread; step 7 on the raster thread.
 @@@ perf-11 | mid | helper-methods
 @@Q
 Why does the Flutter team recommend widget classes over helper methods that return widgets?
+@@QAR
+ليه فريق Flutter بينصح بـ widget classes بدل helper methods بترجّع widgets؟
 @@A
 A method like `Widget _buildHeader()` is just inlined into its parent's `build`: it **always rebuilds** when the parent rebuilds, can't be `const`, has no own `BuildContext` (so `Theme.of`/`InheritedWidget` lookups use the parent's context and rebuild the parent), and doesn't show up as a separate node in DevTools.
 
@@ -215,6 +235,8 @@ A separate `StatelessWidget` gets its own element, can be `const`, rebuilds inde
 @@@ perf-12 | mid | mediaquery, rebuilds
 @@Q
 What is the difference between `MediaQuery.of(context)` and `MediaQuery.sizeOf(context)`, and how does each affect rebuilds?
+@@QAR
+ايه الفرق بين `MediaQuery.of(context)` و`MediaQuery.sizeOf(context)`، وكل واحد بيأثر على الـ rebuilds إزاي؟
 @@A
 `MediaQuery.of(context)` makes the widget depend on the **whole** `MediaQueryData`: size, padding, view insets (keyboard), text scale, brightness and more. Any change to any field rebuilds it. When the keyboard opens, `viewInsets` changes on every animation frame, so every widget that called `MediaQuery.of` rebuilds about 15–20 times, even if it only needed the screen width.
 

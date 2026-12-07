@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { categoryById } from "@/content/categories";
 import { toViews } from "@/lib/data";
 import { getAllQuestions, getQuestion } from "@/lib/questions";
-import { InlineCode } from "@/components/InlineCode";
+import { QuestionTitle } from "@/components/QuestionTitle";
+import { T } from "@/lib/lang";
 import { LevelBadge } from "@/components/LevelBadge";
 import { QuestionBody } from "@/components/QuestionBody";
 import { StatusButtons } from "@/components/StatusButtons";
@@ -34,11 +35,11 @@ export default async function QuestionPage({ params }: PageProps<"/q/[id]">) {
   return (
     <article className="mx-auto max-w-3xl space-y-6">
       <Link href={`/c/${c.id}/`} className="text-sm text-zinc-500 hover:text-brand">
-        ← {c.icon} {c.title}
+        <T en={`← ${c.icon} ${c.title}`} ar={`→ ${c.icon} ${c.arabicTitle}`} />
       </Link>
       <div className="space-y-3">
         <LevelBadge level={q.level} />
-        <h1 className="text-2xl font-semibold leading-snug tracking-tight"><InlineCode text={q.question} /></h1>
+        <h1 className="text-2xl font-semibold leading-snug tracking-tight"><QuestionTitle q={q} /></h1>
       </div>
       <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
         <QuestionBody q={q} />
@@ -46,10 +47,10 @@ export default async function QuestionPage({ params }: PageProps<"/q/[id]">) {
       <StatusButtons id={q.id} />
       <nav className="flex justify-between gap-4 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
         {prev ? (
-          <Link href={`/q/${prev.id}/`} className="max-w-[45%] text-zinc-500 hover:text-brand">← <InlineCode text={prev.question} /></Link>
+          <Link href={`/q/${prev.id}/`} className="max-w-[45%] text-zinc-500 hover:text-brand"><T en="← " ar="→ " /><QuestionTitle q={prev} /></Link>
         ) : <span />}
         {next && (
-          <Link href={`/q/${next.id}/`} className="max-w-[45%] text-right text-zinc-500 hover:text-brand"><InlineCode text={next.question} /> →</Link>
+          <Link href={`/q/${next.id}/`} className="max-w-[45%] text-end text-zinc-500 hover:text-brand"><QuestionTitle q={next} /><T en=" →" ar=" ←" /></Link>
         )}
       </nav>
     </article>

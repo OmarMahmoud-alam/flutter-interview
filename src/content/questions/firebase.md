@@ -1,6 +1,8 @@
 @@@ fb-01 | junior | setup, flutterfire
 @@Q
 How do you set up Firebase in a Flutter project? Should `firebase_options.dart` be committed to git?
+@@QAR
+إزاي تجهّز Firebase في مشروع Flutter؟ وهل `firebase_options.dart` المفروض يترفع على git؟
 @@A
 1. Install the FlutterFire CLI and run `flutterfire configure`. It registers the Android/iOS/web apps in your Firebase project and generates `lib/firebase_options.dart` (plus `google-services.json` / `GoogleService-Info.plist`).
 2. Add `firebase_core` and the plugins you need.
@@ -26,6 +28,8 @@ Future<void> main() async {
 @@@ fb-03 | junior | firestore
 @@Q
 What is the difference between `get()` and `snapshots()` in Firestore?
+@@QAR
+ايه الفرق بين `get()` و`snapshots()` في Firestore؟
 @@A
 - **`get()`** — reads the document/query **once** and returns a `Future`. Use for data that doesn't need live updates or for one-off checks.
 - **`snapshots()`** — returns a `Stream` that emits immediately and then **every time the data changes** (real-time listener). Use with `StreamBuilder` or a Bloc.
@@ -54,6 +58,8 @@ Stream<List<Order>> watchOrders(String uid) => FirebaseFirestore.instance
 @@@ fb-04 | mid | security-rules
 @@Q
 How do Firestore Security Rules work? What does "rules are not filters" mean?
+@@QAR
+الـ Firestore Security Rules بتشتغل إزاي؟ ويعني ايه "rules are not filters"؟
 @@A
 Security Rules run on Google's servers for every client read/write and decide **allow or deny** using `request.auth`, `request.resource.data` (the incoming data) and `resource.data` (the existing data). They are the real security layer — client code can be modified, rules can't.
 
@@ -85,6 +91,8 @@ service cloud.firestore {
 @@@ fb-05 | mid | transactions, batch
 @@Q
 What is the difference between Firestore transactions and batched writes?
+@@QAR
+ايه الفرق بين الـ transactions والـ batched writes في Firestore؟
 @@A
 Both are **atomic** (all operations succeed or none do).
 - **Transaction** — **read then write** based on what you read (e.g. decrement stock, increment a counter, transfer points). Firestore **retries** the function if the documents changed concurrently, so it must have no side effects. Requires a server connection (fails offline).
@@ -119,6 +127,8 @@ await batch.commit();
 @@@ fb-06 | mid | pagination
 @@Q
 How do you implement pagination in Firestore?
+@@QAR
+إزاي تعمل pagination في Firestore؟
 @@A
 Firestore has no efficient `offset` (skipped documents are still billed). Use **query cursors**: `orderBy` a field, `limit(n)`, keep the **last `DocumentSnapshot`** of each page, and request the next page with `startAfterDocument(lastDoc)`. Stop when a page returns fewer than `n` documents.
 
@@ -150,6 +160,8 @@ Future<List<Post>> nextPage({int pageSize = 20}) async {
 @@@ fb-07 | senior | data-modeling
 @@Q
 How do you model data in Firestore: subcollections vs nested maps vs root collections?
+@@QAR
+إزاي تصمّم الـ data في Firestore: subcollections ولا nested maps ولا root collections؟
 @@A
 Design for your **queries**, not for normalisation:
 - **Nested map / array inside a document** — small, bounded data always read together (address, settings). Remember the **1 MiB document limit** and that you can't query inside large arrays well.
@@ -165,6 +177,8 @@ Design for your **queries**, not for normalisation:
 @@@ fb-08 | junior | firestore, rtdb
 @@Q
 What is the difference between Cloud Firestore and the Firebase Realtime Database?
+@@QAR
+ايه الفرق بين Cloud Firestore والـ Firebase Realtime Database؟
 @@A
 | | Firestore | Realtime Database |
 |---|---|---|
@@ -184,6 +198,8 @@ Firestore is the default choice for most apps; RTDB still fits very frequent tin
 @@@ fb-09 | mid | auth
 @@Q
 How do you handle authentication state with Firebase Auth? How do you link multiple sign-in providers to one account?
+@@QAR
+إزاي تتعامل مع حالة الـ authentication في Firebase Auth؟ وإزاي تربط كذا sign-in provider بحساب واحد؟
 @@A
 - Listen to `FirebaseAuth.instance.authStateChanges()` (sign-in/out), `idTokenChanges()` (also token refresh) or `userChanges()` (also profile updates). Drive routing from this stream (e.g. a go_router `redirect` with `refreshListenable`).
 - On mobile the session is **persisted automatically**; `signOut()` clears it (also sign out of Google Sign-In if used).
@@ -214,6 +230,8 @@ Future<void> linkGoogle(OAuthCredential googleCredential) async {
 @@@ fb-10 | mid | app-check, security
 @@Q
 What is Firebase App Check and what does it protect?
+@@QAR
+يعني ايه Firebase App Check وبيحمي ايه؟
 @@A
 App Check verifies that requests to your backend (Firestore, Storage, Functions, Firebase AI Logic, your own APIs) come from **your genuine app on a real device**, not from a script using your public API key. It uses platform attestation: **Play Integrity** on Android, **App Attest / DeviceCheck** on iOS, reCAPTCHA on web.
 
@@ -234,6 +252,8 @@ await FirebaseAppCheck.instance.activate(
 @@@ fb-11 | mid | fcm, push, background
 @@Q
 What is the difference between FCM notification messages and data messages? How do topics work, and why might notifications work in the foreground but not in the background (or vice versa)?
+@@QAR
+ايه الفرق بين الـ notification messages والـ data messages في FCM؟ والـ topics بتشتغل إزاي، وليه الإشعارات ممكن تشتغل والتطبيق مفتوح ومتشتغلش وهو في الخلفية (أو العكس)؟
 @@A
 - **Notification message** (`notification` payload) — when the app is in the **background/terminated**, the **OS displays it** automatically; your code runs only when the user taps it. In the foreground you get it in `onMessage` and must show it yourself (`flutter_local_notifications`).
 - **Data message** (`data` payload only) — never shown automatically; your app handles it (`onMessage` / background handler) — useful for silent sync or custom notifications.
@@ -271,6 +291,8 @@ Future<void> main() async {
 @@@ fb-12 | senior | custom-claims, roles
 @@Q
 How do you implement role-based access (admin, editor, user) with Firebase?
+@@QAR
+إزاي تعمل role-based access (admin وeditor وuser) بـ Firebase؟
 @@A
 Use **custom claims** on the user's ID token:
 1. Set them **only on a trusted server** (Cloud Function / Admin SDK): `setCustomUserClaims(uid, {admin: true})`. Never let the client write its own role.

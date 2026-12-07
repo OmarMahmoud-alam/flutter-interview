@@ -1,6 +1,8 @@
 @@@ sm-01 | junior | basics
 @@Q
 What is state, and what is the difference between ephemeral (local) state and app state?
+@@QAR
+يعني ايه state، وايه الفرق بين الـ ephemeral (local) state والـ app state؟
 @@A
 State is any data that can change and affects what the UI shows.
 
@@ -12,6 +14,8 @@ State is any data that can change and affects what the UI shows.
 @@@ sm-02 | junior | setstate
 @@Q
 What does `setState` do, and what are its limitations?
+@@QAR
+`setState` بتعمل ايه، وايه حدودها؟
 @@A
 `setState(fn)` runs `fn` synchronously and marks the element **dirty**, scheduling `build` for the next frame. It rebuilds the whole `State`'s subtree.
 
@@ -22,6 +26,8 @@ Limitations: state is trapped inside one widget (sharing means passing callbacks
 @@@ sm-03 | mid | provider
 @@Q
 How does Provider work? What is the difference between `watch`, `read` and `select`, and why does `context.read` inside `build` cause bugs?
+@@QAR
+الـ Provider بيشتغل إزاي؟ ايه الفرق بين `watch` و`read` و`select`، وليه `context.read` جوه `build` بتعمل bugs؟
 @@A
 Provider is a wrapper around `InheritedWidget` that makes it easy to expose and dispose objects (often a `ChangeNotifier`) to a subtree.
 
@@ -55,6 +61,8 @@ onPressed: () => context.read<CartModel>().add('Shoes'),
 @@@ sm-04 | mid | bloc, cubit
 @@Q
 What is the difference between BLoC and Cubit?
+@@QAR
+ايه الفرق بين BLoC وCubit؟
 @@A
 Both come from the `bloc` package and expose a stream of immutable states.
 
@@ -88,6 +96,8 @@ class SearchBloc extends Bloc<SearchEvent, List<String>> {
 @@@ sm-05 | mid | bloc, widgets
 @@Q
 Explain BlocBuilder, BlocListener, BlocConsumer and BlocSelector.
+@@QAR
+اشرح BlocBuilder وBlocListener وBlocConsumer وBlocSelector.
 @@A
 - **BlocBuilder** — rebuilds UI from state. Must be pure (no side effects). `buildWhen` filters rebuilds.
 - **BlocListener** — runs **side effects** once per state change: navigation, SnackBars, dialogs. `listenWhen` filters.
@@ -117,6 +127,8 @@ BlocConsumer<LoginCubit, LoginState>(
 @@@ sm-06 | mid | riverpod
 @@Q
 What is Riverpod and how does it differ from Provider?
+@@QAR
+يعني ايه Riverpod، وبيختلف عن Provider في ايه؟
 @@A
 Riverpod (by Provider's author) declares providers as **global, compile-safe objects** independent of the widget tree.
 
@@ -153,6 +165,8 @@ class ProfilePage extends ConsumerWidget {
 @@@ sm-07 | senior | comparison
 @@Q
 How do you choose between Provider, Riverpod, BLoC and GetX for a large app?
+@@QAR
+إزاي تختار بين Provider وRiverpod وBLoC وGetX لتطبيق كبير؟
 @@A
 Consider team size, testability, conventions and async needs:
 
@@ -168,6 +182,8 @@ A good answer: no silver bullet — pick one the team knows, apply it consistent
 @@@ sm-08 | mid | valuenotifier
 @@Q
 When would you use ValueNotifier and ValueListenableBuilder?
+@@QAR
+امتى تستخدم ValueNotifier وValueListenableBuilder؟
 @@A
 For simple, local reactive values (a toggle, a selected index, a counter) where a full state management solution is overkill. `ValueNotifier<T>` is a `ChangeNotifier` holding one value that notifies on assignment if the value changed (`!=`). `ValueListenableBuilder` rebuilds only its builder, not the whole screen.
 
@@ -193,6 +209,8 @@ ValueListenableBuilder<bool>(
 @@@ sm-10 | senior | bloc, testing
 @@Q
 How do you test a Bloc or Cubit?
+@@QAR
+إزاي تعمل test لـ Bloc أو Cubit؟
 @@A
 Use `bloc_test` with a mocked/fake repository. `blocTest` builds the bloc, performs an action (`act`), and asserts the exact sequence of emitted states (`expect`). Also `verify` that the repository was called. Because states are immutable value objects, comparisons are straightforward.
 @@AR
@@ -221,6 +239,8 @@ void main() {
 @@@ sm-11 | mid | lifting-state
 @@Q
 What does "lifting state up" mean?
+@@QAR
+يعني ايه "lifting state up"؟
 @@A
 When two sibling widgets need the same state, move it to their **closest common ancestor** and pass it down (with callbacks to change it). This keeps a single source of truth. When the common ancestor gets too far away, that's the signal to use `InheritedWidget`/Provider/BLoC instead of passing data through many layers.
 @@AR
@@ -229,6 +249,8 @@ When two sibling widgets need the same state, move it to their **closest common 
 @@@ sm-12 | senior | bloc-communication
 @@Q
 How should two Blocs/Cubits communicate with each other?
+@@QAR
+إزاي اتنين Blocs أو Cubits المفروض يكلموا بعض؟
 @@A
 Avoid injecting one bloc into another (tight coupling, hard to test). Options:
 1. **Shared repository/stream** (preferred) — both depend on a repository that exposes a stream (e.g. `authStatusStream`); each reacts independently.
@@ -257,6 +279,8 @@ class CartCubit extends Cubit<CartState> {
 @@@ sm-13 | mid | riverpod
 @@Q
 Riverpod: what is the difference between `ref.watch`, `ref.read` and `ref.listen`? Why shouldn't you use `ref.read` inside `build`?
+@@QAR
+في Riverpod: ايه الفرق بين `ref.watch` و`ref.read` و`ref.listen`؟ وليه ما تستخدمش `ref.read` جوه `build`؟
 @@A
 - **`ref.watch(p)`** — reads the value **and subscribes**. When the provider changes, the widget (or the provider that watches it) rebuilds. Use it in `build` and inside provider bodies to combine providers.
 - **`ref.read(p)`** — reads the value **once**, without subscribing. Use it in callbacks (`onPressed`, notifier methods) where you just want to trigger an action.
@@ -301,6 +325,8 @@ class CartBadge extends ConsumerWidget {
 @@@ sm-14 | mid | riverpod
 @@Q
 Riverpod: what are `autoDispose`, `family` and `keepAlive`?
+@@QAR
+في Riverpod: يعني ايه `autoDispose` و`family` و`keepAlive`؟
 @@A
 - **`autoDispose`** — the provider's state is destroyed when nothing listens to it any more (e.g. the user leaves the screen). Good for screen-specific data; it frees memory and resets state on the next visit. With code generation (`@riverpod`), providers are auto-dispose by default.
 - **`family`** — lets a provider take a parameter, so you get one instance per argument: `userProvider(42)` and `userProvider(7)` are separate caches. The argument must have proper `==`/`hashCode` (use primitives, records or freezed classes), otherwise you get a new provider on every build.
@@ -332,6 +358,8 @@ final user = ref.watch(userProvider(42));
 @@@ sm-15 | mid | riverpod, async
 @@Q
 Riverpod: how do `AsyncNotifier` and `AsyncValue` handle loading, error and data states?
+@@QAR
+في Riverpod: إزاي `AsyncNotifier` و`AsyncValue` بيتعاملوا مع حالات الـ loading والـ error والـ data؟
 @@A
 `AsyncNotifier<T>` is a notifier whose `build()` returns a `Future<T>`. Riverpod wraps the result in an **`AsyncValue<T>`**, a sealed type with three cases: `AsyncData`, `AsyncLoading` and `AsyncError`. You don't need your own `isLoading`/`error` fields.
 
@@ -373,6 +401,8 @@ ref.watch(todosProvider).when(
 @@@ sm-16 | senior | riverpod, testing
 @@Q
 Riverpod: what is the difference between `ref.invalidate` and `ref.refresh`? How do you override providers in tests?
+@@QAR
+في Riverpod: ايه الفرق بين `ref.invalidate` و`ref.refresh`؟ وإزاي تعمل override للـ providers في الـ tests؟
 @@A
 - **`ref.invalidate(p)`** — marks the provider as stale and disposes its state. It is rebuilt **lazily**, the next time something reads or watches it. Returns nothing. Use it after a mutation ("the list is outdated").
 - **`ref.refresh(p)`** — invalidate **plus** read immediately, and returns the new value. Typical use: pull-to-refresh, where `RefreshIndicator` needs a `Future` to await: `onRefresh: () => ref.refresh(todosProvider.future)`.
@@ -412,6 +442,8 @@ testWidgets('shows todos', (tester) async {
 @@@ sm-17 | senior | bloc, concurrency
 @@Q
 Bloc: how do you control events that arrive quickly one after another? Explain the `bloc_concurrency` transformers.
+@@QAR
+في Bloc: إزاي تتحكم في events بتيجي ورا بعض بسرعة؟ اشرح الـ transformers بتاعة `bloc_concurrency`.
 @@A
 Since bloc 7.2, event handlers run **concurrently** by default: if the user taps "Load" three times, three handlers run in parallel and may emit in any order. Each `on<Event>` accepts a `transformer` that changes this:
 
@@ -451,6 +483,8 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
 @@@ sm-18 | mid | getx
 @@Q
 GetX: what is the difference between `Obx` and `GetBuilder`? What are the main criticisms of GetX?
+@@QAR
+في GetX: ايه الفرق بين `Obx` و`GetBuilder`؟ وايه أهم الانتقادات لـ GetX؟
 @@A
 - **`Obx`** — reactive. Variables are declared `.obs` (`final count = 0.obs;`) and `Obx(() => Text('${c.count}'))` rebuilds automatically whenever an observable it reads changes. It uses streams under the hood, so it costs a bit more memory.
 - **`GetBuilder<T>`** — simple and manual. Variables are plain fields; the controller calls `update()` (optionally with ids) to rebuild the builders. Lighter, no streams.

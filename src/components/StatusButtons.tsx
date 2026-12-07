@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/lib/lang";
 import { setStatus, useProgress } from "@/lib/progress";
 
 export function StatusButtons({ id }: { id: string }) {
@@ -15,7 +16,7 @@ export function StatusButtons({ id }: { id: string }) {
             : "border-zinc-300 hover:border-emerald-500 hover:text-emerald-700 dark:border-zinc-700 dark:hover:text-emerald-300"
         }`}
       >
-        ✓ I know this
+        ✓ <T en="I know this" ar="عارفه" />
       </button>
       <button
         onClick={() => setStatus(id, status === "review" ? null : "review")}
@@ -25,7 +26,7 @@ export function StatusButtons({ id }: { id: string }) {
             : "border-zinc-300 hover:border-amber-500 hover:text-amber-700 dark:border-zinc-700 dark:hover:text-amber-300"
         }`}
       >
-        ↻ Review again
+        ↻ <T en="Review again" ar="محتاج أراجعه" />
       </button>
     </div>
   );

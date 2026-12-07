@@ -1,6 +1,8 @@
 @@@ solid-01 | junior | overview
 @@Q
 What are the SOLID principles?
+@@QAR
+ايه هي مبادئ SOLID؟
 @@A
 Five design principles for maintainable object-oriented code (Robert C. Martin):
 
@@ -20,6 +22,8 @@ Their goal is code that is easy to change, test and reason about.
 @@@ solid-02 | junior | srp, widgets
 @@Q
 Explain the Single Responsibility Principle with a Flutter example. How does it apply to widgets themselves?
+@@QAR
+اشرح الـ Single Responsibility Principle بمثال من Flutter. وإزاي بيتطبق على الـ widgets نفسها؟
 @@A
 A class should have **one reason to change**. A common violation is a widget/state class that fetches data with `http`, parses JSON, holds business rules **and** builds UI. Any change to the API, the rules or the design touches the same file.
 
@@ -66,6 +70,8 @@ class OrderPage extends StatelessWidget {
 @@@ solid-03 | mid | ocp
 @@Q
 Explain the Open/Closed Principle. How would you apply it to payment methods in an app?
+@@QAR
+اشرح الـ Open/Closed Principle. وإزاي تطبقه على طرق الدفع في تطبيق؟
 @@A
 Software entities should be **open for extension, closed for modification**: adding a new behaviour should mean adding new code, not editing tested code.
 
@@ -97,6 +103,8 @@ class CheckoutService {
 @@@ solid-04 | mid | lsp
 @@Q
 Explain the Liskov Substitution Principle. Give an example of a violation.
+@@QAR
+اشرح الـ Liskov Substitution Principle. اديني مثال على كسره.
 @@A
 If `S` is a subtype of `T`, any code using a `T` must keep working correctly when given an `S` — no stronger preconditions, no weaker guarantees, no surprise exceptions.
 
@@ -124,6 +132,8 @@ abstract interface class WritableCache implements ReadableCache {
 @@@ solid-05 | mid | isp
 @@Q
 Explain the Interface Segregation Principle with an example.
+@@QAR
+اشرح الـ Interface Segregation Principle بمثال.
 @@A
 Clients should not be forced to depend on methods they don't use. A fat `UserRepository` with `login`, `logout`, `updateAvatar`, `deleteAccount`, `fetchOrders` forces every implementation and every mock to implement everything.
 
@@ -152,6 +162,8 @@ class FirebaseUserRepository implements AuthRepository, ProfileRepository {
 @@@ solid-06 | mid | dip, di, testing
 @@Q
 Explain the Dependency Inversion Principle. How is it different from Dependency Injection, and how does following DIP make Flutter code easier to test?
+@@QAR
+اشرح الـ Dependency Inversion Principle. يفرق ايه عن الـ Dependency Injection، وإزاي الـ DIP بيسهّل الـ testing في Flutter؟
 @@A
 **DIP** (a principle): high-level modules (business logic) should not depend on low-level modules (HTTP, database); **both** should depend on abstractions, and the abstraction is owned by the high-level side.
 
@@ -196,6 +208,8 @@ final getWeather = GetWeather(HttpWeatherRepository()); // composition root
 @@@ solid-07 | senior | tradeoffs
 @@Q
 How do you balance SOLID with deadlines and simplicity? When is SOLID overkill?
+@@QAR
+إزاي توازن بين SOLID والـ deadlines والبساطة؟ وامتى SOLID يبقى زيادة عن اللزوم؟
 @@A
 SOLID is a tool to reduce the cost of change, not a goal. Applying every principle everywhere creates indirection: interfaces with one implementation, use cases that only forward a call, five files for a simple screen.
 
@@ -211,6 +225,8 @@ Good interview answer: show you know the principles *and* their costs (YAGNI, KI
 @@@ solid-09 | senior | ocp, dart3
 @@Q
 Does using a `sealed` class with an exhaustive `switch` violate the Open/Closed Principle?
+@@QAR
+هل استخدام `sealed` class مع `switch` بيغطي كل الحالات بيكسر الـ Open/Closed Principle؟
 @@A
 It's a trade-off, the classic **expression problem**:
 

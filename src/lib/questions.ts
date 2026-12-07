@@ -9,6 +9,7 @@ import { LEVELS, type CategoryId, type Level, type Question } from "@/content/ty
  *
  *   @@@ <id> | <junior|mid|senior> | tag1, tag2
  *   @@Q        question (English)
+ *   @@QAR      optional question in Egyptian Arabic (English technical terms kept)
  *   @@A        answer (English markdown)
  *   @@AR       explanation (Egyptian Arabic)
  *   @@CODE     optional fenced code block (```dart, ```yaml, ```text)
@@ -30,7 +31,7 @@ function parseFile(category: CategoryId, text: string): Question[] {
     const sections: Record<string, string> = {};
     let current = "";
     for (const line of rest) {
-      const m = line.match(/^@@(Q|A|AR|CODE|FOLLOW|SOURCE)\s*$/);
+      const m = line.match(/^@@(QAR|Q|A|AR|CODE|FOLLOW|SOURCE)\s*$/);
       if (m) {
         current = m[1];
         sections[current] = "";
@@ -63,6 +64,7 @@ function parseFile(category: CategoryId, text: string): Question[] {
       level: level as Level,
       tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
       question: sections.Q.trim(),
+      ...(sections.QAR?.trim() ? { questionAr: sections.QAR.trim() } : {}),
       answer: sections.A.trim(),
       arabic: sections.AR.trim(),
       ...(fence ? { code: { lang: fence[1] ?? "dart", source: fence[2].trimEnd() } } : {}),

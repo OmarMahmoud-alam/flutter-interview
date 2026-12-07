@@ -7,6 +7,7 @@ export const categories: Category[] = [
     arabicTitle: "أساسيات فلاتر",
     icon: "🧩",
     description: "Widgets, Elements, RenderObjects, lifecycle, keys and BuildContext.",
+    arabicDescription: "الـ Widgets والـ Elements والـ RenderObjects، والـ lifecycle، والـ keys، والـ BuildContext.",
   },
   {
     id: "dart",
@@ -14,6 +15,7 @@ export const categories: Category[] = [
     arabicTitle: "لغة Dart",
     icon: "🎯",
     description: "Null safety, async, event loop, isolates, mixins, records and patterns.",
+    arabicDescription: "الـ null safety، والـ async، والـ event loop، والـ isolates، والـ mixins، والـ records والـ patterns.",
   },
   {
     id: "state-management",
@@ -21,6 +23,7 @@ export const categories: Category[] = [
     arabicTitle: "إدارة الحالة",
     icon: "🔄",
     description: "setState, InheritedWidget, Provider, Riverpod, BLoC/Cubit and trade-offs.",
+    arabicDescription: "الـ setState والـ InheritedWidget والـ Provider والـ Riverpod والـ BLoC/Cubit، وإمتى تختار إيه.",
   },
   {
     id: "architecture",
@@ -28,6 +31,7 @@ export const categories: Category[] = [
     arabicTitle: "المعمارية وتنظيم المشروع",
     icon: "🏛️",
     description: "Clean Architecture, MVVM, repositories, use cases, DI and folder structure.",
+    arabicDescription: "الـ Clean Architecture والـ MVVM والـ repositories والـ use cases والـ DI وتنظيم الفولدرات.",
   },
   {
     id: "oop",
@@ -35,6 +39,7 @@ export const categories: Category[] = [
     arabicTitle: "البرمجة الكائنية",
     icon: "📦",
     description: "Encapsulation, inheritance, polymorphism, abstraction and Dart class modifiers.",
+    arabicDescription: "الـ encapsulation والـ inheritance والـ polymorphism والـ abstraction، والـ class modifiers في Dart.",
   },
   {
     id: "solid",
@@ -42,6 +47,7 @@ export const categories: Category[] = [
     arabicTitle: "مبادئ SOLID",
     icon: "🧱",
     description: "The five SOLID principles with Flutter examples.",
+    arabicDescription: "مبادئ SOLID الخمسة بأمثلة من Flutter.",
   },
   {
     id: "design-patterns",
@@ -49,6 +55,7 @@ export const categories: Category[] = [
     arabicTitle: "الـ Design Patterns",
     icon: "🧠",
     description: "Singleton, Factory, Builder, Observer, Strategy, Adapter and more.",
+    arabicDescription: "الـ Singleton والـ Factory والـ Builder والـ Observer والـ Strategy والـ Adapter وغيرهم.",
   },
   {
     id: "performance",
@@ -56,6 +63,7 @@ export const categories: Category[] = [
     arabicTitle: "الأداء والرسم",
     icon: "⚡",
     description: "Rebuilds, jank, the rendering pipeline, DevTools and memory.",
+    arabicDescription: "الـ rebuilds والـ jank والـ rendering pipeline والـ DevTools والـ memory.",
   },
   {
     id: "async-networking",
@@ -63,6 +71,7 @@ export const categories: Category[] = [
     arabicTitle: "الـ Async والشبكة والتخزين",
     icon: "🌐",
     description: "FutureBuilder, Streams, HTTP, JSON, error handling and local storage.",
+    arabicDescription: "الـ FutureBuilder والـ Streams والـ HTTP والـ JSON والتعامل مع الأخطاء والتخزين المحلي.",
   },
   {
     id: "navigation-testing",
@@ -70,6 +79,7 @@ export const categories: Category[] = [
     arabicTitle: "التنقل والمنصات والاختبارات",
     icon: "🧪",
     description: "Navigator, go_router, platform channels, and unit/widget/integration tests.",
+    arabicDescription: "الـ Navigator والـ go_router والـ platform channels، والـ unit والـ widget والـ integration tests.",
   },
   {
     id: "scenarios",
@@ -77,6 +87,7 @@ export const categories: Category[] = [
     arabicTitle: "سيناريوهات وتصميم أنظمة",
     icon: "🗺️",
     description: "Real-world senior questions: offline-first, pagination, chat, debugging.",
+    arabicDescription: "أسئلة senior من الشغل الحقيقي: offline-first، والـ pagination، والشات، والـ debugging.",
   },
   {
     id: "debugging",
@@ -84,6 +95,7 @@ export const categories: Category[] = [
     arabicTitle: "الـ Debugging والأخطاء المشهورة",
     icon: "🐞",
     description: "Classic Flutter errors and \"what went wrong?\" questions, with fixes.",
+    arabicDescription: "أخطاء Flutter المشهورة وأسئلة \"ايه اللي حصل؟\" مع الحل.",
   },
   {
     id: "release",
@@ -91,6 +103,7 @@ export const categories: Category[] = [
     arabicTitle: "البناء والنشر والـ CI/CD",
     icon: "🚀",
     description: "Build modes, signing, store releases, OTA updates, packages and pipelines.",
+    arabicDescription: "الـ build modes والـ signing والنشر على الستورز والـ OTA updates والـ packages والـ pipelines.",
   },
   {
     id: "ai",
@@ -98,6 +111,7 @@ export const categories: Category[] = [
     arabicTitle: "الذكاء الاصطناعي في فلاتر وفي الشغل",
     icon: "🤖",
     description: "Adding LLM features to apps, on-device ML, AI safety, and working with AI coding tools.",
+    arabicDescription: "إضافة features بالـ LLM للتطبيقات، والـ on-device ML، وأمان الـ AI، والشغل بأدوات الـ AI.",
   },
   {
     id: "firebase",
@@ -105,6 +119,7 @@ export const categories: Category[] = [
     arabicTitle: "Firebase والباك إند",
     icon: "🔥",
     description: "FlutterFire setup, Auth, Firestore modeling and rules, transactions, App Check and FCM.",
+    arabicDescription: "إعداد FlutterFire، والـ Auth، وتصميم بيانات Firestore والـ rules، والـ transactions، والـ App Check والـ FCM.",
   },
   {
     id: "security",
@@ -112,6 +127,7 @@ export const categories: Category[] = [
     arabicTitle: "الأمان",
     icon: "🔒",
     description: "Secrets, secure storage, JWT and pinning, attestation, deep links, WebViews and OWASP Mobile Top 10.",
+    arabicDescription: "الأسرار، والـ secure storage، والـ JWT والـ pinning، والـ attestation، والـ deep links، والـ WebViews، وOWASP Mobile Top 10.",
   },
 ];
 

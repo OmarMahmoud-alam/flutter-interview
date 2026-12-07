@@ -1,6 +1,8 @@
 @@@ dbg-01 | mid | release-mode
 @@Q
 Your app works in debug mode but crashes or shows a grey screen in release. What could cause this?
+@@QAR
+التطبيق شغال في الـ debug mode بس بيقع أو بيظهر شاشة رمادي في الـ release. ايه الأسباب؟
 @@A
 Common causes:
 - **An exception in `build`**: debug shows the red error screen, release shows a **grey box**. Check the logs (`flutter run --release`, `adb logcat`, Xcode console, Crashlytics).
@@ -17,6 +19,8 @@ Common causes:
 @@@ dbg-02 | junior | setstate
 @@Q
 You call `setState` but the UI doesn't update. What are the possible reasons?
+@@QAR
+بتنادي `setState` بس الـ UI مش بيتحدّث. ايه الأسباب المحتملة؟
 @@A
 - You **mutated an object** and the widget compares by reference: a `ValueNotifier`/Bloc/Provider sees the same instance and doesn't notify. Create a new list/object instead.
 - The value is changed **outside** the `setState` callback after the frame, or in a different `State` object than the one that renders it.
@@ -46,6 +50,8 @@ void didUpdateWidget(covariant Counter old) {
 @@@ dbg-03 | junior | overflow, keyboard
 @@Q
 "A RenderFlex overflowed by X pixels" — what causes it and how do you fix it? What if it only happens when the keyboard opens?
+@@QAR
+"A RenderFlex overflowed by X pixels": ايه سببها وإزاي تحلها؟ ولو بتحصل بس لما الكيبورد يفتح؟
 @@A
 A `Row`/`Column` gave its children more size than the available space (constraints). The yellow-black stripes show the overflow.
 
@@ -86,6 +92,8 @@ Scaffold(
 @@@ dbg-04 | mid | lifecycle, async
 @@Q
 "setState() called after dispose()" — why does it happen and how do you fix it properly?
+@@QAR
+"setState() called after dispose()": ليه بتحصل وإزاي تحلها صح؟
 @@A
 An async operation (HTTP call, `Future.delayed`, stream event, timer) finishes **after** the user left the screen, then calls `setState` on a disposed `State`.
 
@@ -109,6 +117,8 @@ Future<void> _load() async {
 @@@ dbg-05 | mid | buildcontext
 @@Q
 "Looking up a deactivated widget's ancestor is unsafe" — what causes this?
+@@QAR
+"Looking up a deactivated widget's ancestor is unsafe": ايه سببها؟
 @@A
 You used a `BuildContext` whose element is no longer in the tree — typically after an `await`, inside a dialog's callback after `Navigator.pop`, or from a stored context. Calling `Navigator.of(context)`, `ScaffoldMessenger.of(context)` or `Theme.of(context)` then fails.
 
@@ -129,6 +139,8 @@ Future<void> _save() async {
 @@@ dbg-06 | junior | ios, network
 @@Q
 An HTTP request works on Android but fails on iOS. What went wrong?
+@@QAR
+HTTP request شغال على Android بس بيفشل على iOS. ايه اللي غلط؟
 @@A
 Most often **App Transport Security (ATS)**: iOS blocks plain `http://` by default. Use HTTPS, or (for development only) add an exception in `Info.plist` (`NSAppTransportSecurity`).
 
@@ -143,6 +155,8 @@ The reverse (works on iOS, fails on Android): the `INTERNET` permission missing 
 @@@ dbg-08 | mid | bloc
 @@Q
 A `BlocListener` fires twice (or a SnackBar shows twice). Why?
+@@QAR
+`BlocListener` بيشتغل مرتين (أو SnackBar بيظهر مرتين). ليه؟
 @@A
 - The same state is **emitted again with a different instance** because the state has no value equality — add `Equatable`/`freezed`.
 - Two listeners exist: the widget is in the tree twice, or a listener was placed both in a parent and in the screen.
@@ -156,6 +170,8 @@ A `BlocListener` fires twice (or a SnackBar shows twice). Why?
 @@@ dbg-11 | junior | images
 @@Q
 Images look blurry on some devices. Why?
+@@QAR
+الصور شكلها مش واضح (blurry) على بعض الأجهزة. ليه؟
 @@A
 - The asset only exists at 1x; high-density screens (2x/3x) upscale it. Provide `2.0x/` and `3.0x/` variants or use SVG/vector icons.
 - `cacheWidth`/`cacheHeight` set to logical pixels instead of physical pixels (multiply by `devicePixelRatio`).
@@ -168,6 +184,8 @@ Images look blurry on some devices. Why?
 @@@ dbg-13 | mid | device
 @@Q
 The app works on the emulator but crashes on a real device. What are the causes?
+@@QAR
+التطبيق شغال على الـ emulator بس بيقع على جهاز حقيقي. ايه الأسباب؟
 @@A
 - **Architecture/ABI**: a native library missing for `arm64` (emulators often run x86_64), or old 32-bit only `.so` files.
 - **Permissions/hardware**: camera, Bluetooth, sensors that behave differently or need runtime permission on real devices.
@@ -183,6 +201,8 @@ The app works on the emulator but crashes on a real device. What are the causes?
 @@@ dbg-15 | junior | layout, constraints
 @@Q
 Unbounded constraint errors: `ListView` inside a `Column`, `Expanded` inside a `SingleChildScrollView`, `TextField` inside a `Row`. Why do they fail and how do you fix them?
+@@QAR
+أخطاء الـ unbounded constraints: `ListView` جوه `Column`، و`Expanded` جوه `SingleChildScrollView`، و`TextField` جوه `Row`. ليه بيفشلوا وإزاي تحلهم؟
 @@A
 All three are the same problem: a widget that wants to be **as big as possible** gets an **infinite** constraint from its parent.
 
@@ -223,6 +243,8 @@ Row(children: [
 @@@ dbg-16 | junior | lifecycle, controllers
 @@Q
 Why is creating a `TextEditingController` inside `build` a bug?
+@@QAR
+ليه إنك تعمل `TextEditingController` جوه `build` يعتبر bug؟
 @@A
 `build` can run many times: on every `setState`, keyboard opening, theme change or parent rebuild. Each time, a **new** controller is created, so:
 - the text the user typed and the cursor position are lost (the field resets or the cursor jumps),
@@ -256,6 +278,8 @@ class _SearchBoxState extends State<SearchBox> {
 @@@ dbg-17 | mid | scroll, scaffold
 @@Q
 What happens if you attach one `ScrollController` to several scroll views at once? And what about a `Scaffold` inside a `Scaffold`?
+@@QAR
+ايه اللي يحصل لو ربطت `ScrollController` واحد بكذا scroll view في نفس الوقت؟ وايه اللي يحصل لو حطيت `Scaffold` جوه `Scaffold`؟
 @@A
 **One controller, several scroll views:** a `ScrollController` can technically hold several positions, but most of its API (`offset`, `position`, `jumpTo`, `animateTo`) assumes exactly one, so you get the assertion *"ScrollController attached to multiple scroll views"*. Give each scrollable its own controller. If you need them in sync (e.g. a table header and body), listen to one and move the other, or use a package like `linked_scroll_controller`. A related error happens on desktop when two scroll views both use the `PrimaryScrollController`; set `primary: false` on one of them.
 
@@ -271,6 +295,8 @@ What happens if you attach one `ScrollController` to several scroll views at onc
 @@@ dbg-19 | mid | production, crash-reporting
 @@Q
 How do you debug a bug that only happens in production, and only for some users?
+@@QAR
+إزاي تعمل debug لـ bug بيحصل في الـ production بس، ولبعض المستخدمين بس؟
 @@A
 1. **Collect evidence** before guessing:
    - Crash reports (Crashlytics/Sentry) with stack traces. For obfuscated builds, upload the `--split-debug-info` symbols, or the traces are unreadable.

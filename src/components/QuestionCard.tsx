@@ -5,7 +5,8 @@ import { useState } from "react";
 import { categoryById } from "@/content/categories";
 import type { QuestionView } from "@/lib/data";
 import { useProgress } from "@/lib/progress";
-import { InlineCode } from "./InlineCode";
+import { T } from "@/lib/lang";
+import { QuestionTitle } from "./QuestionTitle";
 import { LevelBadge } from "./LevelBadge";
 import { QuestionBody } from "./QuestionBody";
 import { StatusButtons } from "./StatusButtons";
@@ -27,7 +28,7 @@ export function QuestionCard({
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-start gap-3 p-4 text-left sm:p-5"
+        className="flex w-full items-start gap-3 p-4 text-start sm:p-5"
       >
         <span
           title={status ?? "not reviewed"}
@@ -36,14 +37,14 @@ export function QuestionCard({
           }`}
         />
         <span className="flex-1">
-          <span className="block font-medium leading-snug"><InlineCode text={q.question} /></span>
+          <span className="block font-medium leading-snug"><QuestionTitle q={q} /></span>
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
             <LevelBadge level={q.level} />
             {showCategory && (
-              <span className="text-xs text-zinc-500">{categoryById[q.category].title}</span>
+              <span className="text-xs text-zinc-500"><T en={categoryById[q.category].title} ar={categoryById[q.category].arabicTitle} /></span>
             )}
             {q.tags.map((t) => (
-              <span key={t} className="text-xs text-zinc-400">#{t}</span>
+              <span key={t} dir="ltr" className="text-xs text-zinc-400">#{t}</span>
             ))}
           </span>
         </span>
@@ -56,7 +57,7 @@ export function QuestionCard({
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <StatusButtons id={q.id} />
             <Link href={`/q/${q.id}/`} className="text-xs text-zinc-500 hover:text-brand">
-              Permalink →
+              <T en="Permalink →" ar="رابط السؤال ←" />
             </Link>
           </div>
         </div>

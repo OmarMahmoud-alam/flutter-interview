@@ -1,6 +1,8 @@
 @@@ oop-01 | junior | pillars, basics
 @@Q
 What are the four pillars of OOP? Explain each with a Dart example.
+@@QAR
+ايه هي الـ four pillars بتاعة الـ OOP؟ اشرح كل واحدة بمثال في Dart.
 @@A
 - **Encapsulation** — keep data and the code that changes it together, and hide internal state behind a public API. In Dart, privacy is per *library*: a name starting with `_` is private to its file.
 - **Abstraction** — expose *what* an object does, not *how*. Abstract classes and interfaces describe a contract.
@@ -39,6 +41,8 @@ void printAreas(List<Shape> shapes) {
 @@@ oop-02 | junior | abstract, interface, mixins
 @@Q
 What is the difference between `extends`, `implements` and `with` in Dart? And abstract class vs interface — how does Dart handle interfaces?
+@@QAR
+ايه الفرق بين `extends` و`implements` و`with` في Dart؟ وabstract class ولا interface، وDart بتتعامل مع الـ interfaces إزاي؟
 @@A
 - `extends` — single inheritance. You get the parent's implementation and can override it. Only one superclass.
 - `implements` — every class is also an implicit interface. Implementing it means you must provide **all** members yourself; nothing is inherited. You can implement many.
@@ -81,6 +85,8 @@ abstract interface class AuthRepository {
 @@@ oop-03 | mid | mixins
 @@Q
 What is a mixin and when would you use it instead of inheritance?
+@@QAR
+يعني ايه mixin، وامتى تستخدمه بدل الـ inheritance؟
 @@A
 A mixin is a reusable set of members that can be applied to a class with `with`. It solves the "I need this behaviour in several classes that don't share a parent" problem without multiple inheritance.
 
@@ -115,6 +121,8 @@ class AuthService with Logger {
 @@@ oop-05 | mid | polymorphism, overriding, overloading
 @@Q
 Explain polymorphism. What is the difference between method overriding and overloading (runtime vs compile-time polymorphism), and which does Dart support?
+@@QAR
+اشرح الـ polymorphism. ايه الفرق بين الـ method overriding والـ overloading (runtime ولا compile-time polymorphism)، وDart بتدعم أنهي؟
 @@A
 Polymorphism means one interface, many implementations.
 
@@ -170,6 +178,8 @@ void main() {
 @@@ oop-06 | mid | composition
 @@Q
 What does "composition over inheritance" mean? Why is Flutter built around it?
+@@QAR
+يعني ايه "composition over inheritance"؟ وليه Flutter مبني عليها؟
 @@A
 Prefer building objects by **combining** smaller objects (has-a) instead of creating deep class hierarchies (is-a). Inheritance couples a subclass tightly to its parent's internals ("fragile base class"); composition lets you swap parts freely.
 
@@ -202,6 +212,8 @@ class PrimaryCard extends StatelessWidget {
 @@@ oop-07 | senior | dart3, modifiers
 @@Q
 Explain Dart 3 class modifiers: `base`, `interface`, `final`, `sealed`, `mixin class`.
+@@QAR
+اشرح الـ class modifiers في Dart 3: `base` و`interface` و`final` و`sealed` و`mixin class`.
 @@A
 They control what code **outside the declaring library** may do with a class:
 
@@ -234,6 +246,8 @@ String describe(Result<int> r) => switch (r) {
 @@@ oop-08 | junior | constructors
 @@Q
 What kinds of constructors does Dart have?
+@@QAR
+ايه أنواع الـ constructors في Dart؟
 @@A
 - **Generative** — `Point(this.x, this.y);`
 - **Named** — `Point.origin() : x = 0, y = 0;` (Dart has no overloading, so named constructors fill that role)
@@ -263,6 +277,8 @@ class Point {
 @@@ oop-10 | mid | immutability
 @@Q
 Why prefer immutable objects? How do you "update" an immutable object?
+@@QAR
+ليه تفضّل الـ immutable objects؟ وإزاي "تعدّل" immutable object؟
 @@A
 Immutable objects can't change after creation, so they're safe to share, easy to compare, and make state changes explicit — every change produces a **new** object, which is exactly what reactive state management needs to detect a change.
 
@@ -290,6 +306,8 @@ class UserState {
 @@@ oop-11 | junior | static
 @@Q
 What is the difference between static and instance members?
+@@QAR
+ايه الفرق بين الـ static والـ instance members؟
 @@A
 **Instance** members belong to each object; each object has its own copy of instance fields. **Static** members belong to the class itself — one copy shared by everyone, accessed as `ClassName.member`, and they can't access `this`.
 
@@ -310,6 +328,8 @@ class AppConfig {
 @@@ oop-12 | mid | getters, encapsulation
 @@Q
 How do getters and setters support encapsulation in Dart?
+@@QAR
+إزاي الـ getters والـ setters بيساعدوا في الـ encapsulation في Dart؟
 @@A
 In Dart a public field already *is* a getter/setter pair, so you don't need Java-style `getX()` boilerplate. You introduce explicit getters/setters only when you need logic: validation, computed values, or read-only access to private state. Callers' code doesn't change when you switch from a field to a getter.
 @@AR
@@ -331,6 +351,8 @@ class BankAccount {
 @@@ oop-13 | senior | covariance
 @@Q
 What is the `covariant` keyword used for?
+@@QAR
+الـ keyword `covariant` بتتستخدم في ايه؟
 @@A
 Normally an override must accept the same parameter type (or a wider one) to stay type-safe. `covariant` lets an override **narrow** a parameter type, telling the compiler "I know this is safe; check it at runtime". Flutter uses it in places like `didUpdateWidget(covariant MyWidget oldWidget)` so you get the concrete widget type.
 @@AR
